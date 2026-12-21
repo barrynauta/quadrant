@@ -3,7 +3,7 @@
 Feature: US-52 [CLI] Rely on the terminal commands from scripts and agents
   As a script or agent that uses the terminal commands,
   I want commands that never ask questions and that answer with stable fields and a clear exit code,
-  so that Claude Code, scripts and the nightly pass can use the same path as the user.
+  so that Claude Code, scripts and a nightly script can use the same path as the user.
 
   @AC_US-52_AC1 @main @FOC-R83 @FOC-R60 @I2 @AD-38
   Scenario: US-52 AC1 (main)
@@ -86,8 +86,8 @@ Feature: US-52 [CLI] Rely on the terminal commands from scripts and agents
 
   @AC_US-52_AC13 @main @FOC-R73 @AD-43 @I2
   Scenario: US-52 AC13 (main)
-    Given the performance fixture of ARCHITECTURE section 7 with the KB write stand-in
-    When I run each writing command of I2 20 times
+    Given the performance fixture of ARCHITECTURE section 7 with the KB write stand-in, on the reference machine of that section
+    When I run each writing command of I2 20 times, on the success path (not the Stint no-answer path)
     Then the 95th percentile of each command is under 500 ms
 
   @AC_US-52_AC14 @corner @FOC-R83 @FOC-R92 @I2 @C13

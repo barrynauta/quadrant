@@ -38,7 +38,7 @@ Feature: US-20 [macOS] An attractive, themeable and accessible app
 
   @AC_US-20_AC6 @main @FOC-R82
   Scenario: US-20 AC6 (main)
-    Given the screens show an overdue task, an in-progress task, a saving task, two overlapping items, tasks in the armed, waiting, missed and running states, and a board in the downloading state
+    Given the screens show an overdue task, an in-progress task, a saving task, two overlapping items, tasks in the armed, starting (`requested`), waiting, missed and running states, and a board in the downloading state
     When the screens are shown in grayscale
     Then each of these states shows its text or icon marker
 
@@ -56,7 +56,7 @@ Feature: US-20 [macOS] An attractive, themeable and accessible app
 
   @AC_US-20_AC9 @main @FOC-R84 @STD-02
   Scenario: US-20 AC9 (main)
-    Given the scripted walkthrough covers every screen
+    Given the scripted walkthrough covers every screen; this is a manual check owned by Barry, covered by the Definition of Done item `ux` and left out of the automated count (3-V11)
     When the walkthrough runs in light and in dark
     Then each screen passes its review criterion in the step 4 screen specification, judged by Barry in the walkthrough
 
@@ -77,3 +77,18 @@ Feature: US-20 [macOS] An attractive, themeable and accessible app
     Given VoiceOver is on and the item view shows a task
     When Barry saves a title of 201 characters
     Then VoiceOver reads the refusal that names the title field
+
+  @AC_US-20_AC13 @main @NAT-19 @FOC-R64 @FOC-R84 @ADR-002
+  Scenario: US-20 AC13 (main)
+    Given the UI code of the app and of the widget, and the design tokens file `tokens.json`
+    When a code scan looks in the UI code for a literal colour, a literal font size and a literal spacing value
+    Then the scan finds none outside the tokens file
+    And every colour, type style, spacing, radius and icon name in the UI code is a token name
+
+  @AC_US-20_AC14 @main @NAT-20 @FOC-R84 @ADR-002
+  Scenario: US-20 AC14 (main)
+    Given approved reference images of every surface and state in light and dark, rendered with the fake clock and stand-in data
+    And a build in which one surface differs from its approved image
+    When the screenshot comparison runs
+    Then the build fails and names the surface and the state
+    And before the designer has approved the first set of images the same comparison is reported as skipped, not as failed

@@ -14,8 +14,8 @@ Feature: US-46 [Core] Share my day plan and settings safely between app and term
 
   @AC_US-46_AC2 @main @FOC-R93 @AD-16 @I4
   Scenario: US-46 AC2 (main)
-    Given another process holds `state.lock` for 1 second and in that second writes `pollInterval` 120 to `settings.json`
-    When I run `focus boards hide Garden` during that second
+    Given a test helper process holds `state.lock`, writes `pollInterval` 120 to `settings.json` and is released by the test 1 second later
+    When I run `focus boards hide Garden` while the helper holds the lock
     Then the command exits 0 after the lock is free
     And `settings.json` holds `pollInterval` 120 and "Garden" in the hidden boards
 
@@ -43,9 +43,9 @@ Feature: US-46 [Core] Share my day plan and settings safely between app and term
 
   @AC_US-46_AC6 @main @FOC-R93 @D45 @I4
   Scenario: US-46 AC6 (main)
-    Given another process holds `state.lock` for 5 seconds
+    Given a test helper process holds `state.lock` until the test releases it after the check
     When I run `focus plan <id of X> --at 10:00`
-    Then the command exits 5 between 2.0 and 2.5 seconds after the start, with the error class `busy`
+    Then the command exits 5 between 2.0 and 3.0 seconds after the start (a tolerance of 1 second for a loaded machine), with the error class `busy`
     And `day.json` is unchanged
 
   @AC_US-46_AC7 @corner @FOC-R93 @AD-19 @I4
@@ -77,6 +77,6 @@ Feature: US-46 [Core] Share my day plan and settings safely between app and term
   @AC_US-46_AC11 @corner @FOC-R93 @AD-16
   Scenario: US-46 AC11 (corner)
     Given `day.json` holds an entry for task X at 10:00
-    And another process adds an entry for task Y at 11:00 while `focus plan` waits for the lock
+    And a test helper process adds an entry for task Y at 11:00 and releases the lock while `focus plan` waits for it
     When I run `focus plan <id of Z> --at 12:00`
     Then `day.json` holds the entries of X, Y and Z

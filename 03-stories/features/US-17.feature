@@ -15,6 +15,7 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
   @AC_US-17_AC2 @main @FOC-R45 @FOC-R46 @I6 @FLOW.05
   Scenario: US-17 AC2 (main)
     Given the clock reads 09:59 and an armed task is on the day from 10:00 to 11:00
+    And the Stint stand-in plays contract v2
     When the clock moves to 10:00
     Then the Stint stand-in receives one start request with focus until 10:55 and a break until 11:00, for that task
 
@@ -27,18 +28,21 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
   @AC_US-17_AC4 @main @FOC-R46 @D10
   Scenario: US-17 AC4 (main)
     Given the clock reads 09:59 and an armed task is on the day from 10:00 to 10:15
+    And the Stint stand-in plays contract v2
     When the clock moves to 10:00
     Then the start request has focus until 10:15 and no break
 
   @AC_US-17_AC5 @main @FOC-R46 @D10
   Scenario: US-17 AC5 (main)
     Given the clock reads 09:59 and an armed task is on the day from 10:00 to 10:20
+    And the Stint stand-in plays contract v2
     When the clock moves to 10:00
     Then the start request has focus until 10:15 and a break until 10:20
 
   @AC_US-17_AC6 @main @FOC-R45 @AD-23
   Scenario: US-17 AC6 (main)
     Given an armed task is on the day from 10:00 to 11:00 and the Mac sleeps from 09:50
+    And the Stint stand-in plays contract v2
     When the Mac wakes at 10:20
     Then the Stint stand-in receives one start request at once with focus until 10:55 and a break until 11:00
 
@@ -53,6 +57,7 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
   @AC_US-17_AC8 @main @FOC-R45
   Scenario: US-17 AC8 (main)
     Given the clock reads 10:10 and a task is on the day from 10:00 to 11:00
+    And the Stint stand-in plays contract v2
     When Barry clicks the tomato icon of the task
     Then the Stint stand-in receives one start request at once with focus until 10:55 and a break until 11:00
 
@@ -67,6 +72,7 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
   @AC_US-17_AC10 @main @FOC-R47 @D7
   Scenario: US-17 AC10 (main)
     Given task B waits for its slot of 10:30 to 11:30 while the timer of task A runs
+    And the Stint stand-in plays contract v2
     When Stint's status shows no running timer at 11:00
     Then the Stint stand-in receives one start request for task B with focus until 11:25 and a break until 11:30
 
@@ -115,6 +121,7 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
   @AC_US-17_AC17 @corner @FOC-R45 @AD-23 @C4
   Scenario: US-17 AC17 (corner)
     Given an armed task is on the day from 10:00 to 11:00 and the Mac sleeps from 09:50
+    And the Stint stand-in plays contract v2
     When the Mac wakes at 10:57
     Then the Stint stand-in receives one request that runs only the break, until 11:00
 
@@ -134,6 +141,7 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
   @AC_US-17_AC20 @corner @FOC-R46 @FOC-R63
   Scenario: US-17 AC20 (corner)
     Given the short-task threshold is 30 minutes and an armed task is on the day from 10:00 to 10:25
+    And the Stint stand-in plays contract v2
     When the clock moves to 10:00
     Then the start request has focus until 10:25 and no break
 
@@ -146,5 +154,14 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
   @AC_US-17_AC22 @corner @FOC-R45 @AD-28 @FLOW.05
   Scenario: US-17 AC22 (corner)
     Given a task is armed for 10:00 to 11:00 and Quadrant is not running at 10:00
+    And the Stint stand-in plays contract v2
     When Barry launches Quadrant at 10:20
     Then the Stint stand-in receives one start request at once, with focus until 10:55 and a break until 11:00
+
+  @AC_US-17_AC23 @corner @FOC-R45 @AD-23 @C4 @I6
+  Scenario: US-17 AC23 (corner)
+    Given the Stint stand-in plays contract v1
+    And an armed task is on the day from 10:00 to 11:00 and the Mac sleeps from 09:50
+    When the Mac wakes at 10:57
+    Then no request is sent to the Stint stand-in
+    And the entry shows `arm` missed

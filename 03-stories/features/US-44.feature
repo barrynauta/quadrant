@@ -25,10 +25,10 @@ Feature: US-44 [Core] Never show a failed save as saved
   @AC_US-44_AC3 @main @FOC-R86 @D45 @I5
   Scenario: US-44 AC3 (main)
     Given the time limit for the KB write command is 1 second in `settings.json`
-    And the KB write stand-in waits 3 seconds and then writes the board
+    And the KB write stand-in is held by the test, which would let it write the board 3 seconds later
     When I run `focus add "Buy milk"`
-    Then the command exits 5 with the error class `timedOut`
-    And 5 seconds later the board file is unchanged and no process of the stand-in runs
+    Then the command exits 5 with the error class `timedOut` between 1.0 and 2.0 seconds after the start (a tolerance of 1 second)
+    And no process of the stand-in runs, and when the test would have let it write, the board file is unchanged
 
   @AC_US-44_AC4 @main @FOC-R86 @AD-09 @I5
   Scenario: US-44 AC4 (main)
@@ -84,3 +84,12 @@ Feature: US-44 [Core] Never show a failed save as saved
     Then the view shows the stored date of the task
     And the failed-save notice and the menu bar mark go away
     And the board file is unchanged
+
+  @AC_US-44_AC12 @corner @FOC-R86 @D45 @I5
+  Scenario: US-44 AC12 (corner)
+    Given the time limit for the app's call to `focus` is 2 seconds in `settings.json`
+    And the `focus` stand-in never answers
+    When the core saves a change to a task of a test KB through the `focus` runner
+    Then after 2 seconds the call counts as `timedOut` with the same retry path as a timeout of the KB write command
+    And the process group of the stand-in is stopped
+    And the change is not shown as saved

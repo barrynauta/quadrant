@@ -53,3 +53,36 @@ focus: No timer is running; nothing changed.
 ```
 
 Exit code: 0
+
+## Stint fails to stop the timer
+
+Given: Stint runs the timer Quadrant started for Pay the invoice, and the `stint stop` call fails with exit 1.
+
+```console
+$ focus stop
+```
+
+stderr:
+
+```text
+focus: Stint failed (exit1) to stop the timer.
+```
+
+Exit code: 7
+
+With `--json`:
+
+```console
+$ focus stop --json
+```
+
+stderr:
+
+```text
+{"schema":1,"error":{"class":"stintFailed","message":"Stint failed (exit1) to stop the timer.","taskId":null,"errorClass":"exit1"}}
+```
+
+Exit code: 7
+
+The timer keeps running and the entry stays `running`; `focus status` shows it.
+

@@ -118,7 +118,7 @@ $ focus matrix Errands --json
       ]
     },
     {
-      "key": "#follow-up",
+      "key": "#followup",
       "label": "Follow-up",
       "tasks": []
     },
@@ -191,7 +191,7 @@ Low
 Unsorted
   c2d3e4f5g6  [ ]  Call the plumber
 
-1 later tasks hidden
+1 later task hidden
 ```
 
 Exit code: 0
@@ -285,7 +285,7 @@ $ focus matrix Errands --within month --json
       ]
     },
     {
-      "key": "#follow-up",
+      "key": "#followup",
       "label": "Follow-up",
       "tasks": []
     },

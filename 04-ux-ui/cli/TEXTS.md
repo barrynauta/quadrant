@@ -78,22 +78,23 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `help.due.option.clearDue` | Remove the due date instead. |
 | `help.completed.abstract` | List the tasks completed within the restore window. |
 | `help.day.abstract` | Show a day: calendar events, planned tasks and quick items, in time order. |
-| `help.day.discussion` | Calendar events show only when macOS already allows focus to read the calendar. focus never asks for that; open Quadrant to allow it. |
+| `help.day.discussion` | Calendar events show only when macOS already allows focus to read the calendar. focus never asks for that. |
 | `help.plan.abstract` | Put a task on a day, or move it there. |
 | `help.plan.discussion` | Without --at, the next free quarter hour from now. Without --length, the task duration, else the default block. |
 | `help.plan.option.at` | The start time, HH:MM. |
 | `help.plan.option.length` | The length: minutes, or 25m, 1h, 1h30m. |
 | `help.unplan.abstract` | Take a task off a day. Its timer ends; the task stays on its board. |
 | `help.start.abstract` | Start focus on a planned task now, or arm it for its slot later today. |
-| `help.start.discussion` | Stint runs the timer. When another timer runs, the task waits and starts when that timer ends, if its slot still runs. |
+| `help.start.discussion` | Stint runs the timer. When another timer runs, Stint refuses, the task waits and starts when that timer ends, if its slot still runs; focus exits 7 and shows the refusal. |
 | `help.stop.abstract` | Ask Stint to stop the timer that runs, whoever started it. |
 | `help.disarm.abstract` | Disarm a task, so no timer starts at its slot. |
 | `help.status.abstract` | Show the timer, the backend, recent events and versions. |
 | `help.backend.abstract` | Show the storage backend. |
 | `help.backend.set.abstract` | Set the storage backend: kb or folder, and its folder. |
-| `help.backend.set.discussion` | kb needs a folder with boards.json. Switching takes the tasks of the old backend off the day plan and stops their timer. The files of both backends stay untouched. |
+| `help.backend.set.discussion` | kb needs a folder with boards.json. Switching takes the tasks of the old backend off the day plan and stops their timer. The files of both backends stay untouched. --write-command sets the KB write command (kb only); it must be a regular file that you own and others cannot change. |
 | `help.backend.set.arg.kind` | kb or folder. |
 | `help.backend.set.arg.path` | The folder, as an absolute or relative path. |
+| `help.backend.set.option.writeCommand` | The KB write command, as an absolute path. kb only. |
 | `help.log.abstract` | Show the event log, newest first. It holds ids and error classes, never task text. |
 | `help.log.option.limit` | Show at most N events. Default: 20. |
 
@@ -151,7 +152,8 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 
 | Key | Text |
 |---|---|
-| `list.hiddenLine` | {count} later tasks hidden |
+| `list.hiddenLine.one` | 1 later task hidden |
+| `list.hiddenLine.other` | {count} later tasks hidden |
 | `list.moreLine` | {count} more not shown |
 | `completed.empty` | No task was completed in the last {hours} hours. |
 
@@ -178,7 +180,7 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | Key | Text |
 |---|---|
 | `day.empty` | Nothing planned. |
-| `day.calendar.notAllowed` | Calendar events are not shown: open Quadrant to allow the calendar |
+| `day.calendar.notAllowed` | Calendar events are not shown: calendar access is not granted to focus |
 
 ## Backend
 
@@ -236,7 +238,7 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `done.dueCleared` | {id} has no due date now. |
 | `done.planned` | Planned {id} on {date} from {start} to {end}. |
 | `done.unplanned` | Took {id} off {date}. |
-| `done.armed` | Armed {id} for {start} to {end}. Stint starts it then. |
+| `done.armed` | Armed {id} for {start} to {end}. Quadrant asks Stint at {start} while the app runs. |
 | `done.started` | Started focus on {id} until {focusEnd}, break until {end}. |
 | `done.startedNoBreak` | Started focus on {id} until {end}. |
 | `done.startedBreakOnly` | Started the break of {id} until {end}; its focus time is over. |
@@ -277,10 +279,12 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `notice.stateReset.settings` | The settings could not be read and were reset to the defaults. The old file is kept as {badFile}. |
 | `notice.gateChanged` | The KB gate changed the text of {id} before it was saved. See focus show {id}. |
 | `notice.stintRequestFailed` | {id} is done, but Stint did not stop its timer: {stintMessage} |
+| `notice.stintStatusStale` | Stint's status is stale (older than 10 minutes, and Stint is not running), so no timer is counted. |
 | `notice.notOnDay` | {id} is not on the day plan of {date}; nothing changed. |
 | `notice.noTimer` | No timer is running; nothing changed. |
 | `notice.notArmed` | {id} is not armed; nothing changed. |
-| `notice.entriesLeftDay` | {count} entries left the day plan: {reason}. |
+| `notice.entriesLeftDay.one` | 1 entry left the day plan: {reason}. |
+| `notice.entriesLeftDay.other` | {count} entries left the day plan: {reason}. |
 | `notice.reason.backendSwitch` | their backend is no longer active |
 | `notice.reason.boardHidden` | their board is hidden |
 
@@ -334,17 +338,20 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `error.unreadable` | {board} cannot be read (not plain UTF-8 text, or too large); nothing was written. |
 | `error.notDownloaded` | {board} is not downloaded from iCloud Drive yet; nothing was read or written. Try again in a moment. |
 | `error.writeFailed` | The change could not be saved ({errorClass}); nothing was written. |
-| `error.busy` | board busy, try again |
+| `error.busy` | {board} is busy, try again. |
 | `error.busyState` | The day plan and settings are busy, try again. |
 | `error.timedOut` | The write took longer than {seconds} s and was stopped; nothing was written. Try again. |
 | `error.commandMissing.kb` | The KB write command is not set. Set KB write command (kbWriteCommand) in Quadrant Settings. |
 | `error.commandMissing.kbNotTrusted` | The KB write command was not run: it is not a regular file owned by you, or others may change it. Fix KB write command (kbWriteCommand) in Quadrant Settings. |
+| `error.boardsListUnreadable` | The list of boards (boards.json) in the KB cannot be read, so nothing was written. Fix boards.json and try again. |
 | `error.commandMissing.stint` | Stint is not installed at the path of Stint command (stintCommand) in Quadrant Settings. Install Stint or fix the path there. |
 | `error.commandMissing.stintNotTrusted` | Stint was not run: it is not a regular file owned by you, or others may change it. Fix Stint command (stintCommand) in Quadrant Settings. |
 | `error.newerVersion` | {file} was written by a newer version of Quadrant. It is read only here; update focus. |
 | `error.quarantined` | The KB gate held this text back; nothing was written. |
 | `error.stintRefused` | Stint refused: {stintMessage} |
 | `error.stintFailed` | Stint failed ({errorClass}) for {id}; the slot is marked missed. |
+| `error.stintFailed.stop` | Stint failed ({errorClass}) to stop the timer. |
+| `error.stintFailed.disarm` | Stint failed ({errorClass}) to stop the timer of {id}; {id} is disarmed. |
 | `error.stintNoAnswer` | Stint did not answer within 3 s for {id}; the slot is marked missed. |
 
-Total: 274 keys.
+Total: 281 keys.

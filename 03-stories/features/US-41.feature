@@ -14,7 +14,7 @@ Feature: US-41 [Core] Boards and quadrants come from configuration
   @AC_US-41_AC2 @main @FOC-R06 @D5 @STD-03
   Scenario: US-41 AC2 (main)
     Given `settings.json` holds no quadrant setting
-    And the board "Kitchen" holds tasks with the keys `#urgent`, `#important`, `#follow-up`, `#low` and one task without a key
+    And the board "Kitchen" holds tasks with the keys `#urgent`, `#important`, `#followup`, `#low` and one task without a key
     When I run `focus matrix Kitchen`
     Then the output shows the quadrants by their default labels Urgent, Important, Follow-up and Low, then the unsorted part, each with its task
 

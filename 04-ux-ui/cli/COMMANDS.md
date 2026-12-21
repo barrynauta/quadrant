@@ -1,6 +1,6 @@
 # Quadrant: command line (step 4)
 
-Status: draft. Approver: designer (Barry). Follows the Command Line Interface Guidelines (NAT-15).
+Status: approved by Barry on 21 Dec 2026 (validation/approvals.json); changed after approval by the validation round full-r1 (see JOURNAL.md); health.py shows the change since approval. Approver: designer (Barry). Follows the Command Line Interface Guidelines (NAT-15).
 
 Inputs: the CLI contract I2 ([ARCHITECTURE.md](../../02-architecture/ARCHITECTURE.md) section 5.2) and the shapes of 3.2, 5.3 and 5.10; the [Core] and [CLI] stories of [03-stories](../../03-stories/README.md), whose criteria run through this CLI; [STANDARDS.md](../../STANDARDS.md) (STD-03, STD-07, STD-08, STD-09, STD-11) and [ADR-001](../../adr/ADR-001-run-the-app-outside-the-sandbox.md); [DECISIONS.md](../../DECISIONS.md) (D22, D28, D37, D39, D42 above all); the rules NAT-15, NAT-16 and NAT-18 of RULES.md. Every visible text is in [texts.json](texts.json) and [TEXTS.md](TEXTS.md); each command has a transcript in [examples/](examples/README.md). The questions of [QUESTIONS.md](QUESTIONS.md) (U50 to U63) were answered on 21 Dec 2026, all as proposed; this design follows them.
 
@@ -12,11 +12,11 @@ Standards applied: STD-03 (labels, board names, limits and windows come from set
 |---|---|
 | Program | `focus`. Subcommands as in section 1; `focus` alone prints the top help (`help.focus.*`) and exits 0. |
 | Global options | `--json`, `--source <name>` (or `FOCUS_SOURCE`), `--no-color`, `-h` and `--help` on every command, `--version` on `focus` only. Options can come before or after the arguments. |
-| Help | On stdout, exit 0, in the layout of swift-argument-parser (OVERVIEW, USAGE, ARGUMENTS, OPTIONS), texts `help.*`. No option sets `kbWriteCommand` or `stintCommand` (W2, US-35 AC10). |
+| Help | On stdout, exit 0, in the layout of swift-argument-parser (OVERVIEW, USAGE, ARGUMENTS, OPTIONS), texts `help.*`. No option sets `stintCommand`; the only CLI way to set `kbWriteCommand` is `focus backend set kb <path> --write-command <path>` (W2, 2-V7, US-35 AC10). |
 | Plain output | stdout, UTF-8, LF. One record per line; fields separated by two spaces; ids first so they line up. Dates `YYYY-MM-DD`, times `HH:MM` local wall clock, durations `45m`. Lines are never cut or wrapped to the terminal width. Markers are words or symbols: `[ ]`, `[~]`, `[x]`, `overdue 3d`, `hidden`, `overlaps`, the arm words of section 2.17. |
 | Colour | Only when stdout is a terminal, `NO_COLOR` is not set and `--no-color` is not given. Then: quadrant labels bold, `overdue Nd` red, `[~]` yellow, health words other than ok red. Without colour the output is the same text, byte for byte, without escape sequences (US-05 AC8, US-52 AC6 to AC8). |
 | JSON output | With `--json`: one JSON object on stdout, `"schema": 1` first, field names of I2 and 3.2, printed with 2-space indent and a final LF; nothing else on stdout. Date-times are ISO 8601 always with seconds and the offset (`2026-12-21T10:00:00+01:00`). Absent values are `null`, empty lists `[]`; every documented field is always present, so scripts never test for a missing key (U57). |
-| Errors | stderr, one line, exit code of section 0.1, stdout empty. Plain: `focus: <message>`. With `--json`: one compact JSON line `{"schema":1,"error":{"class":..,"message":..,"taskId":..}}` plus the extra fields of the class (section 0.2, U61) and no plain line. |
+| Errors | stderr, one line, exit code of section 0.1, stdout empty (the one exception: `focus start` when Stint refuses a start for a task, section 2.13: stdout also carries `done.waiting`, or with `--json` the entry). Plain: `focus: <message>`. With `--json`: one compact JSON line `{"schema":1,"error":{"class":..,"message":..,"taskId":..}}` plus the extra fields of the class (section 0.2, U61) and no plain line. |
 | Notices and warnings | stderr, one line each, never on stdout, never a change of the exit code. Plain: `focus: <message>`. With `--json`: one compact JSON line each, `{"schema":1,"notice":{"kind":..,"taskId":..,"message":..}}`; a writing command also lists them in `notices` on stdout (U54). |
 | Effects | What a command also did (an entry disarmed, a timer stopped, an entry removed from the day). Plain: one line each on stdout after the main line, texts `effect.*`. JSON: `effects`, a list of `{"kind","taskId","date"}` with `kind` one of `entryDisarmed`, `entryRemoved`, `timerStopped`, in the order they happened; `taskId` null for a timer another app started (U59). |
 | No questions | No command ever prompts or waits for input, with or without a terminal (NAT-15). Only `--description -` reads stdin, and only from a pipe or a file: when stdin is a terminal it is a usage error, exit 1, `error.usage.stdinTerminal` (U53). |
@@ -25,8 +25,8 @@ Standards applied: STD-03 (labels, board names, limits and windows come from set
 | Ids | A full id or a unique start of at least 4 characters. Ambiguous: exit 2, `error.ambiguousId` with every match on the same line. A value that is not in the id grammar (`--id ABC`): exit 1. |
 | Boards | `<board>` and `--board` match a board id exactly, else a board title without regard to case; two titles matching is an ambiguity: exit 2, class `ambiguousBoard`, `error.ambiguousBoard`, with the matching board ids in `matches` (U50). Hidden boards can always be named. |
 | Writes | Every write logs an event with its source (`cli:<name>`, default `cli:cli`), the task id and the hash, never the title (I13). `--source` that breaks the grammar is replaced by `cli` without a message. |
-| Stint messages | Stint's own message is shown unchanged after `Stint refused: ` (US-30 AC7, US-51 AC3). Output of the KB write command is never shown; only its error class (US-44 AC10). |
-| Timing | Each command answers within 500 ms on the full fixture (FOC-R73, D28). |
+| Stint messages | Stint's own message is shown after `Stint refused: `, cleaned as ARCHITECTURE 5.6 says (one line, control and format characters removed, at most 200 characters), otherwise as Stint worded it (US-30 AC7, US-51 AC3). Output of the KB write command is never shown; only its error class (US-44 AC10). |
+| Timing | Each command answers within 500 ms on the full fixture, on the success path (the Stint no-answer path waits up to 3 s by design, AD-24) (FOC-R73, D28). |
 | Interactive view | None in v2. |
 
 ### 0.1 Exit codes and error classes
@@ -38,7 +38,7 @@ Standards applied: STD-03 (labels, board names, limits and windows come from set
 | 2 | `notFound`, `ambiguousId`, `boardNotFound`, `ambiguousBoard` | `error.notFound`, `error.ambiguousId`, `error.boardNotFound`, `error.ambiguousBoard`, `error.folderNotFound` |
 | 3 | `conflict` | `error.conflict`, `error.writer.unknown` |
 | 4 | `invalid` (with `field`), `noShownBoard`, `restoreWindowPassed`, `boardGone`, `notPlanned` | `error.invalid.*`, `error.noShownBoard`, `error.restoreWindowPassed`, `error.boardGone`, `error.notPlanned`, `error.notKb` |
-| 5 | `folderGone`, `unreadable`, `notDownloaded`, `writeFailed`, `busy`, `timedOut`, `commandMissing` (KB write command), `newerVersion` | `error.folderGone`, `error.unreadable`, `error.notDownloaded`, `error.writeFailed`, `error.busy`, `error.busyState`, `error.timedOut`, `error.commandMissing.kb`, `error.commandMissing.kbNotTrusted`, `error.newerVersion` |
+| 5 | `folderGone`, `unreadable`, `notDownloaded`, `writeFailed`, `busy`, `timedOut`, `commandMissing` (KB write command), `boardsListUnreadable`, `newerVersion` | `error.folderGone`, `error.unreadable`, `error.notDownloaded`, `error.writeFailed`, `error.busy`, `error.busyState`, `error.timedOut`, `error.commandMissing.kb`, `error.commandMissing.kbNotTrusted`, `error.boardsListUnreadable`, `error.newerVersion` |
 | 6 | `quarantined` | `error.quarantined` |
 | 7 | `stintRefused`, `stintFailed`, `stintNoAnswer` (no answer from Stint within 3 s), `commandMissing` (Stint) | `error.stintRefused`, `error.stintFailed`, `error.stintNoAnswer`, `error.commandMissing.stint`, `error.commandMissing.stintNotTrusted` |
 | 8 | `notConfigured` | `error.notConfigured` |
@@ -68,7 +68,8 @@ Standards applied: STD-03 (labels, board names, limits and windows come from set
 | `stateReset` | `day.json` or `settings.json` did not parse and was reset | `notice.stateReset.day`, `notice.stateReset.settings` |
 | `gateChanged` | the KB gate changed the text of a write | `notice.gateChanged` |
 | `stintRequestFailed` | a stop for a completed or removed task failed; the write still succeeded | `notice.stintRequestFailed` |
-| `entriesLeftDay` | hiding a board or switching the backend took entries off the day | `notice.entriesLeftDay`, `notice.reason.*` |
+| `entriesLeftDay` | hiding a board or switching the backend took entries off the day | `notice.entriesLeftDay.one`, `notice.entriesLeftDay.other`, `notice.reason.*` |
+| `stintStatusStale` | Stint's status says `paused` or `waiting`, is older than 10 minutes and no Stint process runs: it counts as no timer (2-V15) | `notice.stintStatusStale` |
 | `notOnDay`, `noTimer`, `notArmed` | `unplan`, `stop`, `disarm` with nothing to do (exit 0) | `notice.notOnDay`, `notice.noTimer`, `notice.notArmed` |
 | `calendarNotAllowed` | `focus day` and macOS has not granted the CLI calendar access | `day.calendar.notAllowed` |
 
@@ -113,7 +114,7 @@ Each section gives the syntax, the plain output, the JSON, the exit codes and th
 - `overdue <n>d` when the due date is before today on the injected clock, n in calendar days of the current time zone (US-05 AC4 to AC7). Never on a done task.
 - A task without an id (best effort failed, or a read-only board) prints 10 spaces in the id column.
 - `<board>` on home, list and completed, printed as the board title; JSON keeps the board id. `<quadrant label>` on list and completed (`label.unsorted` for none).
-- A horizon that hid tasks adds the last line `list.hiddenLine` (`N later tasks hidden`); nothing hidden, no line (US-53 AC3, US-53 AC11). A `--limit` that cut the list adds `list.moreLine` (`N more not shown`).
+- A horizon that hid tasks adds the last line `list.hiddenLine.one` (`1 later task hidden`) or `list.hiddenLine.other` (`N later tasks hidden`); nothing hidden, no line (US-53 AC3, US-53 AC11). A `--limit` that cut the list adds `list.moreLine` (`N more not shown`).
 
 ### 2.2 `focus boards`
 
@@ -154,7 +155,7 @@ JSON of every task write: `{"schema":1,"task":task,"gate":"unchanged"|"changed",
 | `add <title>` | `--id`, `--board`, `--quadrant`, `--due`, `--duration`, `--description -`, `--note`..., `--link`..., `--subtask`...; defaults: first shown board, unsorted, `added` today; title tokens that look like fields are stored escaped and read back as typed (US-39 AC7, AC8) | `done.added` | 1 bad value or id; 2 board; 4 title, quadrant, notes, links, subtasks, duration, `noShownBoard`; 5; 6 |
 | `edit <id>` | the options of I2 5.2; at least one change, else exit 1 `error.usage.noChange`; `--due` with `--clear-due` (and the other pairs) is exit 1 | `done.edited` | 1; 2; 3; 4 a field or `subtasks`; 5; 6 |
 | `move <id>` | exactly one of `--quadrant K`, `--quadrant none`, `--board B`; the id stays | `done.movedQuadrant`, `done.movedUnsorted`, `done.movedBoard` | 1; 2; 3; 4 `quadrant`; 5 |
-| `state <id> <state>` | `done` is `focus done` | `done.state` (state printed as stored: `open`, `in_progress`, `done`) | 1; 2; 3; 5 |
+| `state <id> <state>` | `done` is `focus done`; `open` or `in-progress` on a done task is a restore with the checks of `focus restore` (2-V12) | `done.state` (state printed as stored: `open`, `in_progress`, `done`); on a done task `done.restored` | 1; 2; 3; 4 `restoreWindowPassed`, `boardGone` (on a done task); 5 |
 | `done <id>` | stops the task's timer and disarms its slot (effects); a failed stop is the notice `stintRequestFailed`, still exit 0 (C5) | `done.completed`; repeat `done.alreadyCompleted` | 2; 3; 5 |
 | `restore <id>` | back to its board within the restore window | `done.restored`; repeat `done.alreadyRestored` | 2; 3; 4 `restoreWindowPassed`, `boardGone`; 5 |
 | `due <id> <date>`, `due <id> --clear-due` | same date grammar as `add` | `done.due`, `done.dueCleared` | 1; 2; 3; 5 |
@@ -167,7 +168,7 @@ The tasks completed within the restore window, from the boards and the done file
 
 ### 2.10 `focus day [--date D]`
 
-Plain: the title line `day.title` (weekday and date), then one line per item in time order, events first at equal start: `<start>-<end>  <kind>  ...` with kind `event`, `task` or `quick` (`label.kind.*`, padded to 5). An event: its title. A task: id, state symbol, title (the title at completion when done), board title, the arm word, `overlaps`. A quick item: its title and `overlaps`. An all-day event (U5) prints first, as `all day  event  <title>`; it never gets or gives `overlaps` (`overlaps` false in the JSON). Nothing: `day.empty`. An entry cut at midnight ends at `24:00`. `--within` is exit 1. Calendar: shown only when calendar inclusion is on and macOS has granted the CLI access (it reads the status, never requests it); not granted or not determined: the notice `calendarNotAllowed` and one `permissionRefused` event per run; inclusion off: nothing on stderr, `calendar` `off` in the JSON says it. A damaged `day.json`: the notice `stateReset`, an empty plan, exit 0.
+Plain: the title line `day.title` (weekday and date), then one line per item in time order, events first at equal start: `<start>-<end>  <kind>  ...` with kind `event`, `task` or `quick` (`label.kind.*`, padded to 5). An event: its title. A task: id, state symbol, title (the title at completion when done), board title, the arm word, `overlaps`. A quick item: its title and `overlaps`. An all-day event (U5) prints first, as `all day  event  <title>`; it never gets or gives `overlaps` (`overlaps` false in the JSON). Nothing: `day.empty`. An entry cut at midnight ends at `24:00`. `--within` is exit 1. Calendar: shown only when calendar inclusion is on and macOS has granted the CLI access (it reads the status, never requests it); not granted or not determined: the notice `calendarNotAllowed` (`day.calendar.notAllowed`, "calendar access is not granted to focus" until the phase 0 spike shows how macOS attributes the CLI's access, K21) and one `permissionRefused` event per run; inclusion off: nothing on stderr, `calendar` `off` in the JSON says it. A damaged `day.json`: the notice `stateReset`, an empty plan, exit 0.
 
 JSON (U51): `{"schema":1,"date","calendar":"shown"|"off"|"notAllowed","events":[{"title","start","end","allDay","overlaps"}],"entries":[{"entryId","kind","taskId","board","title","date","start","end","arm","state","overlaps"}]}`; `state` is the task state, null for a quick item; for an all-day event `start` and `end` are null. Exit: 0, 1 (`usage`), 5 (`folderGone`, `unreadable`, `notDownloaded`), 8. Example: [day.md](examples/day.md).
 
@@ -185,25 +186,25 @@ Removes the entry and ends its timer as FOC-R85; never touches the board file. N
 |---|---|---|---|
 | slot runs, Stint idle | start request (focus and break split of 3.4 and US-29); entry `running` | 0 | `done.started`, `done.startedNoBreak`, `done.startedBreakOnly` |
 | slot later today | entry `armed`, no request | 0 | `done.armed` |
-| Stint's status shows a timer | entry `waiting`, no request | 0 | `done.waiting` |
+| Stint's status shows a timer (an explicit start always sends the request, 2-V6) | the request is sent and Stint refuses; entry `waiting` | 7 `stintRefused` | stdout `done.waiting`, stderr `error.stintRefused` |
 | already running for this task | nothing | 0 | `done.alreadyRunning` |
 | not on today's plan | nothing | 4 `notPlanned` | `error.notPlanned` |
-| Stint refuses with exit 2 (a timer is active that the status did not show yet, AD-27) | entry `waiting` | 7 `stintRefused` | `error.stintRefused` |
+| Stint refuses with exit 2 (a timer is active that the status did not show yet, AD-27) | entry `waiting` | 7 `stintRefused` | stdout `done.waiting`, stderr `error.stintRefused` |
 | Stint refuses in any other way | entry `missed` | 7 `stintRefused` | `error.stintRefused` |
 | no answer in 3 s | entry `missed` | 7 `stintNoAnswer` | `error.stintNoAnswer` |
 | unreadable status, failure | entry `missed` | 7 `stintFailed` | `error.stintFailed` |
 | Stint missing or not trusted | entry `missed` | 7 `commandMissing` | `error.commandMissing.stint*` |
 | answer lost but status shows our timer | entry `running` | 0 | `done.started` |
 
-JSON: `{"schema":1,"entry":entry,"notices":[..],"effects":[..]}`. Exit: 0, 1, 2 (`notFound`), 4 (`notPlanned`), 5 (`busy`, `newerVersion`, `writeFailed`), 7 (`stintRefused`, `stintNoAnswer`, `stintFailed`, `commandMissing`), 8. Never sends pause or resume. Example: [start.md](examples/start.md).
+A refusal that leaves the entry `waiting` still prints the main line on stdout, and with `--json` the entry object, besides the error line on stderr (2-V6). JSON: `{"schema":1,"entry":entry,"notices":[..],"effects":[..]}`. Exit: 0, 1, 2 (`notFound`), 4 (`notPlanned`), 5 (`busy`, `newerVersion`, `writeFailed`), 7 (`stintRefused`, `stintNoAnswer`, `stintFailed`, `commandMissing`), 8. Never sends pause or resume. Example: [start.md](examples/start.md).
 
 ### 2.14 `focus stop`
 
-Asks Stint to stop whatever runs, whoever started it; a Quadrant entry that ran becomes `unarmed`. Nothing runs: notice `noTimer`, exit 0, no request. Plain: `done.stopped`, which stands for the `timerStopped` effect, then the other effects. JSON: `{"schema":1,"notices":[..],"effects":[..]}`. Exit: 0, 7. Other commands print `effect.timerStopped` for a timer of a task and `effect.timerStoppedOther` for a timer another app started (`taskId` null). Example: [stop.md](examples/stop.md).
+Asks Stint to stop whatever runs, whoever started it; a Quadrant entry that ran becomes `unarmed`. Nothing runs: notice `noTimer`, exit 0, no request. Plain: `done.stopped`, which stands for the `timerStopped` effect, then the other effects. JSON: `{"schema":1,"notices":[..],"effects":[..]}`. Exit: 0, 7. A failed stop: exit 7, `error.stintFailed.stop`. Other commands print `effect.timerStopped` for a timer of a task and `effect.timerStoppedOther` for a timer another app started (`taskId` null). Example: [stop.md](examples/stop.md).
 
 ### 2.15 `focus disarm <id>`
 
-Armed, waiting or running: `unarmed` (a running timer is stopped first, effect `timerStopped`). Not armed: notice `notArmed`, exit 0. Plain: `done.disarmed`. JSON as plan. Exit: 0, 1, 2 (`notFound`), 5 (`busy`, `newerVersion`, `writeFailed`), 7 (the stop of a running timer failed: `stintFailed`, `stintNoAnswer`, `commandMissing`), 8. Example: [disarm.md](examples/disarm.md).
+Armed, waiting or running: `unarmed` (a running timer is stopped first, effect `timerStopped`). Not armed: notice `notArmed`, exit 0. A failed stop of the running timer: exit 7, `error.stintFailed.disarm`, and the entry is `unarmed`. Plain: `done.disarmed`. JSON as plan. Exit: 0, 1, 2 (`notFound`), 5 (`busy`, `newerVersion`, `writeFailed`), 7 (the stop of a running timer failed: `stintFailed`, `stintNoAnswer`, `commandMissing`), 8. Example: [disarm.md](examples/disarm.md).
 
 ### 2.16 `focus status`
 
@@ -215,9 +216,9 @@ JSON (U52): `{"schema":1,"timer":{"state","phase","ends","remaining","ref","from
 
 `unarmed` prints nothing; `armed` "armed"; `requested` "starting"; `running` "running"; `waiting` "waiting"; `missed` "missed"; `ended` "ended" (`label.arm.*`, U58). JSON always uses the stored names of 3.4.
 
-### 2.18 `focus backend`, `focus backend set (kb or folder) <path>`
+### 2.18 `focus backend`, `focus backend set (kb or folder) <path> [--write-command <path>]`
 
-`focus backend`: `backend.line`, or `backend.none` when none is set (exit 0). `set`: the path is made absolute; kb needs `boards.json` (else exit 4, `error.notKb`, field `boards.json`, settings unchanged); a folder that does not exist: exit 2 `notFound`, `error.folderNotFound`. Switching takes the old backend's task entries off the day, stops their timer (effects, notice `entriesLeftDay`), keeps quick items and the hidden sets of both backends, and touches no board file of either backend. Creates the state folder and `settings.json` when missing. JSON: `{"schema":1,"backend","folder"}`, and for `set` also `effects` and `notices`. Exit: 0, 1 (`usage`), 2 (`notFound`), 4 (`invalid`, field `boards.json`), 5 (`busy`, `newerVersion`, `writeFailed`); both work without a backend (U56). Example: [backend.md](examples/backend.md).
+`focus backend`: `backend.line`, or `backend.none` when none is set (exit 0). `set`: the path is made absolute; kb needs `boards.json` (else exit 4, `error.notKb`, field `boards.json`, settings unchanged); a folder that does not exist: exit 2 `notFound`, `error.folderNotFound`. `--write-command <path>` (kb only; with `folder` it is exit 1) also sets `kbWriteCommand`, with the trust checks of ARCHITECTURE 6.5 run first: a path that fails them is exit 5, class `commandMissing` with `setting` `kbWriteCommand`, `error.commandMissing.kbNotTrusted`, and the settings stay unchanged (2-V7); the log gets a `backendSwitched` and a `commandPathSet` event, without the path (2-V14). Switching takes the old backend's task entries off the day, stops their timer (effects, notice `entriesLeftDay`), keeps quick items and the hidden sets of both backends, and touches no board file of either backend. Creates the state folder and `settings.json` when missing. JSON: `{"schema":1,"backend","folder"}`, and for `set` also `effects` and `notices`. Exit: 0, 1 (`usage`), 2 (`notFound`), 4 (`invalid`, field `boards.json`), 5 (`busy`, `newerVersion`, `writeFailed`, `commandMissing`); both work without a backend (U56). Example: [backend.md](examples/backend.md).
 
 ### 2.19 `focus log [--limit N]`
 
@@ -269,6 +270,8 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-25 AC8 (main) |  | Not CLI output: shared contract suite (ARCHITECTURE 5.1) |
 | US-25 AC9 (corner) | `focus add "Buy milk" --json` | exit 8, one JSON error line class `notConfigured`, stdout empty (section 0) |
 | US-25 AC10 (corner) | `focus boards` | exit 5 class `folderGone` (`error.folderGone`); settings unchanged |
+| US-25 AC11 (main) | `focus backend set kb <test KB folder> --write-command <path>` | exit 0, `done.backendSet`; `settings.json` holds `kbWriteCommand`; then `focus add` runs the stand-in (2.18, 2-V7) |
+| US-25 AC12 (corner) | `focus backend set kb <test KB folder> --write-command <path>` | exit 5 class `commandMissing`, `setting` `kbWriteCommand` (`error.commandMissing.kbNotTrusted`); settings unchanged (2.18, 2-V7) |
 | US-27 AC1 (main) | `focus boards --json` | exit 0 (2.2) |
 | US-27 AC2 (main) | `focus matrix Errands` | quadrant labels as headings, `Unsorted` part (`label.unsorted`), id first on every task line (2.4, 2.1) |
 | US-27 AC3 (main) | `focus matrix` | the plain lines of 2.4 |
@@ -280,7 +283,7 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-27 AC9 (main) | `focus show <id of X>` | exit 0; the title line shows "New title" (2.7) |
 | US-27 AC10 (corner) | `focus boards` | timing NFR FOC-R73 (section 0, Timing); output as 2.2 to 2.9 |
 | US-27 AC11 (corner) | `focus matrix Nosuch` | exit 2, one line `error.boardNotFound`, stdout empty |
-| US-28 AC1 (main) | `focus matrix Errands --within month` | last line `1 later tasks hidden` (`list.hiddenLine`) |
+| US-28 AC1 (main) | `focus matrix Errands --within month` | last line `1 later task hidden` (`list.hiddenLine.one`) |
 | US-28 AC2 (main) | `focus matrix Errands --within week` | the plain lines of 2.4 |
 | US-28 AC3 (main) | `focus matrix Errands --within 3months` | the plain lines of 2.4 |
 | US-28 AC4 (main) | `focus matrix Errands --within week --json` | JSON `hiddenCount` (2.4) |
@@ -305,8 +308,10 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-30 AC4 (main) |  | Core scheduler; observed as `arm` `waiting` in `focus day --json` (2.10) |
 | US-30 AC5 (main) |  | Core scheduler; observed as `arm` `waiting` in `focus day --json` (2.10) |
 | US-30 AC6 (corner) |  | Core scheduler; observed as `arm` `waiting` in `focus day --json` (2.10) |
-| US-30 AC7 (corner) | `focus start <id of B>` | exit 7 class `stintRefused`, stderr `Stint refused: a timer is already running` (Stint's message unchanged); `arm` `waiting` (2.13) |
+| US-30 AC7 (corner) | `focus start <id of B>` | exit 7 class `stintRefused`, stderr `Stint refused: a timer is already running` (Stint's message after the cleaning of 5.6, which changes nothing in this text); `arm` `waiting` (2.13) |
 | US-30 AC8 (corner) |  | Core scheduler; Stint stand-in request (no CLI output) |
+| US-30 AC9 (corner) | `focus start <id of B>` | exit 7 class `stintRefused`, stderr `Stint refused: a timer is already running`; stdout `done.waiting`; `arm` `waiting` (2.13, 2-V6) |
+| US-30 AC10 (corner) |  | Core scheduler with the fake clock; observed as `arm` `running` in `focus day --json` and the notice `notice.stintStatusStale` (0.3, 2.10) |
 | US-31 AC1 (main) |  | Not CLI output: the entry of X is moved to 11:00 to 11:30 through the core day plan; JSON `arm` |
 | US-31 AC2 (main) |  | Not CLI output: the entry of X is moved to 10:00 to 10:30 through the core day plan; the Stint stand-in receives one start request as in 3.4 (no CLI output) |
 | US-31 AC3 (main) |  | Not CLI output: the entry of X is resized to 10:00 to 11:30 through the core day plan; the Stint stand-in receives one `retime` request as in 3.4 (no CLI output) |
@@ -319,6 +324,7 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-31 AC10 (corner) |  | Core day plan; observed as `arm` `missed` in `focus day --json`; notice in the core list |
 | US-31 AC11 (corner) |  | Not CLI output: the entry of X is moved to 11:00 to 11:30 through the core day plan; JSON `arm` |
 | US-31 AC12 (corner) | `focus day --json`, then `focus start <id of X>` | `arm` `ended` in `focus day --json` (2.10); then `focus start` gives `done.started` and the entry goes on to `arm` `running`, with one start request (2.13, ARCHITECTURE 3.4) |
+| US-31 AC13 (corner) |  | Core arm state machine under `state.lock`; observed as `arm` `unarmed` in `focus day --json` (2.10, 2-V9) |
 | US-32 AC1 (main) | `focus done <id of A> --json` | exit 0; `effects` holds `timerStopped` (2.8, U59) |
 | US-32 AC2 (main) | `focus done <id of A> --json` | `effects` holds `entryDisarmed` (2.8, U59) |
 | US-32 AC3 (main) | `focus done <id of A>` | exit 0; the Stint request of 3.4 (no extra output); main line as 2.8 |
@@ -327,7 +333,11 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-32 AC6 (main) | `focus move <id of A> --board Books` | exit 0; the Stint request of 3.4 (no extra output); main line as 2.8 |
 | US-32 AC7 (corner) | `focus done <id of A>` | exit 0; the Stint request of 3.4 (no extra output); main line as 2.8 |
 | US-32 AC8 (corner) | `focus done <id of A>` | exit 0; the Stint request of 3.4 (no extra output); main line as 2.8 |
-| US-32 AC9 (corner) | `focus done <id of A> --json` | exit 0; `notices` holds `stintRequestFailed` (`notice.stintRequestFailed`); `arm` `running` in `focus day --json` |
+| US-32 AC9 (corner) | `focus done <id of A> --json` | exit 0; `notices` holds `stintRequestFailed` (`notice.stintRequestFailed`); `focus day --json` shows the entry marked done with no `arm`, and `focus status --json` shows the timer with `taskId` null (2.10, 2.16) |
+| US-32 AC10 (corner) |  | Core scheduler and Stint stand-in; the second stop request follows the next status read (no CLI output, 2-V9) |
+| US-32 AC11 (corner) | `focus disarm <id of A>` | exit 0, `done.disarmed`; `arm` `unarmed` in `focus day --json`; the stop request follows Stint's answer (2.15, 2-V9) |
+| US-32 AC12 (corner) | `focus done <id of A>` | exit 0, `done.completed`; the entry is marked done with no `arm`; the stop request follows Stint's answer (2.8, 2-V9) |
+| US-32 AC13 (corner) |  | Core reload after an outside change; Stint stand-in receives one stop request (no CLI output, 2-V9) |
 | US-34 AC1 (main) | `focus boards` | no `hidden` mark (`label.hidden`, 2.2) |
 | US-34 AC2 (main) | `focus boards hide Garden` | exit 0; `hidden` mark in `focus boards`; board file untouched (2.3) |
 | US-34 AC3 (main) | `focus boards show Garden` | exit 0 (2.3) |
@@ -347,7 +357,9 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-35 AC7 (corner) | `focus edit <id of X> --title "New title"` | exit 2, one line `error.notFound` |
 | US-35 AC8 (corner) |  | Not CLI specific: KB git restore; then `focus list` lines (2.6) |
 | US-35 AC9 (corner) | `focus add "Buy milk"` | exit 5 class `commandMissing`, `setting` `kbWriteCommand` (`error.commandMissing.kbNotTrusted`) |
-| US-35 AC10 (corner) | `focus --help` | no option sets `kbWriteCommand` or `stintCommand` in any help (section 0, Help; 2.20) |
+| US-35 AC10 (corner) | `focus --help` | no option sets `stintCommand` in any help; the only way to set `kbWriteCommand` is `focus backend set kb <path> --write-command <path>` (section 0, Help; 2.18, 2.20) |
+| US-35 AC11 (corner) | `focus add "Buy milk"` | exit 5 class `boardsListUnreadable` (`error.boardsListUnreadable`), nothing written (0.1, 2-V10) |
+| US-35 AC12 (corner) | `focus boards --json`, then `focus add "Buy milk" --board Garden` | `health` `unreadable` for "Garden" and `ok` for "Errands" (2.2); `focus add` exit 5 class `unreadable` (`error.unreadable`) |
 | US-36 AC1 (main) | `focus boards` | the plain lines of 2.2 |
 | US-36 AC2 (main) | `focus done <id of X>` | exit 0; stored as I3 or I4 (checked in the files); main line as 2.8 |
 | US-36 AC3 (main) | `focus boards` | one stderr notice `notice.conflictCopy` naming Errands and the copy |
@@ -430,6 +442,9 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-42 AC14 (corner) | `focus restore <id of X>` | exit 4 class `restoreWindowPassed` |
 | US-42 AC15 (corner) | `focus list --json` | the JSON of 2.6 |
 | US-42 AC16 (corner) | `focus show <id of X> --json`, then `focus restore <id of X>` | `focus show` exit 0 with JSON `completedAt` unchanged (2.7); `focus restore` at 2026-12-22 08:01 exit 4, class `restoreWindowPassed` (`error.restoreWindowPassed`, 2.8) |
+| US-42 AC17 (corner) | `focus state <id of X> open --json` | exit 0, JSON task `state` `open`; `done.restored` in plain (2.8, 2-V12) |
+| US-42 AC18 (corner) | `focus state <id of X> in-progress` | exit 4 class `restoreWindowPassed` (`error.restoreWindowPassed`) (2.8, 2-V12) |
+| US-42 AC19 (corner) | `focus show <id of X> --json` twice, then `focus edit <id of X> --add-note "n"` | JSON `completedAt` unchanged on the second read (2.7); the board line holds the `(done ...)` token after the write (2.8) |
 | US-43 AC1 (main) | `focus edit <id of X> --title "My title" --expect H --json` | exit 3, one JSON error line with `taskId` and `hash`, stdout empty (`error.conflict`, 0.2) |
 | US-43 AC2 (main) | `focus edit <id of X> --title "My title" --expect H` | exit 0 (2.8) |
 | US-43 AC3 (main) | `focus edit <id of X> --title "My title" --expect H` | exit 3, `error.conflict` names X and `cli:nightly` (`writer`) |
@@ -445,7 +460,7 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-44 AC1 (main) | `focus add "Buy milk" --id 7f3k9x2m4q --json` | exit 5, one JSON error line with `schema` 1 and `class`, stdout empty |
 | US-44 AC2 (main) | `focus add "Buy milk" --id 7f3k9x2m4q` | exit 0 (2.8) |
 | US-44 AC3 (main) | `focus add "Buy milk"` | exit 5, class `timedOut` (`error.timedOut`) (2.8) |
-| US-44 AC4 (main) | `focus edit <id of X> --title "New"` | exit 5 class `busy`, message "board busy, try again" (`error.busy`) |
+| US-44 AC4 (main) | `focus edit <id of X> --title "New"` | exit 5 class `busy`, message "Errands is busy, try again." (`error.busy`) |
 | US-44 AC5 (main) | `focus add "Buy milk"` | exit 5 class `commandMissing`, message names `kbWriteCommand` (`error.commandMissing.kb`) |
 | US-44 AC6 (main) | `focus add "Store the key abc" --json` | exit 6, class `quarantined` (`error.quarantined`) (2.8) |
 | US-44 AC7 (corner) | `focus add "Buy milk"` | exit 5 class `writeFailed` (`error.writeFailed`) |
@@ -453,6 +468,7 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-44 AC9 (corner) | `focus list --board Errands` | exit 0; notice `notice.boardNewerFormat` |
 | US-44 AC10 (corner) | `focus add "Buy milk"` | stderr holds only the error class, never the command's output (section 0, Stint messages; `error.writeFailed`) |
 | US-44 AC11 (main) |  | Not CLI output: the app's failed-save notice (macOS design) |
+| US-44 AC12 (corner) |  | Not CLI output: the core's `focus` runner limit of the app (ARCHITECTURE 5.5, 2-V16) |
 | US-45 AC1 (main) | `focus edit <id of X> --title "New title"` | exit 0; stored as I3 or I4 (checked in the files); main line as 2.8 |
 | US-45 AC2 (main) | `focus matrix Errands` | exit 0; one stderr line `notice.unreadableLine` with board and line 4 |
 | US-45 AC3 (main) | `focus due 7f3k9x2m4q 2027-01-05` | exit 0; stored as I3 or I4 (checked in the files); main line as 2.8 |
@@ -486,6 +502,7 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-47 AC6 (corner) | `focus log --limit 2 --json` | the JSON of 2.19 |
 | US-47 AC7 (corner) |  | Not CLI output: credential scan of the files |
 | US-47 AC8 (corner) | `focus day` | one `permissionRefused` event; notice `day.calendar.notAllowed` (2.10) |
+| US-47 AC9 (corner) | `focus backend set kb <test KB folder> --write-command <path>`, then `focus log --json` | events `backendSwitched` and `commandPathSet` (setting name only, no path text) (2.18, 2.19, 2-V14) |
 | US-50 AC1 (main) | `focus plan <id of X>` | the plain lines of 2.11 |
 | US-50 AC2 (main) | `focus plan <id of X> --at 14:00 --length 45` | the plain lines of 2.11 |
 | US-50 AC3 (main) | `focus plan <id of X> --date 2026-12-23 --at 10:00` | the plain lines of 2.11 |
@@ -526,7 +543,7 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-52 AC12 (main) | `focus done <id of X>` | exit 0 twice, `done.alreadyCompleted`; first `completedAt` kept |
 | US-52 AC13 (main) | every writing command of I2, 20 times each | timing NFR FOC-R73 for every write (section 0, Timing) |
 | US-52 AC14 (corner) | `focus edit <id of X> --title "New" --json` | newest event `source` `cli:cli` (2.19) |
-| US-53 AC1 (main) | `focus list --within week` | last line `1 later tasks hidden` (`list.hiddenLine`) |
+| US-53 AC1 (main) | `focus list --within week` | last line `1 later task hidden` (`list.hiddenLine.one`) |
 | US-53 AC2 (main) | `focus list --json` | JSON `hiddenCount` (2.6) |
 | US-53 AC3 (corner) | `focus list` | no hidden line when nothing is hidden (2.1) |
 | US-53 AC4 (main) | `focus list --within week --json` | JSON `hiddenCount` (2.6) |
@@ -538,7 +555,7 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-53 AC10 (corner) | `focus list --within 3650d` | exit 0 (2.6) |
 | US-53 AC11 (corner) | `focus matrix Errands --within week` | overdue and undated always listed; no hidden line (2.1) |
 | US-54 AC1 (main) | `focus day` | event, task and quick lines in time order with `HH:MM-HH:MM` (2.10) |
-| US-54 AC2 (main) | `focus day` | exit 0; one stderr line `day.calendar.notAllowed` ("open Quadrant to allow the calendar"); no access request |
+| US-54 AC2 (main) | `focus day` | exit 0; one stderr line `day.calendar.notAllowed` ("calendar access is not granted to focus"); no access request |
 | US-54 AC3 (corner) | `focus day` | exit 0; one stderr line `day.calendar.notAllowed` |
 | US-54 AC4 (main) | `focus start <id of X>` | exit 0, JSON `arm` (2.13) |
 | US-54 AC5 (main) | `focus start <id of X>` | exit 0, JSON `arm` (2.13) |

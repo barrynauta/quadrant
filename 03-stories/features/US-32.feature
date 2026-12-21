@@ -70,4 +70,35 @@ Feature: US-32 [Core] End a timer when its task is completed or leaves my day
     When I run `focus done <id of A> --json`
     Then the command exits 0 and A is done
     And `notices` holds one notice of kind `stintRequestFailed` that names A
-    And `focus day --json` shows the entry of A with `arm` running until the Stint status shows no timer
+    And `focus day --json` shows the entry of A marked done with no `arm` state
+    And `focus status --json` shows the timer with `taskId` null, a timer without a task
+
+  @AC_US-32_AC10 @corner @FOC-R85 @FOC-R97 @AD-24
+  Scenario: US-32 AC10 (corner)
+    Given the Stint stand-in runs the timer Quadrant started for task A and fails the first stop request, then accepts
+    When I run `focus done <id of A>` and then `focus status --json`, and the Stint status is read once more
+    Then the Stint stand-in receives one more stop request after that status read and no further one
+    And the timer then no longer shows
+
+  @AC_US-32_AC11 @corner @FOC-R85 @FOC-R91 @AD-28 @I2
+  Scenario: US-32 AC11 (corner)
+    Given task A is armed from 10:00 to 10:30 and the Stint stand-in delays its answer to the start request by 2 seconds, so the entry of A shows `arm` requested
+    When I run `focus disarm <id of A>` during the delay
+    Then the entry of A shows `arm` unarmed
+    And after the Stint stand-in accepts, it receives one stop request
+    And `focus status --json` shows no timer
+
+  @AC_US-32_AC12 @corner @FOC-R85 @AD-28 @I2
+  Scenario: US-32 AC12 (corner)
+    Given task A is armed from 10:00 to 10:30 and the Stint stand-in delays its answer to the start request by 2 seconds, so the entry of A shows `arm` requested
+    When I run `focus done <id of A>` during the delay
+    Then A is done and the entry of A is marked done with no `arm` state
+    And after the Stint stand-in accepts, it receives one stop request
+
+  @AC_US-32_AC13 @corner @FOC-R85 @FOC-R29 @AD-10
+  Scenario: US-32 AC13 (corner)
+    Given the Stint stand-in runs the timer Quadrant started for task A, which is on today's day plan
+    And another program moves A to the done file of its board
+    When the core reloads the board
+    Then the Stint stand-in receives one stop request
+    And the entry of A shows no `arm` state

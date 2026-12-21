@@ -4,7 +4,7 @@ Status: draft. Approver: designer (Barry). Every visible text of the macOS surfa
 
 Rules for the texts: short sentences; say what happened and what to do; never blame; name the task, the board or the field the text is about; no em or en dashes; times as "09:15 to 09:45"; dates and times in the system locale format; one and many as separate keys (`.one`, `.other`).
 
-Count: 361 keys.
+Count: 374 keys.
 
 | Key | Text | Where |
 |---|---|---|
@@ -64,6 +64,7 @@ Count: 361 keys.
 | `row.onDay` | My day {time} | P1 task row (V1, V2, V5) |
 | `row.onDay.aria` | On my day today at {time} | P1 task row (V1, V2, V5) |
 | `row.date.aria` | Due date {date}, change | P1 task row (V1, V2, V5) |
+| `row.date.none.aria` | No date, change due date | P1 task row (V1, V2, V5) |
 | `rowMenu.open` | Open | P1 R9 context menu |
 | `rowMenu.markDone` | Mark as done | P1 R9 context menu |
 | `rowMenu.moveTo` | Move to | P1 R9 context menu |
@@ -81,6 +82,7 @@ Count: 361 keys.
 | `horizon.switched` | Showing all dates for now. Hide later tasks | P11 hidden-count line |
 | `horizon.switched.aria` | Showing all dates for now. Hide later tasks again | P11 hidden-count line |
 | `horizon.chip.saved` | Up to {horizon} | V2 E2 |
+| `horizon.chip.all` | All dates | V2 E2 |
 | `horizon.chip.switched` | All dates, for now | V2 E2 |
 | `horizon.all` | all dates | V2 E2, SF3 E4 |
 | `horizon.week` | next week | V2 E2, SF3 E4 |
@@ -115,10 +117,13 @@ Count: 361 keys.
 | `duration.otherField` | Minutes | V3 E9 Other… popover, SF4 E4 |
 | `item.subtasks` | Subtasks | V3 Item view |
 | `item.addSubtask` | Add subtask | V3 Item view |
+| `item.removeSubtask` | Remove subtask: {text} | V3 E10 remove button |
 | `item.links` | Links | V3 Item view |
 | `item.addLink` | Add link | V3 Item view |
+| `item.removeLink` | Remove link: {text} | V3 E11 remove button |
 | `item.notes` | Notes | V3 Item view |
 | `item.addNote` | Add note | V3 Item view |
+| `item.removeNote` | Remove note: {text} | V3 E12 remove button |
 | `item.added` | Added {date} | V3 Item view |
 | `item.saveHint` | Return saves, Escape undoes. | V3 Item view |
 | `item.saveHint.description` | Command-Return saves, Escape undoes. | V3 Item view |
@@ -206,7 +211,8 @@ Count: 361 keys.
 | `timer.stop` | Stop | V4 E2 timer strip |
 | `timer.stop.aria` | Stop the timer | V4 E2 timer strip |
 | `timer.aria` | {phase}, {minutes} min left, {task} | V4 E2 timer strip |
-| `done.title` | Done in the last {hours} hours | V5 Done tasks |
+| `done.title.one` | Done in the last hour | V5 Done tasks |
+| `done.title.other` | Done in the last {hours} hours | V5 Done tasks |
 | `done.empty` | Nothing was completed in the last {hours} hours. | V5 Done tasks |
 | `done.completedAt` | Completed {when} | V5 Done tasks |
 | `done.restore` | Restore | V5 Done tasks |
@@ -226,6 +232,7 @@ Count: 361 keys.
 | `notice.missedSlot` | Focus for {title} did not start. Its slot {start} to {end} was missed. | SF1 E4 notices (P2) |
 | `notice.stintMissing` | Stint is not installed, so focus timers cannot start. | SF1 E4 notices (P2) |
 | `notice.stintFailed` | Stint could not {request}: {reason}. | SF1 E4 notices (P2) |
+| `notice.stintStatusStale` | Stint's status is stale (older than 10 minutes, and Stint is not running), so no timer is counted. | SF1 E4 notices (P2) |
 | `notice.stintSays` | Stint: {message} | SF1 E4 notices (P2) |
 | `notice.timerStopped` | The timer for {title} stopped because its slot moved. | SF1 E4 notices (P2) |
 | `request.start` | start the timer | SF1 E4 notices, N3 |
@@ -245,16 +252,20 @@ Count: 361 keys.
 | `notice.hotkey` | The capture hotkey {hotkey} is used by another app. Choose another in Settings. | SF1 E4 notices (P2) |
 | `notice.commandMissing` | The {command} command cannot be found at {path}. | SF1 E4 notices (P2) |
 | `notice.commandNotTrusted` | The {command} command at {path} is not a regular file owned by you, or others may change it, so Quadrant does not run it. | SF1 E4 notices (P2) |
+| `notice.boardsListUnreadable` | The list of boards in the KB (boards.json) cannot be read. The boards stay as they were and nothing is written until it is fixed. | SF1 E4 notices (P2) |
 | `notice.newerVersion` | {file} was written by a newer version of Quadrant. It is open read only. | SF1 E4 notices (P2) |
 | `notice.stateReset` | {file} could not be read and was set aside. Quadrant uses the defaults. | SF1 E4 notices (P2) |
 | `notice.duplicateId` | The id {id} was on {board} and on {otherBoard}. The task on {otherBoard} now has the id {newId}. | SF1 E4 notices (P2), passing |
-| `notice.more` | {count} more notices | SF1 E4 notices (P2) |
-| `notice.more.aria` | {count} more notices, show them | SF1 E4 notices (P2) |
+| `notice.more.one` | 1 more notice | SF1 E4 notices (P2) |
+| `notice.more.other` | {count} more notices | SF1 E4 notices (P2) |
+| `notice.more.aria.one` | 1 more notice, show it | SF1 E4 notices (P2) |
+| `notice.more.aria.other` | {count} more notices, show them | SF1 E4 notices (P2) |
 | `first.welcome.title` | Welcome to Quadrant | V6 First run |
 | `first.welcome.body` | Quadrant reads your boards from one folder. Choose the folder of your knowledge base, the one with boards.json, or use a folder in iCloud Drive. | V6 First run |
 | `first.chooseFolder` | Choose folder… | V6 First run |
 | `first.useICloud` | Use iCloud Drive folder | V6 First run |
-| `first.kbFound` | {folder} holds boards.json with {count} boards. Use it as your knowledge base? | V6 First run |
+| `first.kbFound.one` | {folder} holds boards.json with 1 board. Use it as your knowledge base? | V6 First run |
+| `first.kbFound.other` | {folder} holds boards.json with {count} boards. Use it as your knowledge base? | V6 First run |
 | `first.confirmKB` | Use knowledge base | V6 First run |
 | `first.notKB` | {folder} has no boards.json, so it is not a knowledge base folder. | V6 First run |
 | `first.chooseAgain` | Choose another folder | V6 First run |
@@ -287,7 +298,8 @@ Count: 361 keys.
 | `settings.loginItem` | Open Quadrant at login | SF3 Settings |
 | `settings.horizon` | Show tasks due up to | SF3 Settings |
 | `settings.restoreWindow` | Done tasks can be restored for | SF3 Settings |
-| `settings.restoreWindow.unit` | {hours} hours | SF3 Settings |
+| `settings.restoreWindow.unit.one` | 1 hour | SF3 Settings |
+| `settings.restoreWindow.unit.other` | {hours} hours | SF3 Settings |
 | `settings.poll` | Check for outside changes every | SF3 Settings |
 | `settings.poll.unit` | {seconds} seconds | SF3 Settings |
 | `settings.backend` | Storage | SF3 Settings |
@@ -319,6 +331,7 @@ Count: 361 keys.
 | `settings.snap` | Drag snaps to | SF3 Settings |
 | `settings.minLength` | Shortest item on my day | SF3 Settings |
 | `settings.minutes` | {minutes} min | SF3 Settings |
+| `settings.range` | ({min} to {max}) | SF3 Settings (the range of a stepper) |
 | `settings.hotkey` | Capture hotkey | SF3 Settings |
 | `settings.hotkey.notActive` | Not active: {hotkey} is used by another app. | SF3 Settings |
 | `settings.captureBoard` | Capture to board | SF3 Settings |

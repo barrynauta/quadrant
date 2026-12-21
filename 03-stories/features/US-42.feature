@@ -126,3 +126,28 @@ Feature: US-42 [Core] Complete a task and restore it within a day
     When I run `focus show <id of X> --json` at 2026-12-21 10:00
     Then `completedAt` is still 2026-12-21T08:00:00+01:00
     And at 2026-12-22 08:01 `focus restore <id of X>` exits 4 with the error class `restoreWindowPassed`
+
+  @AC_US-42_AC17 @corner @FOC-R25 @FOC-R28 @I2 @AD-12
+  Scenario: US-42 AC17 (corner)
+    Given task X was completed at 2026-12-21 10:00 and is in the done file of "Errands"
+    And the clock reads 2026-12-21 18:00
+    When I run `focus state <id of X> open --json`
+    Then the command exits 0 and the JSON task has `state` open
+    And the board "Errands" holds X and its done file no longer does
+
+  @AC_US-42_AC18 @corner @FOC-R25 @I2 @STD-07
+  Scenario: US-42 AC18 (corner)
+    Given task X was completed at 2026-12-21 10:00
+    And the clock reads 2026-12-22 10:01
+    When I run `focus state <id of X> in-progress`
+    Then the command exits 4 with the error class `restoreWindowPassed`
+    And no board file and no done file changes
+
+  @AC_US-42_AC19 @corner @FOC-R23 @AD-13 @STD-07 @I3
+  Scenario: US-42 AC19 (corner)
+    Given the clock reads 2026-12-21 08:00 in time zone Europe/Brussels
+    And the board "Errands" holds the line of task X with state `x` and no `(done` token
+    And I ran `focus show <id of X> --json` once
+    When the clock moves to 2026-12-21 20:00 and I run `focus show <id of X> --json` again, and then `focus edit <id of X> --add-note "n"`
+    Then `completedAt` is still 2026-12-21T08:00:00+01:00 on the second read
+    And the line of X in the board then holds the token `(done 2026-12-21T08:00+01:00)`

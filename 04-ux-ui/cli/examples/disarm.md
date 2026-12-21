@@ -52,3 +52,36 @@ focus: 7f3k9x2m4q is not armed; nothing changed.
 ```
 
 Exit code: 0
+
+## Stint fails to stop the running timer
+
+Given: Pay the invoice is running and the `stint stop` call fails with exit 1.
+
+```console
+$ focus disarm m4n5p6q7r8
+```
+
+stderr:
+
+```text
+focus: Stint failed (exit1) to stop the timer of m4n5p6q7r8; m4n5p6q7r8 is disarmed.
+```
+
+Exit code: 7
+
+With `--json`:
+
+```console
+$ focus disarm m4n5p6q7r8 --json
+```
+
+stderr:
+
+```text
+{"schema":1,"error":{"class":"stintFailed","message":"Stint failed (exit1) to stop the timer of m4n5p6q7r8; m4n5p6q7r8 is disarmed.","taskId":"m4n5p6q7r8","errorClass":"exit1"}}
+```
+
+Exit code: 7
+
+`focus day --json` shows the entry with `arm` `unarmed`; the timer shows in `focus status` as a timer without a task.
+

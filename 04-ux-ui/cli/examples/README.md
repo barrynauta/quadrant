@@ -4,7 +4,7 @@ One transcript per command: the command, its plain output, its `--json` output a
 
 ## Fixture
 
-Invented test data (STD-12, D15). Clock 2026-12-21 10:00 (a Monday), time zone Europe/Brussels. Backend: a test KB at `<home>/kb` (`<home>` stands for the home folder; focus prints the full path), with the KB write stand-in. Quadrants: the defaults, keys `#urgent`, `#important`, `#follow-up`, `#low`, with the labels Urgent, Important, Follow-up and Low (U55); Urgent and Important are on home. `boards.json` lists Errands, Garden and Books, in that order; Books is hidden.
+Invented test data (STD-12, D15). Clock 2026-12-21 10:00 (a Monday), time zone Europe/Brussels. Backend: a test KB at `<home>/kb` (`<home>` stands for the home folder; focus prints the full path), with the KB write stand-in. Quadrants: the defaults, keys `#urgent`, `#important`, `#followup`, `#low`, with the labels Urgent, Important, Follow-up and Low (U55); Urgent and Important are on home. `boards.json` lists Errands, Garden and Books, in that order; Books is hidden.
 
 `Errands.md`:
 

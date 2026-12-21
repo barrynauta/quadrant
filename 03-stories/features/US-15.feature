@@ -47,7 +47,7 @@ Feature: US-15 [macOS] Move and resize items on my day
   Scenario: US-15 AC7 (main)
     Given task A is on the day from 10:00 to 10:30 and task B from 10:45 to 11:15
     When Barry drags task B to start at 10:15
-    Then both tasks show the overlap colour accent and the overlap marker
+    Then both tasks show `icon.overlap` and the `color.overlap` edge
     And no prompt shows and neither task moves by itself
 
   @AC_US-15_AC8 @corner @FOC-R43
@@ -91,5 +91,5 @@ Feature: US-15 [macOS] Move and resize items on my day
   Scenario: US-15 AC14 (main)
     Given calendar inclusion is on and an event of Home runs from 10:00 to 11:00
     When Barry places a task from 10:30 to 11:00
-    Then the task shows the overlap colour accent and the overlap marker
-    And the event shows the overlap marker too
+    Then the task shows `icon.overlap` and the `color.overlap` edge
+    And the event shows `icon.overlap` too

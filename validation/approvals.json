@@ -1,26 +1,26 @@
 {
  "01": {
-  "by": "Barry (business owner), 21 Dec 2026: re-recorded after D47 changed FOC-R63: \"Yes. Merge and push please\" (after reading PR #8 and D47)",
+  "by": "Barry (business owner), 21 Dec 2026: re-recorded after the full validation full-r1 was carried: \"yes, approve and merge it\" (full validation full-r1: all 18 questions as proposed, 36 plain corrections as a group)",
   "date": "2026-12-21",
-  "hash": "7fcf5ad708cb",
+  "hash": "72a9c926bcf9",
   "inputs": "e3b0c44298fc"
  },
  "02": {
-  "by": "Barry (business owner and architect), 21 Dec 2026: re-recorded after the step 4 round 04-r1 and D47 changed step 2: \"Yes. Merge and push please\" (after reading PR #8 and D47)",
+  "by": "Barry (business owner and architect), 21 Dec 2026: re-recorded after the full validation full-r1 was carried: \"yes, approve and merge it\" (full validation full-r1: all 18 questions as proposed, 36 plain corrections as a group)",
   "date": "2026-12-21",
-  "hash": "f8a618789ccf",
-  "inputs": "7fcf5ad708cb"
+  "hash": "0942f3e480a1",
+  "inputs": "72a9c926bcf9"
  },
  "03": {
-  "by": "Barry (product owner), 21 Dec 2026: re-recorded after the step 4 round 04-r1 and D47 changed step 3: \"Yes. Merge and push please\" (after reading PR #8 and D47)",
+  "by": "Barry (product owner), 21 Dec 2026: re-recorded after the full validation full-r1 was carried: \"yes, approve and merge it\" (full validation full-r1: all 18 questions as proposed, 36 plain corrections as a group)",
   "date": "2026-12-21",
-  "hash": "e34e2c3f45ab",
-  "inputs": "e5cb9a204679"
+  "hash": "3263602c95b1",
+  "inputs": "bc94e9e27868"
  },
  "04": {
-  "by": "Barry (designer), 21 Dec 2026: \"Yes. Merge and push please\" (after reading PR #8 and D47)",
+  "by": "Barry (designer), 21 Dec 2026: re-recorded after the full validation full-r1 was carried: \"yes, approve and merge it\" (full validation full-r1: all 18 questions as proposed, 36 plain corrections as a group)",
   "date": "2026-12-21",
-  "hash": "85348e65fccc",
-  "inputs": "eea9108b6569"
+  "hash": "77b3e3d1c4ff",
+  "inputs": "c954a5457730"
  }
 }

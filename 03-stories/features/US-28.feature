@@ -12,7 +12,7 @@ Feature: US-28 [Core] Hide tasks due beyond a time horizon
     When I run `focus matrix Errands --within month`
     Then the task due 2027-01-20 is listed
     And the task due 2027-01-21 is not listed
-    And the last line is `1 later tasks hidden`
+    And the last line is `1 later task hidden`
 
   @AC_US-28_AC2 @main @FOC-R18 @STD-07
   Scenario: US-28 AC2 (main)
