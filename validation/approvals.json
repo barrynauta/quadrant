@@ -1,20 +1,26 @@
 {
  "01": {
-  "by": "Barry (business owner), 21 Dec 2026: re-recorded after the step 3 rounds 03-r1 and 03-r2 changed step 1: \"Merged, step 3 approved, re-record steps 1 and 2\" (after reading and merging PR #5)",
+  "by": "Barry (business owner), 21 Dec 2026: re-recorded after D47 changed FOC-R63: \"Yes. Merge and push please\" (after reading PR #8 and D47)",
   "date": "2026-12-21",
-  "hash": "00aae1107078",
+  "hash": "7fcf5ad708cb",
   "inputs": "e3b0c44298fc"
  },
  "02": {
-  "by": "Barry (business owner and architect), 21 Dec 2026: re-recorded after the step 3 rounds 03-r1 and 03-r2 changed step 2: \"Merged, step 3 approved, re-record steps 1 and 2\" (after reading and merging PR #5)",
+  "by": "Barry (business owner and architect), 21 Dec 2026: re-recorded after the step 4 round 04-r1 and D47 changed step 2: \"Yes. Merge and push please\" (after reading PR #8 and D47)",
   "date": "2026-12-21",
-  "hash": "0987ef6ac083",
-  "inputs": "00aae1107078"
+  "hash": "f8a618789ccf",
+  "inputs": "7fcf5ad708cb"
  },
  "03": {
-  "by": "Barry (product owner), 21 Dec 2026: \"Merged, step 3 approved, re-record steps 1 and 2\" (after reading and merging PR #5); re-recorded the same day with the same words after SAIL #51 left the generated feature files out of the approval hash and the feature files gained the @needs_ tags of V3 (no story changed)",
+  "by": "Barry (product owner), 21 Dec 2026: re-recorded after the step 4 round 04-r1 and D47 changed step 3: \"Yes. Merge and push please\" (after reading PR #8 and D47)",
   "date": "2026-12-21",
-  "hash": "1a70a2142e75",
-  "inputs": "2c8d30261ee9"
+  "hash": "e34e2c3f45ab",
+  "inputs": "e5cb9a204679"
+ },
+ "04": {
+  "by": "Barry (designer), 21 Dec 2026: \"Yes. Merge and push please\" (after reading PR #8 and D47)",
+  "date": "2026-12-21",
+  "hash": "85348e65fccc",
+  "inputs": "eea9108b6569"
  }
 }
