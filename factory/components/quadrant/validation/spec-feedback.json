@@ -1,5 +1,110 @@
 {
  "component": "quadrant",
- "counts": {},
- "findings": []
+ "counts": {
+  "major": 3,
+  "minor": 4
+ },
+ "findings": [
+  {
+   "id": "F-001",
+   "target": "cross: US-25/AC9, US-52/AC9, US-38/AC13, US-16/AC8, US-39/AC13",
+   "check": "AC-C07",
+   "severity": "major",
+   "finding": "The CLI specs give one exit code per failure but not the order in which checks run when several apply at once (no backend, bad option, unknown board or id, invalid field, conflict, busy).",
+   "evidence": "COMMANDS 0.1 lists exit 1, 2, 3, 4, 5, 8. US-25/AC9: 'add Buy milk' with no backend exits 8. US-52/AC9: 'list --bogus' with a backend exits 1. US-39/AC13: unknown board exits 2, US-39/AC4: invalid title exits 4. No criterion combines two of them (for example 'add --id ABC' with no backend, or an invalid title for an unknown board). No rule found in COMMANDS 0.x or ARCHITECTURE.",
+   "question": "In which order does the CLI decide: usage (1), backend not set (8), board or id not found (2), field validation (4), conflict (3), storage errors (5)?",
+   "options": [
+    "usage first, then backend, then not found, then validation",
+    "backend first (exit 8), then usage, then the rest"
+   ],
+   "from_20a": [],
+   "rules": [
+    "OWT-A10",
+    "OWT-A05"
+   ],
+   "code": "AC-C07",
+   "step": "20b",
+   "theme": "Other"
+  },
+  {
+   "id": "F-002",
+   "target": "cross: US-13/AC10, US-23/AC8, US-19/AC8",
+   "check": "AC-C04",
+   "severity": "major",
+   "finding": "A task of an unticked board may be placed on the day later (from the terminal) and then shows in the day view, while the widget criterion says no widget lists a task of an unticked board. Whether the medium widget's next day items include it is open.",
+   "evidence": "US-13/AC10: 'a task of the unticked board B was put on today's day from the terminal ... the task shows in its slot with the name of board B'. US-23/AC8: 'board B is unticked and holds an urgent task ... no widget lists the task of board B' (about the urgent list). US-23/AC3: medium widget 'shows those three items' (next day items). US-50/AC13 and US-54/AC13 agree with US-13/AC10.",
+   "question": "Do the next day items of the medium widget include a day entry of an unticked board?",
+   "options": [
+    "yes, same as the day view",
+    "no, the widget leaves out entries of unticked boards"
+   ],
+   "code": "AC-C04",
+   "step": "20b",
+   "theme": "Behaviour and interactions"
+  },
+  {
+   "id": "F-003",
+   "target": "US-31/AC8",
+   "check": "AC-C04",
+   "severity": "major",
+   "finding": "When a resize leaves less than the 5 minute break before the clock, AC8 asks for a focus end at the clock plus a short break, while US-29/AC5 and US-17/AC17 ask for a break only when the focus end has passed.",
+   "evidence": "US-31/AC8: clock 10:50, slot resized to 10:00 to 10:54, 'retime request with --until at 10:50 and --break-until at 10:54'. US-29/AC5: clock 10:57, slot to 11:00, 'asks Stint for the break only, ending at 11:00, with no focus time'. Slot minus 5 minutes is 10:49, already past at 10:50.",
+   "question": "When the computed focus end (slot end minus break) is already past, is the request a break only until the slot end, or a focus until now plus the break?",
+   "options": [
+    "break only, until 10:54 (as US-29/AC5)",
+    "focus until now (10:50), break until 10:54 (as US-31/AC8)"
+   ],
+   "code": "AC-C04",
+   "step": "20b",
+   "theme": "Behaviour and interactions"
+  },
+  {
+   "id": "F-004",
+   "target": "US-18/AC10, US-18/AC11, US-30/AC8",
+   "check": "AC-C02",
+   "severity": "minor",
+   "finding": "The grace limit after which a running status counts as ended (5 s, AD-24) is only tested at 6 s. The boundary has no criterion, so two builders may pick 3 s or 5 s and both pass.",
+   "evidence": "US-18/AC11: 'running with an end of 10:30:00 and the clock reads 10:30:06 ... no running timer'. US-30/AC8: 'ends 6 seconds before the clock'. ARCHITECTURE AD-24: 'running with ends more than 5 s past counts as ended'.",
+   "question": "Add a criterion at 5 s (still running) to pin the boundary?",
+   "code": "AC-C02",
+   "step": "20b",
+   "theme": "Error cases and testability"
+  },
+  {
+   "id": "F-005",
+   "target": "US-20/AC9",
+   "check": "AC-C02",
+   "severity": "minor",
+   "finding": "The criterion is a manual walkthrough judged by the owner and has no automated oracle; it is stated as outside the automated count.",
+   "evidence": "US-20/AC9: 'this is a manual check owned by Barry, covered by the Definition of Done item ux and left out of the automated count (3-V11)'.",
+   "question": "Accepted as a known manual criterion (3-V11)? No change needed if so.",
+   "code": "AC-C02",
+   "step": "20b",
+   "theme": "Error cases and testability"
+  },
+  {
+   "id": "F-006",
+   "target": "cross: US-13/AC10, US-34, US-19/AC8",
+   "check": "AC-C04",
+   "severity": "minor",
+   "finding": "The app says 'unticked' and the CLI says 'hidden' for the same board state; the stories use both for one concept.",
+   "evidence": "US-19/AC8 'Barry unticks board B'; US-34/AC2 'focus boards hide Garden ... marked as hidden'; US-13/AC10 'unticked board B ... from the terminal'; D43.",
+   "question": "Confirm that unticked (app) and hidden (CLI) are one state and the word pair is intended.",
+   "code": "AC-C04",
+   "step": "20b",
+   "theme": "Behaviour and interactions"
+  },
+  {
+   "id": "F-007",
+   "target": "US-02/AC15",
+   "check": "AC-C03",
+   "severity": "minor",
+   "finding": "The size limit that makes an answer unavailable is not in the criterion; the test only uses 300 KB. A builder reads 256 KB from ARCHITECTURE 5.x, but the criterion alone has no limit.",
+   "evidence": "US-02/AC15: 'the weather seam answers with a body of 300 KB ... counts as unavailable'. ARCHITECTURE Open-Meteo row: 'over 256 KB ... unavailable'.",
+   "question": "Name the limit in the Given or leave it to ARCHITECTURE?",
+   "code": "AC-C03",
+   "step": "20b",
+   "theme": "Behaviour and interactions"
+  }
+ ]
 }
