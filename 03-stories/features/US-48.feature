@@ -51,8 +51,9 @@ Feature: US-48 [macOS] See how many tasks the horizon hides, and show them
     When Barry opens the matrix
     Then the task due on 28 Dec is shown and the hidden-count line shows 1
 
-  @AC_US-48_AC8 @corner @FOC-R18 @FOC-R20
+  @AC_US-48_AC8 @corner @FOC-R18 @FOC-R20 @C55
   Scenario: US-48 AC8 (corner)
     Given the horizon is all
     When Barry opens the matrix of a board with tasks due years ahead
-    Then every task is shown and the hidden count is 0
+    Then every task is shown
+    And no hidden-count line is shown

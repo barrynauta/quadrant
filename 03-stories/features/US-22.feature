@@ -35,3 +35,9 @@ Feature: US-22 [macOS] Detach the app into a window
     Given Barry typed a new title in the item view of the detached window and has not saved it
     When Barry closes the window
     Then the popover shows the item view with his unsaved title
+
+  @AC_US-22_AC6 @corner @FOC-R53 @I4 @C57
+  Scenario: US-22 AC6 (corner)
+    Given Barry moved and resized the detached window, closed it and quit the app
+    When the app starts again and Barry detaches the popover
+    Then the window opens at the same position and size

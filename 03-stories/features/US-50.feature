@@ -108,3 +108,17 @@ Feature: US-50 [Core] Plan a task on my day and take it off again
     Given no task has the id zzzz9999zz
     When I run `focus plan zzzz9999zz`
     Then the command exits 2
+
+  @AC_US-50_AC16 @corner @FOC-R96 @FOC-R59 @I2
+  Scenario: US-50 AC16 (corner)
+    Given task X is on the day of 2026-12-22 from 10:00 to 10:30 and on today's day from 14:00 to 14:30
+    When I run `focus unplan <id of X> --date 2026-12-22`
+    Then the command exits 0
+    And `focus day --date 2026-12-22` no longer lists X and `focus day` still lists X from 14:00
+
+  @AC_US-50_AC17 @corner @FOC-R40 @AD-22 @I2 @C53
+  Scenario: US-50 AC17 (corner)
+    Given the clock reads 2026-12-21 23:50 and today holds no entry
+    When I run `focus plan <id of X>`
+    Then the command exits 0
+    And `focus day --json` shows the entry of X on 2026-12-21 starting at 23:45

@@ -27,17 +27,18 @@ Feature: US-20 [macOS] An attractive, themeable and accessible app
   Scenario: US-20 AC4 (main)
     Given the app shows each screen in turn
     When the UI test reads every control
-    Then every control has an accessibility label that contains its visible text
+    Then every control with visible text has an accessibility label that contains that text
+    And every control without visible text has a label that names its action and its state where it has one
 
   @AC_US-20_AC5 @main @FOC-R82
   Scenario: US-20 AC5 (main)
     Given the system text size is set larger
-    When Barry opens the app
-    Then the text of the app is larger where macOS offers it
+    When Barry opens the matrix
+    Then the task titles in the matrix use the system body text style and are shown larger
 
   @AC_US-20_AC6 @main @FOC-R82
   Scenario: US-20 AC6 (main)
-    Given the screens show an overdue task, an in-progress task, a saving task and two overlapping items
+    Given the screens show an overdue task, an in-progress task, a saving task, two overlapping items, tasks in the armed, waiting, missed and running states, and a board in the downloading state
     When the screens are shown in grayscale
     Then each of these states shows its text or icon marker
 
@@ -45,7 +46,7 @@ Feature: US-20 [macOS] An attractive, themeable and accessible app
   Scenario: US-20 AC7 (main)
     Given the matrix and the day view are open
     When the UI test looks for a menu equivalent of each drag
-    Then moving a task to a quadrant, placing a task on the day, moving an item and resizing an item each have a menu item
+    Then moving a task to a quadrant, placing a task on the day, taking a task off the day, moving an item and resizing an item each have a menu item
 
   @AC_US-20_AC8 @main @FOC-R82 @FOC-R95
   Scenario: US-20 AC8 (main)
@@ -57,10 +58,22 @@ Feature: US-20 [macOS] An attractive, themeable and accessible app
   Scenario: US-20 AC9 (main)
     Given the scripted walkthrough covers every screen
     When the walkthrough runs in light and in dark
-    Then each screen passes its review criterion
+    Then each screen passes its review criterion in the step 4 screen specification, judged by Barry in the walkthrough
 
   @AC_US-20_AC10 @corner @FOC-R64
   Scenario: US-20 AC10 (corner)
     Given the theme setting follows the system and the app is open in light mode
     When the system switches to dark mode
     Then the app redraws in the dark theme without a restart
+
+  @AC_US-20_AC11 @corner @FOC-R82 @FOC-R44
+  Scenario: US-20 AC11 (corner)
+    Given VoiceOver is on and the day view shows tasks in the armed, waiting and missed states
+    When VoiceOver reads the tomato control of each task
+    Then VoiceOver reads its action and the state armed, waiting or missed
+
+  @AC_US-20_AC12 @corner @FOC-R82 @FOC-R94
+  Scenario: US-20 AC12 (corner)
+    Given VoiceOver is on and the item view shows a task
+    When Barry saves a title of 201 characters
+    Then VoiceOver reads the refusal that names the title field

@@ -76,3 +76,11 @@ Feature: US-44 [Core] Never show a failed save as saved
     When I run `focus add "Buy milk"`
     Then the event log holds one `writeFailed` event with an error class
     And neither the event log nor the stderr of `focus` holds "private words"
+
+  @AC_US-44_AC11 @main @FOC-R86 @FOC-R95 @AD-39
+  Scenario: US-44 AC11 (main)
+    Given in the app, a date change of a task failed and the failed-save error offers retry and discard
+    When Barry chooses discard
+    Then the view shows the stored date of the task
+    And the failed-save notice and the menu bar mark go away
+    And the board file is unchanged

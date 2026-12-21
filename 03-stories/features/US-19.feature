@@ -58,6 +58,7 @@ Feature: US-19 [macOS] Set up the app in one settings screen
     When Barry unticks board B in settings
     Then the views no longer show board B or its tasks
     And the task of board B leaves the day and is no longer armed
+    And one notice says that 1 day entry left the day because board B was unticked
     And the file of board B is unchanged
 
   @AC_US-19_AC9 @main @FOC-R31
@@ -66,6 +67,7 @@ Feature: US-19 [macOS] Set up the app in one settings screen
     When Barry switches the backend to the folder backend, which does not hold that task
     Then the views reload from the folder backend
     And the scheduled task leaves the day and the quick item stays
+    And one notice says that 1 day entry left the day because the backend changed
 
   @AC_US-19_AC10 @main @FOC-R31 @AD-39
   Scenario: US-19 AC10 (main)
@@ -109,7 +111,7 @@ Feature: US-19 [macOS] Set up the app in one settings screen
 
   @AC_US-19_AC16 @corner @FOC-R98
   Scenario: US-19 AC16 (corner)
-    Given Barry unticked board B, and its task left the day
+    Given Barry unticked board B, its task left the day and the notice said so
     When Barry ticks board B again
     Then the task of board B is not put back on the day
 
@@ -126,3 +128,24 @@ Feature: US-19 [macOS] Set up the app in one settings screen
     When Barry changes the theme
     Then the change is not shown as saved
     And the failed-save error with a retry shows
+
+  @AC_US-19_AC19 @main @FOC-R63 @FOC-R79 @I5 @V1
+  Scenario: US-19 AC19 (main)
+    Given the KB backend is active and the KB write command is set
+    When Barry picks another trusted file as the KB write command in settings
+    Then the settings hold the new KB write command
+    And the next KB write runs the new command
+
+  @AC_US-19_AC20 @corner @FOC-R63 @I5 @V1 @D45
+  Scenario: US-19 AC20 (corner)
+    Given a file exists that other users can write
+    When Barry sets it as the KB write command
+    Then the setting is refused with the one-line reason
+    And the old KB write command stays
+
+  @AC_US-19_AC21 @corner @FOC-R31 @FOC-R86 @AD-39
+  Scenario: US-19 AC21 (corner)
+    Given a failed save of a task waited with its retry, and Barry discarded the change
+    When Barry switches the backend
+    Then the switch is done
+    And the views reload from the new backend

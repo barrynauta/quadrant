@@ -1,6 +1,6 @@
 # Generated from US-32.md by gherkin.py. Do not edit: change the story and run gherkin.py again.
 @US-32 @P2
-Feature: US-32 [Core] End a timer when its task leaves my day
+Feature: US-32 [Core] End a timer when its task is completed or leaves my day
   As a Quadrant user,
   I want an armed or running timer to end when its task is completed, taken off my day or no longer shown,
   so that no timer runs for a task that is gone.

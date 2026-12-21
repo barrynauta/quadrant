@@ -88,3 +88,11 @@ Feature: US-31 [Core] Keep the timer with a task when I replan it
     Given the entry of task X from 09:00 to 09:30 shows `arm` missed and the clock reads 09:45
     When the entry of X is moved to 11:00 to 11:30 through the core day plan
     Then the entry shows `arm` armed for 11:00 to 11:30
+
+  @AC_US-31_AC12 @corner @FOC-R48 @FOC-R44 @I2
+  Scenario: US-31 AC12 (corner)
+    Given the Stint stand-in ran the timer Quadrant started for task X and its status now shows no timer
+    And the clock reads 2026-12-21 10:40 and X is on the day from 10:00 to 11:00
+    When I run `focus day --json`
+    Then the entry of X shows `arm` ended
+    And after `focus start <id of X>` the entry of X shows `arm` armed again and the Stint stand-in receives one start request

@@ -16,7 +16,7 @@ Feature: US-33 [macOS] Stop a timer or disarm a task in the app
   Scenario: US-33 AC2 (main)
     Given the clock reads 09:00 and a task is armed for 10:00 to 11:00
     When Barry disarms the task
-    Then the task shows as not armed
+    Then the task shows as unarmed
     And at 10:00 no start request is sent
 
   @AC_US-33_AC3 @main @FOC-R91 @FOC-R49
@@ -42,7 +42,7 @@ Feature: US-33 [macOS] Stop a timer or disarm a task in the app
   Scenario: US-33 AC6 (corner)
     Given task B waits while another timer runs
     When Barry disarms task B
-    Then task B shows as not armed
+    Then task B shows as unarmed
     And no start request is sent for task B when the other timer ends
 
   @AC_US-33_AC7 @corner @FOC-R44 @FOC-R45
@@ -56,3 +56,4 @@ Feature: US-33 [macOS] Stop a timer or disarm a task in the app
     Given Stint is not installed
     When Barry presses stop
     Then the failed-request notice names what failed
+    And the Stint-missing notice shows

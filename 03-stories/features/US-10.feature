@@ -23,10 +23,10 @@ Feature: US-10 [macOS] Hand a task to Claude Code
 
   @AC_US-10_AC3 @main @FOC-R27
   Scenario: US-10 AC3 (main)
-    Given a handoff is waiting for the marker
-    When Barry presses the send-to-Claude-Code button again
-    Then the button shows the busy state
-    And no second launch configuration is opened
+    Given the marker seam writes the marker only 10 seconds after the launch
+    When Barry presses the send-to-Claude-Code button
+    Then the button shows the busy state right after the press
+    And a second press while the handoff waits for the marker opens no second launch configuration
 
   @AC_US-10_AC4 @main @FOC-R27 @I7
   Scenario: US-10 AC4 (main)

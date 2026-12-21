@@ -84,7 +84,7 @@ Feature: US-43 [Core] Merge changes from other programs without losing any
   Scenario: US-43 AC11 (corner)
     Given the backend is a test folder and the file writer seam changes `Errands.md` between the merge and the replace on every try
     When I run `focus edit <id of X> --title "My title"`
-    Then the command exits 5 after 3 merges
+    Then the command exits 5 after the first merge and 3 redone merges (4 in all)
     And the last change of the seam is the content of `Errands.md`
 
   @AC_US-43_AC12 @main @FOC-R29 @AD-10 @I1 @changes

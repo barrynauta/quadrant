@@ -67,3 +67,35 @@ Feature: US-49 [macOS] Problems that need me stay until I deal with them
     Given an armed slot is missed
     When Quadrant sends its system notification
     Then the notification plays no sound and is sent once
+
+  @AC_US-49_AC11 @main @FOC-R88 @AD-14
+  Scenario: US-49 AC11 (main)
+    Given the folder backend holds `Errands.md` and `Errands 2.md`, and no answer about `Errands 2.md` is kept
+    When the app reads the boards
+    Then the app shows one question that names the board "Errands" and the file `Errands 2.md`
+
+  @AC_US-49_AC12 @main @FOC-R88 @AD-14
+  Scenario: US-49 AC12 (main)
+    Given the app asks whether `Errands 2.md` is a board or a copy
+    When Barry answers that it is a copy
+    Then "Errands 2" is not listed as a board
+    And the conflict-copy notice shows for the board "Errands"
+
+  @AC_US-49_AC13 @corner @FOC-R88 @AD-14
+  Scenario: US-49 AC13 (corner)
+    Given the app asks whether `Errands 2.md` is a board or a copy
+    When Barry answers that it is a board
+    Then "Errands 2" is listed as a board
+
+  @AC_US-49_AC14 @corner @FOC-R88 @AD-14 @STD-03
+  Scenario: US-49 AC14 (corner)
+    Given Barry answered that `Errands 2.md` is a board
+    When the app restarts and reads the boards again
+    Then no question about `Errands 2.md` is shown
+    And the settings hold the answer
+
+  @AC_US-49_AC15 @corner @FOC-R95 @FOC-R30
+  Scenario: US-49 AC15 (corner)
+    Given the outside-change notice names a task
+    When the boards are refreshed twice without any action from Barry
+    Then the outside-change notice still shows, as Barry has not seen it

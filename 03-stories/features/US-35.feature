@@ -7,11 +7,11 @@ Feature: US-35 [Core] Use my knowledge base boards as the backend
 
   @AC_US-35_AC1 @main @FOC-R34 @FOC-R79 @D35 @I5 @AD-07 @I1 @add
   Scenario: US-35 AC1 (main)
-    Given the backend is a test KB with the board "Errands" and the KB write stand-in
-    And the hash of the file of "Errands" is noted before the stand-in runs
+    Given the backend is a test KB with the board "Errands" and the KB write stand-in, which answers success without writing
+    And the hash of every file of the test KB is noted before the stand-in runs
     When I run `focus add "Test task" --id 7f3k9x2m4q --board Errands`
     Then the KB write stand-in receives one request with `version` 1, `op` add, `board` Errands, `id` 7f3k9x2m4q and the title "Test task"
-    And no file of the test KB was written by `focus` itself
+    And every file of the test KB keeps its hash
     And the command exits 0
 
   @AC_US-35_AC2 @main @FOC-R32 @I1 @boards
@@ -26,12 +26,13 @@ Feature: US-35 [Core] Use my knowledge base boards as the backend
     When I run `focus list --board Errands --json`
     Then the task has the title "Call the plumber", `quadrant` `#urgent`, `due` 2026-12-30 and `added` 2026-12-01
 
-  @AC_US-35_AC4 @main @FOC-R32 @FOC-R23 @AD-13 @I3
+  @AC_US-35_AC4 @main @FOC-R32 @FOC-R23 @FOC-R24 @AD-13 @I3 @V2
   Scenario: US-35 AC4 (main)
     Given the clock reads 2026-12-21 08:00 in time zone Europe/Brussels
-    And the done file of "Errands" holds the version 0 line `- [x] Renew the library card (done 7 Dec 2026)`
+    And the done file of "Errands" holds the version 0 line `- [x] Renew the library card (done 7 Dec 2026) <!-- id:q9w8e7r6t5 -->`
     When I run `focus completed --json`
-    Then the task is listed as done with `completedAt` 2026-12-21T08:00+01:00
+    Then the task is not listed
+    And `focus show q9w8e7r6t5 --json` gives `completedAt` 2026-12-07T00:00+01:00
 
   @AC_US-35_AC5 @main @FOC-R34 @I5 @I2
   Scenario: US-35 AC5 (main)
@@ -73,4 +74,4 @@ Feature: US-35 [Core] Use my knowledge base boards as the backend
   Scenario: US-35 AC10 (corner)
     Given a backend is set
     When I read `focus --help` and the help of every command
-    Then no command or option sets `kbWriteCommand` or the Stint command
+    Then no command or option sets `kbWriteCommand` or the Stint command, which are set in the app only (US-37, US-19)

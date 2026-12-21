@@ -71,6 +71,7 @@ Feature: US-26 [macOS] Capture a task from anywhere
     When Barry enters a title of 201 characters and presses Enter
     Then the refusal names the title field
     And nothing is saved
+    And the typed value stays in the field
 
   @AC_US-26_AC11 @corner @FOC-R94 @AD-19
   Scenario: US-26 AC11 (corner)
@@ -104,3 +105,16 @@ Feature: US-26 [macOS] Capture a task from anywhere
     When Quadrant launches
     Then the hotkey-not-registered notice shows
     And settings show the hotkey line with the reason
+
+  @AC_US-26_AC16 @corner @FOC-R34 @FOC-R86 @FOC-R92
+  Scenario: US-26 AC16 (corner)
+    Given the KB write stand-in quarantines the write
+    When Barry captures the task "Call the dentist"
+    Then no file under the state folder, the cache or the log holds the text "Call the dentist"
+
+  @AC_US-26_AC17 @corner @FOC-R56
+  Scenario: US-26 AC17 (corner)
+    Given another app is in front and the capture box is open with a typed title
+    When Barry presses Escape
+    Then the capture box closes and nothing is saved
+    And the app that was in front has the focus again

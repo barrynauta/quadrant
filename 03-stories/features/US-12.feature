@@ -42,7 +42,8 @@ Feature: US-12 [macOS] See my calendar in the day view
   Scenario: US-12 AC6 (main)
     Given the selected calendar Home is no longer available on the Mac
     When Barry opens the day view
-    Then the day view shows no events and the calendar-off line
+    Then the day view shows no events of Home
+    And it shows a line that names the calendar Home and points to the calendar choice in settings
 
   @AC_US-12_AC7 @corner @AD-34
   Scenario: US-12 AC7 (corner)

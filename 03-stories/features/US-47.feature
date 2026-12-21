@@ -26,8 +26,8 @@ Feature: US-47 [Core] Keep a log without my task contents
 
   @AC_US-47_AC4 @main @FOC-R92 @AD-18 @I13
   Scenario: US-47 AC4 (main)
-    Given `log/events.jsonl` is just under 1 MB and `log/events.1.jsonl` exists
-    When I run `focus add "Buy milk"`
+    Given `log/events.jsonl` holds 1,048,500 bytes and `log/events.1.jsonl` exists
+    When I run `focus add "Buy milk"`, whose event is longer than 76 bytes
     Then the old `events.jsonl` is now `events.1.jsonl` and the earlier `events.1.jsonl` is gone
     And the new `events.jsonl` holds the event of this write
 
@@ -49,3 +49,10 @@ Feature: US-47 [Core] Keep a log without my task contents
     Given the shared contract suite and the CLI criteria have run on their test folders
     When the credential scan runs over `settings.json`, the event log and the backend files
     Then it finds no credential pattern
+
+  @AC_US-47_AC8 @corner @FOC-R92 @FOC-R90 @I13
+  Scenario: US-47 AC8 (corner)
+    Given calendar access is refused
+    When I run `focus day`
+    Then the event log holds one `permissionRefused` event
+    And that event holds no task text

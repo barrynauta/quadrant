@@ -8,14 +8,14 @@ Feature: US-15 [macOS] Move and resize items on my day
   @AC_US-15_AC1 @main @FOC-R42 @FLOW.04
   Scenario: US-15 AC1 (main)
     Given a 30 minute task is on the day from 10:00 to 10:30 and the snap step is 15 minutes
-    When Barry drags the task to around 11:07
-    Then the task starts on a whole quarter hour and keeps its 30 minutes
+    When Barry drops the task at 11:07
+    Then the task runs from 11:00 to 11:30
 
   @AC_US-15_AC2 @main @FOC-R42 @FOC-R40
   Scenario: US-15 AC2 (main)
     Given a 30 minute task with a stored duration of 30 minutes is on the day from 10:00 to 10:30
-    When Barry drags its end to make it longer
-    Then its length is a multiple of 15 minutes
+    When Barry drags its end to 10:52
+    Then the task runs from 10:00 to 10:45
     And the stored duration in the board file is still 30 minutes
 
   @AC_US-15_AC3 @main @FOC-R42
@@ -65,8 +65,8 @@ Feature: US-15 [macOS] Move and resize items on my day
   @AC_US-15_AC10 @corner @FOC-R42 @FOC-R63
   Scenario: US-15 AC10 (corner)
     Given the snap step is set to 30 minutes and a task is on the day from 10:00 to 10:30
-    When Barry drags the task to around 11:20
-    Then the task starts on a whole half hour
+    When Barry drops the task at 11:20
+    Then the task runs from 11:30 to 12:00
 
   @AC_US-15_AC11 @corner @FOC-R48 @D23
   Scenario: US-15 AC11 (corner)
@@ -79,3 +79,17 @@ Feature: US-15 [macOS] Move and resize items on my day
     Given a task is on the day of 21 Dec from 23:00 to 23:30
     When Barry drags its end to 00:30
     Then the entry stays on 21 Dec and the day view of 21 Dec shows it cut at midnight
+
+  @AC_US-15_AC13 @corner @FOC-R42 @I4
+  Scenario: US-15 AC13 (corner)
+    Given a task is on the day from 10:00 to 10:30 and the write of the day plan fails
+    When Barry drags the task to 11:00
+    Then the task goes back to 10:00 to 10:30
+    And the failed-save error with a retry shows
+
+  @AC_US-15_AC14 @main @FOC-R43 @FOC-R38 @C54
+  Scenario: US-15 AC14 (main)
+    Given calendar inclusion is on and an event of Home runs from 10:00 to 11:00
+    When Barry places a task from 10:30 to 11:00
+    Then the task shows the overlap colour accent and the overlap marker
+    And the event shows the overlap marker too

@@ -89,6 +89,7 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
     When the clock moves to 10:00
     Then the task shows as missed
     And the failed-request notice names what failed and the task
+    And the Stint-missing notice shows
     And one quiet system notification is sent
 
   @AC_US-17_AC14 @main @FOC-R45 @AD-28
@@ -111,7 +112,7 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
     Then the start request is for task A
     And task B shows the waiting state
 
-  @AC_US-17_AC17 @corner @FOC-R45 @AD-23
+  @AC_US-17_AC17 @corner @FOC-R45 @AD-23 @C4
   Scenario: US-17 AC17 (corner)
     Given an armed task is on the day from 10:00 to 11:00 and the Mac sleeps from 09:50
     When the Mac wakes at 10:57
@@ -141,3 +142,9 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
     Given the clock reads 09:00 in Brussels and a task is armed for 10:00 to 11:00
     When the time zone of the Mac changes to London
     Then the task stays armed for 10:00 to 11:00 London time
+
+  @AC_US-17_AC22 @corner @FOC-R45 @AD-28 @FLOW.05
+  Scenario: US-17 AC22 (corner)
+    Given a task is armed for 10:00 to 11:00 and Quadrant is not running at 10:00
+    When Barry launches Quadrant at 10:20
+    Then the Stint stand-in receives one start request at once, with focus until 10:55 and a break until 11:00

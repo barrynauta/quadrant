@@ -62,3 +62,24 @@ Feature: US-14 [macOS] Add quick items to my day
     When Barry adds a quick item
     Then the quick item is not shown as saved
     And the failed-save error with a retry shows
+
+  @AC_US-14_AC10 @main @FOC-R41 @V8
+  Scenario: US-14 AC10 (main)
+    Given today's day view shows a quick item
+    When Barry chooses the remove menu item of the quick item
+    Then the day view no longer shows the quick item
+    And every board file is unchanged
+
+  @AC_US-14_AC11 @main @FOC-R41 @V8
+  Scenario: US-14 AC11 (main)
+    Given today's day view shows the quick item "Team mtg"
+    When Barry changes its title to "Team meeting"
+    Then the day view shows the quick item "Team meeting" in the same slot
+    And every board file is unchanged
+
+  @AC_US-14_AC12 @corner @FOC-R41 @AD-19 @V8
+  Scenario: US-14 AC12 (corner)
+    Given today's day view shows a quick item
+    When Barry changes its title to one of 201 characters
+    Then the refusal names the title field
+    And the quick item keeps its old title

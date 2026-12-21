@@ -11,12 +11,14 @@ Feature: US-13 [macOS] Put a task on my day
     When Barry chooses send-to-my-day on the task in the matrix
     Then the day view shows the task from 09:15 to 09:45
     And the board file is unchanged
+    And the task in the matrix shows that it is on today's day with its start time
 
   @AC_US-13_AC2 @main @FOC-R40
   Scenario: US-13 AC2 (main)
     Given the clock reads 09:05, the day is empty and a task has a duration of 45 minutes
     When Barry chooses send-to-my-day in the item view of the task
     Then the day view shows the task from 09:15 to 10:00
+    And the task in the matrix shows that it is on today's day with its start time
 
   @AC_US-13_AC3 @main @FOC-R40
   Scenario: US-13 AC3 (main)
@@ -67,3 +69,32 @@ Feature: US-13 [macOS] Put a task on my day
     Given a task of the unticked board B was put on today's day from the terminal
     When Barry opens the day view
     Then the task shows in its slot with the name of board B
+
+  @AC_US-13_AC11 @main @FOC-R96 @FOC-R85
+  Scenario: US-13 AC11 (main)
+    Given a task is armed on today's day from 14:00 to 14:30
+    When Barry chooses the take-off-the-day menu item of the task in the day view
+    Then the day view no longer shows the task
+    And the board file is unchanged
+    And the task is no longer armed
+
+  @AC_US-13_AC12 @corner @FOC-R96 @FOC-R85 @I6
+  Scenario: US-13 AC12 (corner)
+    Given the timer of a task on today's day runs in the Stint stand-in
+    When Barry chooses the take-off-the-day menu item of the task
+    Then the Stint stand-in receives one stop request
+    And the day view no longer shows the task
+
+  @AC_US-13_AC13 @corner @FOC-R40 @AD-22 @C53
+  Scenario: US-13 AC13 (corner)
+    Given the clock reads 23:50 and today's day is empty
+    When Barry chooses send-to-my-day on a task without a duration
+    Then the day view of today shows the task from 23:45, cut at midnight
+    And the task is not placed on tomorrow
+
+  @AC_US-13_AC14 @corner @FOC-R40 @FOC-R43 @C53
+  Scenario: US-13 AC14 (corner)
+    Given the clock reads 09:05 and today's day has no free quarter hour left
+    When Barry chooses send-to-my-day on a task without a duration
+    Then the day view of today shows the task from 23:45, cut at midnight
+    And the task shows the overlap marker

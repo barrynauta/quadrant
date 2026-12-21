@@ -78,3 +78,10 @@ Feature: US-41 [Core] Boards and quadrants come from configuration
     When I run `focus due 7f3k9x2m4q 2027-01-05 --json`
     Then the JSON task has `quadrant` `#urgent`
     And the line of X still holds `#low` in its place
+
+  @AC_US-41_AC12 @corner @FOC-R06 @FOC-R07 @D5
+  Scenario: US-41 AC12 (corner)
+    Given the default quadrants are configured and the hash of every board file is noted
+    When the Eisenhower preset is chosen through the core settings
+    Then the quadrants carry the Eisenhower labels
+    And every board file keeps its hash

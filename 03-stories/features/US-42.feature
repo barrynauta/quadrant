@@ -77,7 +77,7 @@ Feature: US-42 [Core] Complete a task and restore it within a day
     Then X is listed once
     And a following `focus matrix Errands` does not list X
 
-  @AC_US-42_AC10 @corner @FOC-R23 @AD-13 @STD-07
+  @AC_US-42_AC10 @corner @FOC-R23 @AD-13 @STD-07 @V2
   Scenario: US-42 AC10 (corner)
     Given the clock reads 2026-12-21 08:00 in time zone Europe/Brussels
     And the board "Errands" holds the line of task X with state `x` and no `(done` token
@@ -111,3 +111,18 @@ Feature: US-42 [Core] Complete a task and restore it within a day
     When I run `focus restore <id of X>`
     Then the command exits 4
     And the done file still holds X
+
+  @AC_US-42_AC15 @corner @FOC-R02 @FOC-R25 @AD-06 @I1
+  Scenario: US-42 AC15 (corner)
+    Given task X of the board "Errands" was completed 1 hour before the clock and is in the done file
+    And the file writer seam stops `focus restore <id of X>` after the write of `Errands.md`
+    When I run `focus list --json`
+    Then X is listed once, open, on "Errands"
+
+  @AC_US-42_AC16 @corner @FOC-R23 @FOC-R25 @AD-13 @STD-07
+  Scenario: US-42 AC16 (corner)
+    Given the board "Errands" holds the line of task X with state `x` and no `(done` token
+    And `focus show <id of X> --json` ran at 2026-12-21 08:00 in time zone Europe/Brussels
+    When I run `focus show <id of X> --json` at 2026-12-21 10:00
+    Then `completedAt` is still 2026-12-21T08:00+01:00
+    And at 2026-12-22 08:01 `focus restore <id of X>` exits 4 with the error class `restoreWindowPassed`

@@ -40,9 +40,9 @@ Feature: US-37 [macOS] Get started on first run
 
   @AC_US-37_AC6 @main @FOC-R37 @FOC-R38 @C50
   Scenario: US-37 AC6 (main)
-    Given calendar access is granted and the calendar seam holds Home, Sport and the personal calendar
+    Given calendar access is granted and the calendar seam holds Home, Sport and Personal, and macOS names Personal as the default calendar for new events
     When the first run reaches the calendar step
-    Then the calendar list shows with only the personal calendar selected
+    Then the calendar list shows with only Personal selected
 
   @AC_US-37_AC7 @main @FOC-R90 @FLOW.01
   Scenario: US-37 AC7 (main)
@@ -75,9 +75,37 @@ Feature: US-37 [macOS] Get started on first run
     Given the first run picks a test KB folder
     When the file access test records every file the app reads
     Then the app reads no folder outside the picked folder, its state folder, Warp's launch configuration folder and Stint's status folder
+    And the app writes only in the picked folder, its state folder and Warp's launch configuration folder
 
   @AC_US-37_AC12 @corner @FOC-R90
   Scenario: US-37 AC12 (corner)
     Given Barry refuses photo access during the first run and the photo source is Apple Photos
     When Barry opens the home view
     Then the home view shows no photo and the rest shows as usual
+
+  @AC_US-37_AC13 @main @FOC-R35 @FOC-R79 @I5 @D35 @V1
+  Scenario: US-37 AC13 (main)
+    Given the Mac has no Quadrant settings and Barry confirmed the KB backend on a test KB folder
+    When the app asks for the KB write command and Barry picks a trusted file
+    Then the settings hold that file as the KB write command
+    And the first KB write runs that file
+
+  @AC_US-37_AC14 @corner @FOC-R35 @I5 @D45 @V1
+  Scenario: US-37 AC14 (corner)
+    Given Barry confirmed the KB backend at first run
+    When Barry picks a file that other users can write as the KB write command
+    Then the app refuses it with one line that says why
+    And the settings hold no KB write command and the app asks again
+
+  @AC_US-37_AC15 @main @FOC-R33 @FOC-R35 @V5
+  Scenario: US-37 AC15 (main)
+    Given the Mac has no Quadrant settings and no KB is picked
+    When Barry accepts the proposed iCloud Drive folder, which holds no board file
+    Then the app shows the no-boards state
+    And it shows one line that says a board is added as a `.md` file in that folder
+
+  @AC_US-37_AC16 @corner @FOC-R35 @FOC-R68
+  Scenario: US-37 AC16 (corner)
+    Given the saved KB folder is gone at launch
+    When the clock moves 30 seconds past the launch
+    Then the app shows the loading state

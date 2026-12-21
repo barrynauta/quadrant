@@ -45,7 +45,7 @@ Feature: US-46 [Core] Share my day plan and settings safely between app and term
   Scenario: US-46 AC6 (main)
     Given another process holds `state.lock` for 5 seconds
     When I run `focus plan <id of X> --at 10:00`
-    Then the command exits 5 after about 2 seconds
+    Then the command exits 5 between 2.0 and 2.5 seconds after the start, with the error class `busy`
     And `day.json` is unchanged
 
   @AC_US-46_AC7 @corner @FOC-R93 @AD-19 @I4

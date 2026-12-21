@@ -107,3 +107,10 @@ Feature: US-40 [Core] Change a task
     Given task X has the note "Ask first"
     When I run `focus edit <id of X> --add-note "Bring the receipt"`
     Then the child lines of X hold `  note: Ask first` and then `  note: Bring the receipt`
+
+  @AC_US-40_AC16 @corner @FOC-R83 @FOC-R26 @I2
+  Scenario: US-40 AC16 (corner)
+    Given task X has the subtasks "One", ticked, and "Two", open, and no link
+    When I run `focus edit <id of X> --untick-subtask 1 --add-link https://example.org/a --add-subtask "Three"`
+    Then the child lines of X hold `  - [ ] One`, `  - [ ] Two` and `  - [ ] Three` in that order
+    And the child lines of X hold `  link: https://example.org/a`

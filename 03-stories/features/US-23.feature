@@ -79,3 +79,9 @@ Feature: US-23 [macOS] Glance at a desktop widget
     When Barry looks at the large widget
     Then the task is listed without a link
     And the widget writes no id
+
+  @AC_US-23_AC13 @corner @FOC-R55 @FOC-R82 @S8
+  Scenario: US-23 AC13 (corner)
+    Given VoiceOver is on and the widget snapshot holds the focus task T and a timer in focus with 12 minutes left
+    When VoiceOver reads the small widget, once in light and once in dark
+    Then VoiceOver reads task T, the focus state and the time left each time
