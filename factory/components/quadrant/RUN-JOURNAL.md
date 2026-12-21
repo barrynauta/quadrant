@@ -27,3 +27,4 @@
 - SAIL PR #52 (merged, 47e6f4d) fixes the parser split: the inventory now matches the source for all 674 criteria (the 11 split ones included), and the `Traces to:` lines are kept. Gate still passed.
 - `build.yaml` drafted for run 1. Proposed scope: phase 1 of ARCHITECTURE 2.1 (D22): the core, the KB backend, the `focus` CLI, the Stint adapter and the contract suite; the 27 [Core] and [CLI] stories. The macOS app, the folder backend and the widget wait for later runs; the phase 0 spike is done by hand before run 2.
 - `./factory run quadrant run1 --dry-run` shows the plan: store_down and fuzz skipped by the SAT, nothing else missing.
+- Barry confirmed the scope of run 1 on 21 Dec 2026 ("Yes"). Run 1 is not started; it is planned for another evening.

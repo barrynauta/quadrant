@@ -1,5 +1,5 @@
 # Build profile of quadrant, run 1. Drafted 21 Dec 2026 at the handover (05-code/HANDOVER.md, step 6);
-# the scope of run 1 is a PROPOSAL for the operator (Barry), see "scope" below.
+# the scope of run 1 (below) was confirmed by Barry on 21 Dec 2026 ("Yes").
 component: quadrant
 start: bash stack.sh up
 agents:

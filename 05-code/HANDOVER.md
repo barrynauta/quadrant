@@ -19,5 +19,5 @@ Prepared 21 Dec 2026 (session 8be79675), from main after the step 4 approval (PR
 2. **AI risk**: confirmed by Barry on 21 Dec 2026.
 3. **Agent parts of the factory** (separate agents, the engine's briefs in `pipeline/`): 12b inventory review, 20b criteria review, 29 spec feedback, 30 decisions. A decision of step 30 that changes the meaning of an approved step goes back to that step's QUESTIONS.md.
 4. **Gate**: `./factory check_gate quadrant`. Nothing runs past a failing gate.
-5. **Build profile**: `factory/components/quadrant/build.yaml`, drafted 21 Dec 2026. Proposed scope of run 1: phase 1 (core, KB backend, CLI, Stint adapter, contract suite; the 27 [Core] and [CLI] stories). The operator confirms the scope before run 1.
+5. **Build profile**: `factory/components/quadrant/build.yaml`, drafted 21 Dec 2026. Proposed scope of run 1: phase 1 (core, KB backend, CLI, Stint adapter, contract suite; the 27 [Core] and [CLI] stories). Scope confirmed by Barry on 21 Dec 2026 ("Yes").
 6. **The run** (not started): `./factory run quadrant run1 --dry-run`, then `./factory run quadrant run1`. It stops at the gate of step 45; the operator reads the step 70 report before step 7.
