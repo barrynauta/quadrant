@@ -1,0 +1,2 @@
+{"schema": 1, "backend": "kb", "folder": "~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/checks/r2/kb", "kbWriteCommand": "~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/build/kb-write-standin",
+ "stintCommand": "~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/build/stint-standin", "hiddenBoards": {"kb": ["Books"]}}

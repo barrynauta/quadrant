@@ -1,0 +1,26 @@
+{
+  "entries" : [
+    {
+      "arm" : "armed",
+      "armedAt" : null,
+      "boardId" : "Errands",
+      "date" : "2026-12-21",
+      "done" : false,
+      "entryId" : "e1",
+      "kind" : "task",
+      "lengthMinutes" : 30,
+      "startMinute" : 630,
+      "taskId" : "m4n5p6q7r8",
+      "timer" : null,
+      "title" : "Pay the invoice"
+    }
+  ],
+  "failedLogAppends" : 0,
+  "firstSeen" : {
+
+  },
+  "moveJournal" : [
+
+  ],
+  "schema" : 1
+}

@@ -1,0 +1,18 @@
+{
+ "stack": {
+  "ok": true,
+  "line": "no technology_stack in project.yaml: not checked"
+ },
+ "coverage": {
+  "ok": true,
+  "line": "no quality.line_coverage_min: not checked"
+ },
+ "size": {
+  "ok": true,
+  "line": "6369 own lines, 285 criteria, 22.3 lines per criterion (no target: not checked, reported only)"
+ },
+ "interfaces": {
+  "ok": true,
+  "line": "not checked: no WireMock mappings, no stub journal read (0 tried) and no neighbour contract in the input"
+ }
+}

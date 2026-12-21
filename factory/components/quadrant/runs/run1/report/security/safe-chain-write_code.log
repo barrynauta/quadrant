@@ -1,0 +1,96 @@
+{"timestamp":"2026-12-21T21:26:02.843Z","level":"info","message":"Log started, command: python3 -c \nimport json;d=json.load(open('decisions/decisions.json'));print(type(d), list(d.keys()) if isinstance(d,dict) else len(d))"}
+{"timestamp":"2026-12-21T21:26:02.843Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c \nimport json;d=json.load(open('decisions/decisions.json'));print(type(d), list(d.keys()) if isinstance(d,dict) else len(d))"}
+{"timestamp":"2026-12-21T21:26:02.858Z","level":"verbose","message":"python3 -c \nimport json;d=json.load(open('decisions/decisions.json'));print(type(d), list(d.keys()) if isinstance(d,dict) else len(d)) exited with status 0"}
+{"timestamp":"2026-12-21T21:26:05.421Z","level":"info","message":"Log started, command: python3 -c \nimport json;d=json.load(open('decisions/decisions.json'))\nfor x in d: print(json.dumps(x)[:1500]);print()"}
+{"timestamp":"2026-12-21T21:26:05.421Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c \nimport json;d=json.load(open('decisions/decisions.json'))\nfor x in d: print(json.dumps(x)[:1500]);print()"}
+{"timestamp":"2026-12-21T21:26:05.437Z","level":"verbose","message":"python3 -c \nimport json;d=json.load(open('decisions/decisions.json'))\nfor x in d: print(json.dumps(x)[:1500]);print() exited with status 0"}
+{"timestamp":"2026-12-21T21:26:08.182Z","level":"info","message":"Log started, command: python3 -c \nimport json;d=json.load(open('decisions/decisions.json'))\nfor x in d:\n  if x['id'] in ('FD1','E1','E2'): print(x['id'], x['decision']);print()"}
+{"timestamp":"2026-12-21T21:26:08.182Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c \nimport json;d=json.load(open('decisions/decisions.json'))\nfor x in d:\n  if x['id'] in ('FD1','E1','E2'): print(x['id'], x['decision']);print()"}
+{"timestamp":"2026-12-21T21:26:08.199Z","level":"verbose","message":"python3 -c \nimport json;d=json.load(open('decisions/decisions.json'))\nfor x in d:\n  if x['id'] in ('FD1','E1','E2'): print(x['id'], x['decision']);print() exited with status 0"}
+{"timestamp":"2026-12-21T21:26:25.392Z","level":"info","message":"Log started, command: python3 -c \nimport json;d=json.load(open('texts.json'))\ndef walk(x,p=''):\n  if isinstance(x,dict):\n    for k,v in x.items(): walk(v,p+('.' if p else '')+k)\n  else: print(p,'=',json.dumps(x,ensure_ascii=False))\nwalk(d)"}
+{"timestamp":"2026-12-21T21:26:25.392Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c \nimport json;d=json.load(open('texts.json'))\ndef walk(x,p=''):\n  if isinstance(x,dict):\n    for k,v in x.items(): walk(v,p+('.' if p else '')+k)\n  else: print(p,'=',json.dumps(x,ensure_ascii=False))\nwalk(d)"}
+{"timestamp":"2026-12-21T21:26:25.409Z","level":"verbose","message":"python3 -c \nimport json;d=json.load(open('texts.json'))\ndef walk(x,p=''):\n  if isinstance(x,dict):\n    for k,v in x.items(): walk(v,p+('.' if p else '')+k)\n  else: print(p,'=',json.dumps(x,ensure_ascii=False))\nwalk(d) exited with status 0"}
+{"timestamp":"2026-12-21T21:28:16.059Z","level":"info","message":"Log started, command: python3 -c \nimport json;d=json.load(open('rules.json'))\nfor r in d:\n  if r['id'].startswith(('NAT','REUSE')): print(r['id'], r['level'], r['rule'][:260])"}
+{"timestamp":"2026-12-21T21:28:16.059Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c \nimport json;d=json.load(open('rules.json'))\nfor r in d:\n  if r['id'].startswith(('NAT','REUSE')): print(r['id'], r['level'], r['rule'][:260])"}
+{"timestamp":"2026-12-21T21:28:16.075Z","level":"verbose","message":"python3 -c \nimport json;d=json.load(open('rules.json'))\nfor r in d:\n  if r['id'].startswith(('NAT','REUSE')): print(r['id'], r['level'], r['rule'][:260]) exited with status 0"}
+{"timestamp":"2026-12-21T21:39:10.704Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-21T21:39:10.704Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-21T21:39:10.719Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-21T21:43:09.897Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-21T21:43:09.897Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-21T21:43:09.912Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-21T21:46:30.609Z","level":"info","message":"Log started, command: python3 -c \nimport json;d=json.load(open('input/specs/ux/cli/texts.json'));print(type(d), list(d)[:5] if isinstance(d,dict) else d[:2])\n"}
+{"timestamp":"2026-12-21T21:46:30.609Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c \nimport json;d=json.load(open('input/specs/ux/cli/texts.json'));print(type(d), list(d)[:5] if isinstance(d,dict) else d[:2])\n"}
+{"timestamp":"2026-12-21T21:46:30.625Z","level":"verbose","message":"python3 -c \nimport json;d=json.load(open('input/specs/ux/cli/texts.json'));print(type(d), list(d)[:5] if isinstance(d,dict) else d[:2])\n exited with status 0"}
+{"timestamp":"2026-12-21T21:46:35.452Z","level":"info","message":"Log started, command: python3 work/tools/gen_texts.py input/specs/ux/cli/texts.json work/Sources/FocusCLIKit/Texts.swift"}
+{"timestamp":"2026-12-21T21:46:35.453Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 work/tools/gen_texts.py input/specs/ux/cli/texts.json work/Sources/FocusCLIKit/Texts.swift"}
+{"timestamp":"2026-12-21T21:46:35.469Z","level":"verbose","message":"python3 work/tools/gen_texts.py input/specs/ux/cli/texts.json work/Sources/FocusCLIKit/Texts.swift exited with status 0"}
+{"timestamp":"2026-12-21T21:46:35.573Z","level":"info","message":"Log started, command: python3 -c \nimport json;d=json.load(open('input/specs/ux/cli/texts.json'))\nfor k,v in d.items():\n  if not k.startswith('help.'): print(k,'=',repr(v))\n"}
+{"timestamp":"2026-12-21T21:46:35.574Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c \nimport json;d=json.load(open('input/specs/ux/cli/texts.json'))\nfor k,v in d.items():\n  if not k.startswith('help.'): print(k,'=',repr(v))\n"}
+{"timestamp":"2026-12-21T21:46:35.589Z","level":"verbose","message":"python3 -c \nimport json;d=json.load(open('input/specs/ux/cli/texts.json'))\nfor k,v in d.items():\n  if not k.startswith('help.'): print(k,'=',repr(v))\n exited with status 0"}
+{"timestamp":"2026-12-21T21:46:38.738Z","level":"info","message":"Log started, command: python3 -c \nimport json;d=json.load(open('input/specs/ux/cli/texts.json'))\nfor k,v in d.items():\n  if k.startswith('help.'): print(k,'=',repr(v)[:150])\n"}
+{"timestamp":"2026-12-21T21:46:38.738Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c \nimport json;d=json.load(open('input/specs/ux/cli/texts.json'))\nfor k,v in d.items():\n  if k.startswith('help.'): print(k,'=',repr(v)[:150])\n"}
+{"timestamp":"2026-12-21T21:46:38.753Z","level":"verbose","message":"python3 -c \nimport json;d=json.load(open('input/specs/ux/cli/texts.json'))\nfor k,v in d.items():\n  if k.startswith('help.'): print(k,'=',repr(v)[:150])\n exited with status 0"}
+{"timestamp":"2026-12-21T21:47:02.511Z","level":"info","message":"Log started, command: python3 - add.md"}
+{"timestamp":"2026-12-21T21:47:02.511Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 - add.md"}
+{"timestamp":"2026-12-21T21:47:02.527Z","level":"verbose","message":"python3 - add.md exited with status 0"}
+{"timestamp":"2026-12-21T21:47:02.648Z","level":"info","message":"Log started, command: python3 - edit.md"}
+{"timestamp":"2026-12-21T21:47:02.648Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 - edit.md"}
+{"timestamp":"2026-12-21T21:47:02.667Z","level":"verbose","message":"python3 - edit.md exited with status 0"}
+{"timestamp":"2026-12-21T21:47:02.784Z","level":"info","message":"Log started, command: python3 - move.md"}
+{"timestamp":"2026-12-21T21:47:02.784Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 - move.md"}
+{"timestamp":"2026-12-21T21:47:02.802Z","level":"verbose","message":"python3 - move.md exited with status 0"}
+{"timestamp":"2026-12-21T21:47:02.907Z","level":"info","message":"Log started, command: python3 - state.md"}
+{"timestamp":"2026-12-21T21:47:02.907Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 - state.md"}
+{"timestamp":"2026-12-21T21:47:02.925Z","level":"verbose","message":"python3 - state.md exited with status 0"}
+{"timestamp":"2026-12-21T21:47:03.030Z","level":"info","message":"Log started, command: python3 - done.md"}
+{"timestamp":"2026-12-21T21:47:03.030Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 - done.md"}
+{"timestamp":"2026-12-21T21:47:03.045Z","level":"verbose","message":"python3 - done.md exited with status 0"}
+{"timestamp":"2026-12-21T21:47:03.151Z","level":"info","message":"Log started, command: python3 - restore.md"}
+{"timestamp":"2026-12-21T21:47:03.151Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 - restore.md"}
+{"timestamp":"2026-12-21T21:47:03.169Z","level":"verbose","message":"python3 - restore.md exited with status 0"}
+{"timestamp":"2026-12-21T21:47:03.275Z","level":"info","message":"Log started, command: python3 - due.md"}
+{"timestamp":"2026-12-21T21:47:03.275Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 - due.md"}
+{"timestamp":"2026-12-21T21:47:03.292Z","level":"verbose","message":"python3 - due.md exited with status 0"}
+{"timestamp":"2026-12-21T21:47:03.397Z","level":"info","message":"Log started, command: python3 - completed.md"}
+{"timestamp":"2026-12-21T21:47:03.397Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 - completed.md"}
+{"timestamp":"2026-12-21T21:47:03.412Z","level":"verbose","message":"python3 - completed.md exited with status 0"}
+{"timestamp":"2026-12-21T21:53:27.394Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-21T21:53:27.394Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-21T21:53:27.406Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-21T21:53:47.811Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-21T21:53:47.811Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-21T21:53:47.825Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-21T21:55:10.381Z","level":"info","message":"Log started, command: python3 tools/check_examples.py ../input/specs/ux/cli/examples .build/debug checks"}
+{"timestamp":"2026-12-21T21:55:10.381Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 tools/check_examples.py ../input/specs/ux/cli/examples .build/debug checks"}
+{"timestamp":"2026-12-21T21:55:10.445Z","level":"verbose","message":"python3 tools/check_examples.py ../input/specs/ux/cli/examples .build/debug checks exited with status 1"}
+{"timestamp":"2026-12-21T21:55:12.167Z","level":"info","message":"Log started, command: python3 tools/check_examples.py ../input/specs/ux/cli/examples ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/.build/debug ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/checks"}
+{"timestamp":"2026-12-21T21:55:12.167Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 tools/check_examples.py ../input/specs/ux/cli/examples ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/.build/debug ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/checks"}
+{"timestamp":"2026-12-21T21:55:15.981Z","level":"verbose","message":"python3 tools/check_examples.py ../input/specs/ux/cli/examples ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/.build/debug ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/checks exited with status 0"}
+{"timestamp":"2026-12-21T21:55:22.048Z","level":"info","message":"Log started, command: python3 tools/check_examples.py ../input/specs/ux/cli/examples ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/.build/debug ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/checks"}
+{"timestamp":"2026-12-21T21:55:22.049Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 tools/check_examples.py ../input/specs/ux/cli/examples ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/.build/debug ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/checks"}
+{"timestamp":"2026-12-21T21:55:25.773Z","level":"verbose","message":"python3 tools/check_examples.py ../input/specs/ux/cli/examples ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/.build/debug ~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/checks exited with status 0"}
+{"timestamp":"2026-12-21T21:57:13.570Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-21T21:57:13.570Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-21T21:57:13.582Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-21T21:59:13.370Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-21T21:59:13.370Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-21T21:59:13.382Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-21T22:01:54.343Z","level":"info","message":"Log started, command: python3 tools/perf.py 20"}
+{"timestamp":"2026-12-21T22:01:54.344Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 tools/perf.py 20"}
+{"timestamp":"2026-12-21T22:02:26.547Z","level":"verbose","message":"python3 tools/perf.py 20 exited with status 0"}
+{"timestamp":"2026-12-21T22:03:07.588Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-21T22:03:07.588Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-21T22:03:07.600Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-21T22:03:42.956Z","level":"info","message":"Log started, command: python3 tools/perf.py 20"}
+{"timestamp":"2026-12-21T22:03:42.956Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 tools/perf.py 20"}
+{"timestamp":"2026-12-21T22:03:55.935Z","level":"verbose","message":"python3 tools/perf.py 20 exited with status 0"}
+{"timestamp":"2026-12-21T22:04:29.177Z","level":"info","message":"Log started, command: python3 -c \nimport json;d=json.load(open('rules.json'))\nprint(type(d), len(d))\nitems = d if isinstance(d,list) else d.get('rules', d)\nimport itertools\nfor r in (items if isinstance(items,list) else list(items.items()))[:60]:\n    print(str(r)[:230])\n"}
+{"timestamp":"2026-12-21T22:04:29.177Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c \nimport json;d=json.load(open('rules.json'))\nprint(type(d), len(d))\nitems = d if isinstance(d,list) else d.get('rules', d)\nimport itertools\nfor r in (items if isinstance(items,list) else list(items.items()))[:60]:\n    print(str(r)[:230])\n"}
+{"timestamp":"2026-12-21T22:04:29.197Z","level":"verbose","message":"python3 -c \nimport json;d=json.load(open('rules.json'))\nprint(type(d), len(d))\nitems = d if isinstance(d,list) else d.get('rules', d)\nimport itertools\nfor r in (items if isinstance(items,list) else list(items.items()))[:60]:\n    print(str(r)[:230])\n exited with status 0"}
+{"timestamp":"2026-12-21T22:04:37.286Z","level":"info","message":"Log started, command: python3 -"}
+{"timestamp":"2026-12-21T22:04:37.287Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -"}
+{"timestamp":"2026-12-21T22:04:37.300Z","level":"verbose","message":"python3 - exited with status 0"}
+{"timestamp":"2026-12-21T22:08:23.200Z","level":"info","message":"Log started, command: python3 -c \nimport os,re\nbad=[]\nfor d,_,fs in os.walk('.'):\n    if '.build' in d or 'checks' in d: continue\n    for f in fs:\n        p=os.path.join(d,f)\n        try: t=open(p,encoding='utf-8').read()\n        except: continue\n        if '\\u2014' in t or '\\u2013' in t: bad.append(p)\nprint('dash files:', bad)\n"}
+{"timestamp":"2026-12-21T22:08:23.200Z","level":"verbose","message":"Safe-chain: Bypassing safe-chain for non-pip invocation: python3 -c \nimport os,re\nbad=[]\nfor d,_,fs in os.walk('.'):\n    if '.build' in d or 'checks' in d: continue\n    for f in fs:\n        p=os.path.join(d,f)\n        try: t=open(p,encoding='utf-8').read()\n        except: continue\n        if '\\u2014' in t or '\\u2013' in t: bad.append(p)\nprint('dash files:', bad)\n"}
+{"timestamp":"2026-12-21T22:08:23.246Z","level":"verbose","message":"python3 -c \nimport os,re\nbad=[]\nfor d,_,fs in os.walk('.'):\n    if '.build' in d or 'checks' in d: continue\n    for f in fs:\n        p=os.path.join(d,f)\n        try: t=open(p,encoding='utf-8').read()\n        except: continue\n        if '\\u2014' in t or '\\u2013' in t: bad.append(p)\nprint('dash files:', bad)\n exited with status 0"}
