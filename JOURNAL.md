@@ -66,3 +66,12 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Not carried: nothing. New questions raised: none.
 - Checks: check_files 0 errors; check_ids only COV-REQ (98) and COV-BP (12 warnings), no story exists until step 3.
 - Counts after carrying (counts.py): 98 requirements, 12 process steps, 0 decisions in the spec sense, 0 stories, 0 criteria; QUESTIONS.md 57 answered, 0 open. Step 1 awaits Barry's approval.
+
+## Step 1: round 4 carried (2026-12-21)
+
+- Carried: V34 to V36 ("All three as proposed") and the plain corrections of validation round 4 (K3 part 2, K4, K5, K6), approved as a group (validation/01-r4/VERIFIED.md, Approval). No stale decisions: the D40 row was rewritten to its current state.
+- Step 1, 01-requirements/REQUIREMENTS.md: rows changed FOC-R31, R45, R47, R56, R59, R85, R95, R97, R98. No new ids. V34: the CLI may act on a task of any board; such a task on the day is shown in the day view with its board name and its timer works as for any other task; a change of the board choice through the CLI has the same outcome as in settings, applied at once (FOC-R98, R59, R31, R85). V35: a refusal because a timer already runs is a wait, not a failure (FOC-R47, R45, R97); "Stint not installed" counts as a failed request, so an armed start is missed with a notice and the CLI exits with an error, while the one line stays (FOC-R97, R59). V36: with every board unticked the capture box says so in one line with a link to the setting and saves nothing (FOC-R56, R98). Plain corrections: FOC-R31 stops a running timer; FOC-R95 a notice for a failed request to Stint stays until dismissed; FOC-R85 marks "a stop sends no end notification" as Stint's own specification.
+- Other files: 01-requirements/QUESTIONS.md (status line up to V36; the doubled "|" before the Approver cell of V34 to V36 removed, cell text unchanged), LOGBOOK.md (heading, round 4, agent count), README.md (status row and the last Definition of Done item, as in `lifecycle.yaml`), DECISIONS.md (D40 rewritten to its current wording, Approver cell unchanged).
+- Left for step 2: nothing new. New questions raised: none.
+- Checks: check_files 0 errors; check_ids only COV-REQ (98) and COV-BP (12 warnings), no story exists until step 3.
+- Counts after carrying (counts.py): 98 requirements, 12 process steps, 0 decisions in the spec sense, 0 stories, 0 criteria; QUESTIONS.md 60 answered, 0 open. Step 1 awaits a short round 5 and Barry's approval.

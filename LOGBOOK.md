@@ -14,7 +14,7 @@ The steps and their outcomes, in short. The detail is in [JOURNAL.md](JOURNAL.md
 - SAIL got a Personal App SAT: rules, build and test channels for a Mac app and a command line. Engine gaps E1 to E5 closed.
 - D32: the calendar in the day view can be switched on or off, default on with the personal calendar.
 
-## 21 Dec 2026: baseline approved, step 1 written and reviewed twice
+## 21 Dec 2026: baseline approved, step 1 written and reviewed four times
 
 **Baseline.** STD-01 to STD-15 approved, with macOS 27 as minimum and a test quality rule: 80 % line coverage and 80 % mutation score on the core logic, tests traced to criteria (D33).
 
@@ -29,6 +29,8 @@ The steps and their outcomes, in short. The detail is in [JOURNAL.md](JOURNAL.md
 **Round 2.** Eight lenses again, 139 findings, no blockers. A second session ran the same round at the same time into the same folder; the two results were reconciled so nothing was lost. Result: 43 points, 7 questions (V22 to V28), 33 plain corrections.
 
 **Round 3.** A short round on the timer requirements and the new board setting (D43): 24 findings in 13 points, 5 questions answered (V29 to V33), 8 plain corrections. Quadrant has no pause; Stint can pause for other apps. The setting only decides what the app shows.
+
+**Round 4.** 10 findings, 2 of medium weight, in 6 points; 3 questions answered (V34 to V36), plain corrections carried. A short round 5 confirms it.
 
 **Published** as Quadrant (D41).
 
@@ -45,4 +47,4 @@ Changes to SAIL that came out of this run:
 
 ## Cost so far
 
-About 30 agent runs for step 1 and its three review rounds (writer, reviewers, verifiers, carrier). No code built yet.
+About 35 agent runs for step 1 and its four review rounds (writer, reviewers, verifiers, carrier). No code built yet.

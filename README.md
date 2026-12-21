@@ -48,7 +48,7 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | Step | Status |
 |---|---|
 | Baseline (STANDARDS.md) | approved, 21 Dec 2026 |
-| 1 Requirements | three review rounds carried; timer requirements rewritten for Stint (D42), the board setting added (D43, FOC-R98) and checked in round 3; not yet approved |
+| 1 Requirements | four review rounds carried; timer requirements rewritten for Stint (D42), the board setting added (D43, FOC-R98), both checked in rounds 3 and 4; a short round 5 confirms round 4; not yet approved |
 | 2 Architecture | not started |
 | 3 Stories and criteria (with Gherkin) | not started |
 | 4 UX and UI | not started |
@@ -70,7 +70,7 @@ A check right after delivery, before I start using the app (D40). Daily use is n
 - Every screen passes its UX review, with VoiceOver labels and dark mode.
 - Known bugs are fixed or accepted.
 - README and CLI help match the delivered app.
-- Code and documentation are committed and pushed to GitHub.
+- Code and documentation are committed, and pushed to GitHub where the project has a repository there.
 
 ## Licence
 
