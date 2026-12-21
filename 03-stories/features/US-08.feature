@@ -49,7 +49,7 @@ Feature: US-08 [macOS] Tick off a task and undo a mistake
     Then the restore is refused with the board-gone message
     And the task stays in the done file
 
-  @AC_US-08_AC7 @main @FOC-R22
+  @AC_US-08_AC7 @main @FOC-R22 @needs_US-28
   Scenario: US-08 AC7 (main)
     Given the clock reads 21 Dec 2026 10:00 and the horizon is next month
     And a task due on 1 Mar 2027 was completed at 09:00
@@ -69,7 +69,7 @@ Feature: US-08 [macOS] Tick off a task and undo a mistake
     When Barry opens the Done view
     Then the task is listed once
 
-  @AC_US-08_AC10 @corner @FOC-R40 @FOC-R85
+  @AC_US-08_AC10 @corner @FOC-R40 @FOC-R85 @needs_US-13 @needs_US-17
   Scenario: US-08 AC10 (corner)
     Given a task is armed on today's day
     When Barry clicks the done control of the task

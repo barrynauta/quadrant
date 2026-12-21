@@ -44,7 +44,7 @@ Feature: US-04 [macOS] Prioritise each board in a matrix
     When Barry opens the matrix of board A
     Then the matrix shows six quadrants and the unsorted strip
 
-  @AC_US-04_AC7 @main @FOC-R18 @FOC-R19 @D39
+  @AC_US-04_AC7 @main @FOC-R18 @FOC-R19 @D39 @needs_US-28 @needs_US-48
   Scenario: US-04 AC7 (main)
     Given the clock reads 21 Dec 2026 10:00 and the horizon is next month
     And board A holds tasks due on 20 Jan 2027, on 21 Jan 2027, on 1 Dec 2026 and on no date
@@ -85,20 +85,20 @@ Feature: US-04 [macOS] Prioritise each board in a matrix
     Then the capacity warning shows
     And all 501 tasks can be read in the matrix
 
-  @AC_US-04_AC13 @corner @FOC-R89 @AD-15
+  @AC_US-04_AC13 @corner @FOC-R89 @AD-15 @needs_US-36
   Scenario: US-04 AC13 (corner)
     Given the folder backend is active and the file of board A is not yet downloaded
     When Barry opens the matrix of board A
     Then board A shows the downloading state and is not shown as empty
     And no write goes to the file of board A
 
-  @AC_US-04_AC14 @corner @FOC-R89 @AD-15
+  @AC_US-04_AC14 @corner @FOC-R89 @AD-15 @needs_US-36
   Scenario: US-04 AC14 (corner)
     Given the matrix of board A shows the downloading state since 10:00:00 and the file stays not downloaded
     When the clock moves to 10:00:30
     Then board A shows the not-available-offline state with a retry
 
-  @AC_US-04_AC15 @corner @FOC-R89 @AD-15
+  @AC_US-04_AC15 @corner @FOC-R89 @AD-15 @needs_US-36
   Scenario: US-04 AC15 (corner)
     Given the matrix of board A shows the not-available-offline state with a retry
     When Barry chooses the retry

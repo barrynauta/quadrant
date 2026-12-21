@@ -48,7 +48,7 @@ Feature: US-21 [macOS] Quadrant lives in the menu bar
     When the app rests for 10 minutes
     Then it uses under 0.2 % of one core and under 120 MB of memory
 
-  @AC_US-21_AC8 @main @FOC-R74
+  @AC_US-21_AC8 @main @FOC-R74 @needs_US-18
   Scenario: US-21 AC8 (main)
     Given the full fixture is loaded and a Stint timer runs
     When the app rests for 10 minutes with the popover closed
@@ -61,7 +61,7 @@ Feature: US-21 [macOS] Quadrant lives in the menu bar
     Then the minimum macOS version is 27.0
     And the app is signed with the local certificate
 
-  @AC_US-21_AC10 @corner @FOC-R78 @FOC-R68
+  @AC_US-21_AC10 @corner @FOC-R78 @FOC-R68 @needs_US-02
   Scenario: US-21 AC10 (corner)
     Given the weather and photo seams do not answer
     When Barry clicks the menu bar icon
