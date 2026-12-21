@@ -1,0 +1,119 @@
+[
+ {
+  "id": "R-001",
+  "target": "focus plan / start after restoring a task completed on today's plan",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: X1 (step 80 DOC-CHECK): the day entry stays done; plan says Planned, start says not on the plan.",
+  "question": "What do restore and plan do to a done day entry?",
+  "evidence": "quadrant-quadrant-run1b, docs/DOC-CHECK.md X1"
+ },
+ {
+  "id": "R-002",
+  "target": "focus status with no Stint program but an old status file",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: X2: says 'Timer: none running' instead of not installed.",
+  "question": "Does status check the Stint program before the status file?",
+  "evidence": "quadrant-quadrant-run1b, docs/DOC-CHECK.md X2; US-51 AC8"
+ },
+ {
+  "id": "R-003",
+  "target": "focus help <command>",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: X3: prints the top help, though the top help points to it.",
+  "question": "Should help <command> show that command's help?",
+  "evidence": "quadrant-quadrant-run1b, docs/DOC-CHECK.md X3; US-52 AC3"
+ },
+ {
+  "id": "R-004",
+  "target": "options before the command name",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: X4: focus --json boards is refused with exit 1; COMMANDS 0 says options come before or after the arguments.",
+  "question": "May options come before the command name?",
+  "evidence": "quadrant-quadrant-run1b, docs/DOC-CHECK.md X4; COMMANDS 0"
+ },
+ {
+  "id": "R-005",
+  "target": "a task open on its board and done in the done file",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: X5: an interrupted done leaves both; list and completed show it until done runs again.",
+  "question": "Is the double state repaired, and how?",
+  "evidence": "quadrant-quadrant-run1b, docs/DOC-CHECK.md X5; AD-06, FOC-R02"
+ },
+ {
+  "id": "R-006",
+  "target": "US-38 AC7: a stored task gets a new id",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: F1: I5 (KB write command) has no operation to give a stored task a new id.",
+  "question": "Is AC7 built on the KB backend?",
+  "evidence": "quadrant-quadrant-run1b, report/REPORT.md F1; US-38 AC7"
+ },
+ {
+  "id": "R-007",
+  "target": "US-54 story text",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: The story text differs from the contract text of COMMANDS 2.10; the suite asserts the contract.",
+  "question": "Which text wins?",
+  "evidence": "quadrant-quadrant-run1b, report/REPORT.md; tests/work/COVERAGE.md"
+ },
+ {
+  "id": "R-008",
+  "target": "a state or done file that exists but cannot be read (permissions, I/O)",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: ARCHITECTURE 5.4 covers only files that do not parse.",
+  "question": "May the file be replaced, and which exit code?",
+  "evidence": "quadrant-quadrant-run1b, tests/work/COVERAGE.md patch round gap 1"
+ },
+ {
+  "id": "R-009",
+  "target": "boards hide on a board already hidden",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: COMMANDS 2.3 gives done.boardAlready, exit 0, nothing on earlier effects.",
+  "question": "Does a repeat change the day plan?",
+  "evidence": "quadrant-quadrant-run1b, tests/work/COVERAGE.md gap 2"
+ },
+ {
+  "id": "R-010",
+  "target": "an entry left in requested that Stint's status does not show",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: ARCHITECTURE 3.4 names only adoption of a matching timer.",
+  "question": "Missed, or back to armed?",
+  "evidence": "quadrant-quadrant-run1b, tests/work/COVERAGE.md gap 3"
+ },
+ {
+  "id": "R-011",
+  "target": "an entry left in requested that blocks other due entries",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: Arming is done by the core scheduler; the CLI has no tick, so it cannot be observed in run 1.",
+  "question": "When is it tested?",
+  "evidence": "quadrant-quadrant-run1b, tests/work/COVERAGE.md gap 4"
+ },
+ {
+  "id": "R-012",
+  "target": "focus done on a task already completed",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: COMMANDS 2.8 gives only the text done.alreadyCompleted; the scenario reads FOC-R85 as: stop its timer too.",
+  "question": "Does a repeated done stop the task's timer?",
+  "evidence": "quadrant-quadrant-run1b, tests/work/COVERAGE.md gap 5"
+ },
+ {
+  "id": "R-013",
+  "target": "move and done when the source was edited outside between the two writes",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1b: AD-06, FOC-R30 and FOC-R75 point different ways; the design review found the edit can be lost (BoardEngine.swift:191, :275) with exit 0.",
+  "question": "Conflict exit 3, or outside wins with a notice?",
+  "evidence": "quadrant-quadrant-run1b, tests/work/COVERAGE.md gap 6; report/design-review.md finding 2"
+ }
+]
