@@ -7,7 +7,7 @@ Feature: US-21 [macOS] Quadrant lives in the menu bar
 
   @AC_US-21_AC1 @main @FOC-R52 @AD-37
   Scenario: US-21 AC1 (main)
-    Given the app is set to menu bar only
+    Given the main view is not detached to a window
     When the app launches
     Then the menu bar shows the app's icon
     And the Dock shows no icon for the app

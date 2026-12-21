@@ -82,7 +82,7 @@ Feature: US-52 [CLI] Rely on the terminal commands from scripts and agents
     Given task X is open and the clock reads 2026-12-21 10:00
     When I run `focus done <id of X>` twice, the second time at 10:05
     Then both runs exit 0
-    And `completedAt` is 2026-12-21T10:00+01:00
+    And `completedAt` is 2026-12-21T10:00:00+01:00
 
   @AC_US-52_AC13 @main @FOC-R73 @AD-43 @I2
   Scenario: US-52 AC13 (main)

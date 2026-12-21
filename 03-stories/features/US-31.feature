@@ -95,4 +95,4 @@ Feature: US-31 [Core] Keep the timer with a task when I replan it
     And the clock reads 2026-12-21 10:40 and X is on the day from 10:00 to 11:00
     When I run `focus day --json`
     Then the entry of X shows `arm` ended
-    And after `focus start <id of X>` the entry of X shows `arm` armed again and the Stint stand-in receives one start request
+    And after `focus start <id of X>` the entry of X shows `arm` running and the Stint stand-in receives one start request

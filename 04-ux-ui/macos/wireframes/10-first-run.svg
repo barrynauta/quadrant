@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="750" viewBox="0 0 940 750" font-family="-apple-system, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="8" y="16" font-size="11" fill="#666" font-weight="bold" text-anchor="start">V6 First run: steps (each fills the content of the SF2 window, opened by itself at first launch; Back, a plain text button at the bottom left, on every step after the first; Start ends the run)</text>
+<rect x="20" y="30" width="290" height="220" rx="10" fill="#fff" stroke="#666"/>
+<text x="32" y="58" font-size="14" fill="#222" font-weight="bold" text-anchor="start">Welcome to Quadrant</text>
+<text x="32" y="82" font-size="10" fill="#222" text-anchor="start">Quadrant reads your boards from one folder. </text>
+<text x="32" y="96" font-size="10" fill="#222" text-anchor="start">Choose the folder of your knowledge base, </text>
+<text x="32" y="110" font-size="10" fill="#222" text-anchor="start">the one with boards.json, or use a folder in </text>
+<text x="32" y="124" font-size="10" fill="#222" text-anchor="start">iCloud Drive. </text>
+<rect x="203.60000000000002" y="216" width="90.39999999999999" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="248.8" y="231" font-size="11" fill="#222" text-anchor="middle">Choose folder…</text>
+<rect x="56.80000000000004" y="216" width="140.79999999999998" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="127.20000000000003" y="231" font-size="11" fill="#222" text-anchor="middle">Use iCloud Drive folder</text>
+<rect x="325" y="30" width="290" height="220" rx="10" fill="#fff" stroke="#666"/>
+<text x="337" y="82" font-size="10" fill="#222" text-anchor="start">Tasks holds boards.json with 2 boards. Use </text>
+<text x="337" y="96" font-size="10" fill="#222" text-anchor="start">it as your knowledge base? </text>
+<rect x="504" y="216" width="100" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="554" y="231" font-size="11" fill="#222" text-anchor="middle">Use knowledge base</text>
+<rect x="372" y="216" width="128" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="436" y="231" font-size="11" fill="#222" text-anchor="middle">Use iCloud Drive folder</text>
+<rect x="630" y="30" width="290" height="220" rx="10" fill="#fff" stroke="#666"/>
+<text x="642" y="82" font-size="10" fill="#222" text-anchor="start">Tasks has no boards.json, so it is not a </text>
+<text x="642" y="96" font-size="10" fill="#222" text-anchor="start">knowledge base folder. </text>
+<rect x="808" y="216" width="106" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="861" y="231" font-size="11" fill="#222" text-anchor="middle">Choose another folder</text>
+<rect x="676" y="216" width="128" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="740" y="231" font-size="11" fill="#222" text-anchor="middle">Use iCloud Drive folder</text>
+<rect x="20" y="270" width="290" height="220" rx="10" fill="#fff" stroke="#666"/>
+<text x="32" y="322" font-size="10" fill="#222" text-anchor="start">Choose the KB write command. Quadrant writes </text>
+<text x="32" y="336" font-size="10" fill="#222" text-anchor="start">your boards only through it. </text>
+<text x="32" y="360" font-size="9" fill="#b00" text-anchor="start">(x) kbwrite.sh is not a regular file owned by you, or ...</text>
+<rect x="214.8" y="456" width="79.19999999999999" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="254.4" y="471" font-size="11" fill="#222" text-anchor="middle">Choose file…</text>
+<rect x="325" y="270" width="290" height="220" rx="10" fill="#fff" stroke="#666"/>
+<text x="337" y="322" font-size="10" fill="#222" text-anchor="start">Quadrant can show your calendar events in My </text>
+<text x="337" y="336" font-size="10" fill="#222" text-anchor="start">day. macOS asks for access next. </text>
+<text x="337" y="360" font-size="9" fill="#222" text-anchor="start">Show events of these calendars: [x] Personal [ ] Home [ ] Sport</text>
+<rect x="542.2" y="456" width="56.8" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="570.6" y="471" font-size="11" fill="#222" text-anchor="middle">Continue</text>
+<rect x="485.00000000000006" y="456" width="51.199999999999996" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="510.6000000000001" y="471" font-size="11" fill="#222" text-anchor="middle">Not now</text>
+<rect x="630" y="270" width="290" height="220" rx="10" fill="#fff" stroke="#666"/>
+<text x="642" y="322" font-size="10" fill="#222" text-anchor="start">Quadrant can show a photo of the day from </text>
+<text x="642" y="336" font-size="10" fill="#222" text-anchor="start">one album. macOS asks for access to Photos </text>
+<text x="642" y="350" font-size="10" fill="#222" text-anchor="start">next. </text>
+<rect x="847.2" y="456" width="56.8" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="875.6" y="471" font-size="11" fill="#222" text-anchor="middle">Continue</text>
+<rect x="790.0" y="456" width="51.199999999999996" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="815.6" y="471" font-size="11" fill="#222" text-anchor="middle">Not now</text>
+<text x="339" y="231" font-size="11" fill="#0a5fd8" text-anchor="start">Back</text>
+<text x="644" y="231" font-size="11" fill="#0a5fd8" text-anchor="start">Back</text>
+<text x="34" y="471" font-size="11" fill="#0a5fd8" text-anchor="start">Back</text>
+<text x="339" y="471" font-size="11" fill="#0a5fd8" text-anchor="start">Back</text>
+<text x="644" y="471" font-size="11" fill="#0a5fd8" text-anchor="start">Back</text>
+<rect x="20" y="510" width="290" height="220" rx="10" fill="#fff" stroke="#666"/>
+<text x="32" y="530" font-size="9" fill="#666" text-anchor="start">(after the photo step: the last step)</text>
+<rect x="238" y="696" width="56" height="22" rx="5" fill="#2a6fdb" stroke="#1d56b0"/>
+<text x="266" y="711" font-size="11" fill="#fff" text-anchor="middle">Start</text>
+<text x="34" y="711" font-size="11" fill="#0a5fd8" text-anchor="start">Back</text>
+</svg>

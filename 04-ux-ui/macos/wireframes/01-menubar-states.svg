@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="200" viewBox="0 0 560 200" font-family="-apple-system, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="8" y="16" font-size="11" fill="#666" font-weight="bold" text-anchor="start">MB1 menu bar icon: states (template image, light and dark)</text>
+<rect x="20" y="30" width="520" height="26" rx="3" fill="#e9e9e9" stroke="#aaa"/>
+<text x="30" y="47" font-size="10" fill="#666" text-anchor="start">idle</text>
+<circle cx="337.0" cy="43.0" r="7.0" fill="#ddd" stroke="#888"><title>square.grid.2x2</title></circle>
+<text x="420" y="47" font-size="12" fill="#222" text-anchor="start"></text>
+<rect x="20" y="62" width="520" height="26" rx="3" fill="#e9e9e9" stroke="#aaa"/>
+<text x="30" y="79" font-size="10" fill="#666" text-anchor="start">timer running</text>
+<circle cx="337.0" cy="75.0" r="7.0" fill="#ddd" stroke="#888"><title>timer</title></circle>
+<text x="420" y="79" font-size="12" fill="#222" text-anchor="start">12 min</text>
+<rect x="20" y="94" width="520" height="26" rx="3" fill="#e9e9e9" stroke="#aaa"/>
+<text x="30" y="111" font-size="10" fill="#666" text-anchor="start">paused</text>
+<circle cx="337.0" cy="107.0" r="7.0" fill="#ddd" stroke="#888"><title>square.grid.2x2</title></circle>
+<text x="420" y="111" font-size="12" fill="#222" text-anchor="start">Paused</text>
+<rect x="20" y="126" width="520" height="26" rx="3" fill="#e9e9e9" stroke="#aaa"/>
+<text x="30" y="143" font-size="10" fill="#666" text-anchor="start">notice waits</text>
+<circle cx="337.0" cy="139.0" r="7.0" fill="#ddd" stroke="#888"><title>square.grid.2x2</title></circle>
+<text x="420" y="143" font-size="12" fill="#222" text-anchor="start">(dot badge)</text>
+<rect x="20" y="158" width="520" height="26" rx="3" fill="#e9e9e9" stroke="#aaa"/>
+<text x="30" y="175" font-size="10" fill="#666" text-anchor="start">timer and notice</text>
+<circle cx="337.0" cy="171.0" r="7.0" fill="#ddd" stroke="#888"><title>timer</title></circle>
+<text x="420" y="175" font-size="12" fill="#222" text-anchor="start">4 min (dot)</text>
+</svg>

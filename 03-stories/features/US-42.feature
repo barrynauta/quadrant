@@ -11,7 +11,7 @@ Feature: US-42 [Core] Complete a task and restore it within a day
     And task X of the board "Errands" is open
     When I run `focus done <id of X> --json`
     Then the command exits 0
-    And the JSON task has `state` done and `completedAt` 2026-12-21T10:00+01:00
+    And the JSON task has `state` done and `completedAt` 2026-12-21T10:00:00+01:00
     And `focus matrix Errands` no longer lists X
 
   @AC_US-42_AC2 @main @FOC-R24 @FOC-R58 @I1 @readDone
@@ -53,14 +53,14 @@ Feature: US-42 [Core] Complete a task and restore it within a day
     And task X was completed at 2026-12-21 10:00
     When I run `focus done <id of X> --json`
     Then the command exits 0
-    And `completedAt` is still 2026-12-21T10:00+01:00
+    And `completedAt` is still 2026-12-21T10:00:00+01:00
     And no file changes
 
   @AC_US-42_AC7 @main @FOC-R23 @FOC-R03 @I2
   Scenario: US-42 AC7 (main)
     Given the clock reads 2026-12-21 10:00 in time zone Europe/Brussels and task X is open
     When I run `focus state <id of X> done --json`
-    Then the JSON task has `state` done and `completedAt` 2026-12-21T10:00+01:00
+    Then the JSON task has `state` done and `completedAt` 2026-12-21T10:00:00+01:00
 
   @AC_US-42_AC8 @main @FOC-R25 @C12
   Scenario: US-42 AC8 (main)
@@ -82,7 +82,7 @@ Feature: US-42 [Core] Complete a task and restore it within a day
     Given the clock reads 2026-12-21 08:00 in time zone Europe/Brussels
     And the board "Errands" holds the line of task X with state `x` and no `(done` token
     When I run `focus show <id of X> --json`
-    Then `completedAt` is 2026-12-21T08:00+01:00
+    Then `completedAt` is 2026-12-21T08:00:00+01:00
 
   @AC_US-42_AC11 @corner @FOC-R25 @STD-03
   Scenario: US-42 AC11 (corner)
@@ -124,5 +124,5 @@ Feature: US-42 [Core] Complete a task and restore it within a day
     Given the board "Errands" holds the line of task X with state `x` and no `(done` token
     And `focus show <id of X> --json` ran at 2026-12-21 08:00 in time zone Europe/Brussels
     When I run `focus show <id of X> --json` at 2026-12-21 10:00
-    Then `completedAt` is still 2026-12-21T08:00+01:00
+    Then `completedAt` is still 2026-12-21T08:00:00+01:00
     And at 2026-12-22 08:01 `focus restore <id of X>` exits 4 with the error class `restoreWindowPassed`
