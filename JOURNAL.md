@@ -75,3 +75,7 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Left for step 2: nothing new. New questions raised: none.
 - Checks: check_files 0 errors; check_ids only COV-REQ (98) and COV-BP (12 warnings), no story exists until step 3.
 - Counts after carrying (counts.py): 98 requirements, 12 process steps, 0 decisions in the spec sense, 0 stories, 0 criteria; QUESTIONS.md 60 answered, 0 open. Step 1 awaits a short round 5 and Barry's approval.
+
+## Step 1: round 5 (2026-12-21)
+
+- One lens (REQ) on the round 4 carry: 0 high or medium findings, 2 minor wording points (FOC-R59 exit status, FOC-R85 wording), carried as plain corrections. The stop condition of D37 is met for step 1. No new questions.

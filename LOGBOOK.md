@@ -32,6 +32,8 @@ The steps and their outcomes, in short. The detail is in [JOURNAL.md](JOURNAL.md
 
 **Round 4.** 10 findings, 2 of medium weight, in 6 points; 3 questions answered (V34 to V36), plain corrections carried. A short round 5 confirms it.
 
+**Round 5.** One reviewer on the last changes: nothing of medium or high weight, two wording fixes. Step 1 meets the stop rule (D37).
+
 **Published** as Quadrant (D41).
 
 **Timer out** (D42): the focus and break timer becomes its own app, Stint, shared by Focus Board and Quadrant. The timer requirements are rewritten before step 1 is approved.
@@ -47,4 +49,4 @@ Changes to SAIL that came out of this run:
 
 ## Cost so far
 
-About 35 agent runs for step 1 and its four review rounds (writer, reviewers, verifiers, carrier). No code built yet.
+About 36 agent runs for step 1 and its four review rounds (writer, reviewers, verifiers, carrier). No code built yet.
