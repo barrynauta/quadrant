@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="800" viewBox="0 0 460 800" font-family="-apple-system, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="8" y="16" font-size="11" fill="#666" font-weight="bold" text-anchor="start">V4 My day: timer strip, all-day band, events, tasks, quick item, overlap, arm states</text>
+<text x="20" y="650" font-size="9" fill="#a05" text-anchor="start">Popover 420 x 600 pt; content below the fold scrolls.</text>
+<rect x="20" y="30" width="420" height="600" rx="10" fill="#fff" stroke="#666"/>
+<rect x="20" y="30" width="420" height="36" rx="0" fill="#f2f2f2" stroke="#bbb"/>
+<rect x="32" y="37" width="78" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="71.0" y="52" font-size="11" fill="#222" text-anchor="middle">Home</text>
+<rect x="110" y="37" width="78" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="149.0" y="52" font-size="11" fill="#222" text-anchor="middle">Matrix</text>
+<rect x="188" y="37" width="70" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="223.0" y="52" font-size="11" fill="#222" text-anchor="middle">My day</text>
+<rect x="188" y="37" width="70" height="22" rx="5" fill="none" stroke="#333"/>
+<circle cx="389.0" cy="48.0" r="7.0" fill="#ddd" stroke="#888"><title>arrow.clockwise</title></circle>
+<circle cx="419.0" cy="48.0" r="7.0" fill="#ddd" stroke="#888"><title>ellipsis.circle</title></circle>
+<text x="30" y="88" font-size="14" fill="#06c" text-anchor="start">&lt;</text>
+<text x="230" y="88" font-size="13" fill="#222" font-weight="bold" text-anchor="middle">Mon 21 Dec 2026</text>
+<text x="420" y="88" font-size="14" fill="#06c" text-anchor="start">&gt;</text>
+<rect x="350" y="74" width="50" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="375.0" y="89" font-size="11" fill="#222" text-anchor="middle">Today</text>
+<rect x="30" y="100" width="400" height="44" rx="8" fill="#eef7ee" stroke="#7a7"/>
+<text x="40" y="118" font-size="11" fill="#222" font-weight="bold" text-anchor="start">Focus</text>
+<text x="40" y="136" font-size="10" fill="#444" text-anchor="start">Write report</text>
+<text x="220" y="130" font-size="16" fill="#222" text-anchor="middle">12 min left</text>
+<rect x="350" y="111" width="70" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="385.0" y="126" font-size="11" fill="#222" text-anchor="middle">[stop] Stop</text>
+<rect x="30" y="150" width="400" height="20" rx="4" fill="#f3f0f8" stroke="#b9a"/>
+<text x="38" y="164" font-size="10" fill="#222" text-anchor="start">All day: Public holiday (Home)</text>
+<line x1="70" y1="176" x2="430" y2="176" stroke="#e3e3e3"/>
+<text x="30" y="180" font-size="9" fill="#999" text-anchor="start">09:00</text>
+<line x1="70" y1="224" x2="430" y2="224" stroke="#e3e3e3"/>
+<text x="30" y="228" font-size="9" fill="#999" text-anchor="start">10:00</text>
+<line x1="70" y1="272" x2="430" y2="272" stroke="#e3e3e3"/>
+<text x="30" y="276" font-size="9" fill="#999" text-anchor="start">11:00</text>
+<line x1="70" y1="320" x2="430" y2="320" stroke="#e3e3e3"/>
+<text x="30" y="324" font-size="9" fill="#999" text-anchor="start">12:00</text>
+<line x1="70" y1="368" x2="430" y2="368" stroke="#e3e3e3"/>
+<text x="30" y="372" font-size="9" fill="#999" text-anchor="start">13:00</text>
+<line x1="70" y1="416" x2="430" y2="416" stroke="#e3e3e3"/>
+<text x="30" y="420" font-size="9" fill="#999" text-anchor="start">14:00</text>
+<line x1="70" y1="464" x2="430" y2="464" stroke="#e3e3e3"/>
+<text x="30" y="468" font-size="9" fill="#999" text-anchor="start">15:00</text>
+<line x1="70" y1="512" x2="430" y2="512" stroke="#e3e3e3"/>
+<text x="30" y="516" font-size="9" fill="#999" text-anchor="start">16:00</text>
+<line x1="70" y1="560" x2="430" y2="560" stroke="#e3e3e3"/>
+<text x="30" y="564" font-size="9" fill="#999" text-anchor="start">17:00</text>
+<rect x="76" y="177" width="350" height="22.0" rx="6" fill="#f3f0f8" stroke="#97c"/>
+<text x="84" y="190" font-size="10" fill="#222" text-anchor="start">Dentist   Home</text>
+<rect x="76" y="225" width="350" height="46" rx="6" fill="#e8f0fd" stroke="#69c"/>
+<text x="84" y="238" font-size="10" fill="#222" text-anchor="start">Write report   Writing</text>
+<text x="84" y="251" font-size="10" fill="#222" text-anchor="start">[tomato+play] Running</text>
+<rect x="76" y="273" width="350" height="22.0" rx="6" fill="#f0f0f0" stroke="#999"/>
+<text x="84" y="286" font-size="10" fill="#222" text-anchor="start">Team meeting (quick item)</text>
+<rect x="76" y="369" width="170" height="46" rx="6" fill="#f3f0f8" stroke="#97c"/>
+<text x="84" y="382" font-size="10" fill="#222" text-anchor="start">Lunch with Ana   Home</text>
+<text x="84" y="395" font-size="10" fill="#222" text-anchor="start">[overlap] Overlaps</text>
+<rect x="256" y="393.0" width="170" height="46" rx="6" fill="#e8f0fd" stroke="#69c"/>
+<text x="264" y="406.0" font-size="10" fill="#222" text-anchor="start">Pay the plumber   Errands</text>
+<text x="264" y="419.0" font-size="10" fill="#222" text-anchor="start">[tomato] Armed   [overlap] Overlaps</text>
+<rect x="76" y="465" width="350" height="22.0" rx="6" fill="#e8f0fd" stroke="#69c"/>
+<text x="84" y="478" font-size="10" fill="#222" text-anchor="start">Call the bank   [tomato] Waiting</text>
+<rect x="76" y="513" width="350" height="22.0" rx="6" fill="#e8f0fd" stroke="#69c"/>
+<text x="84" y="526" font-size="10" fill="#222" text-anchor="start">Sort photos   [tomato/] Missed</text>
+<rect x="76" y="537" width="350" height="22" rx="4" fill="#e8f0fd" stroke="#69c"/>
+<text x="84" y="546" font-size="9" fill="#222" text-anchor="start">Read mail</text>
+<circle cx="416.0" cy="543.0" r="5.0" fill="#ddd" stroke="#888"><title>quadrant.tomato (compact form, V1); label and tooltip: Read mail, 16:30 to 16:45, Armed</title></circle>
+<line x1="70" y1="248" x2="430" y2="248" stroke="#d00"/>
+<rect x="320" y="614" width="110" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="375.0" y="629" font-size="11" fill="#222" text-anchor="middle">+ Add quick item</text>
+<text x="30" y="626" font-size="9" fill="#a05" text-anchor="start">Lines in place of the strip or above the grid: Stint is not installed. Focus timers nee...</text>
+<text x="20" y="672" font-size="10" fill="#a05" text-anchor="start">Variant: a block under 30 minutes (Read mail, 15 min) shows the tomato icon only; the state word is in its label and tooltip (V1). A block is drawn at least 22 pt high (size.block.min); the shortest item is 15 minutes. Starting (requested) shows icon.arm.requested and the word Starting.</text>
+<text x="20" y="688" font-size="10" fill="#a05" text-anchor="start">Variant: E14 context menu of a task block (right-click on Pay the plumber):</text>
+<rect x="30" y="696" width="170" height="96" rx="6" fill="#fafafa" stroke="#888"/>
+<text x="40" y="711" font-size="10" fill="#222" text-anchor="start">Open task</text>
+<text x="40" y="725" font-size="10" fill="#222" text-anchor="start">Disarm</text>
+<text x="40" y="739" font-size="10" fill="#999" text-anchor="start">(Arm focus or Arm again, by state)</text>
+<text x="40" y="753" font-size="10" fill="#222" text-anchor="start">Move to…</text>
+<text x="40" y="767" font-size="10" fill="#222" text-anchor="start">Change length…</text>
+<text x="40" y="781" font-size="10" fill="#222" text-anchor="start">Take off my day</text>
+</svg>

@@ -15,7 +15,7 @@ Feature: US-27 [CLI] Read my boards and tasks in the terminal
 
   @AC_US-27_AC2 @main @FOC-R58 @I2 @I1 @read
   Scenario: US-27 AC2 (main)
-    Given the configured quadrants are the defaults: the keys `#urgent`, `#important`, `#follow-up` and `#low` with the labels Urgent, Important, Follow-up and Low
+    Given the configured quadrants are the defaults: the keys `#urgent`, `#important`, `#followup` and `#low` with the labels Urgent, Important, Follow-up and Low
     And the board "Errands" holds tasks with each of these keys and one task without a key
     When I run `focus matrix Errands`
     Then the output shows each quadrant by its label with its tasks, and an unsorted part with the task without a key
@@ -68,8 +68,8 @@ Feature: US-27 [CLI] Read my boards and tasks in the terminal
 
   @AC_US-27_AC10 @corner @FOC-R73 @AD-43 @I2
   Scenario: US-27 AC10 (corner)
-    Given the performance fixture of ARCHITECTURE section 7 with 10 boards of 500 tasks
-    When I run each of `focus boards`, `focus matrix`, `focus home`, `focus list`, `focus show` and `focus completed` 20 times
+    Given the performance fixture of ARCHITECTURE section 7 with 10 boards of 500 tasks, on the reference machine of that section
+    When I run each of `focus boards`, `focus matrix`, `focus home`, `focus list`, `focus show` and `focus completed` 20 times, on the success path (not the Stint no-answer path, which waits up to 3 seconds by design)
     Then the 95th percentile of each command is under 500 ms
 
   @AC_US-27_AC11 @corner @FOC-R58 @I2

@@ -56,3 +56,10 @@ Feature: US-47 [Core] Keep a log without my task contents
     When I run `focus day`
     Then the event log holds one `permissionRefused` event
     And that event holds no task text
+
+  @AC_US-47_AC9 @corner @FOC-R92 @I13 @OWT-A09
+  Scenario: US-47 AC9 (corner)
+    Given a test KB folder and a KB write stand-in file with a path that holds a user name
+    When I run `focus backend set kb <test KB folder> --write-command <that path>` and then `focus log --json`
+    Then the log holds a `backendSwitched` event and a `commandPathSet` event that names the setting `kbWriteCommand`
+    And no event and no log file holds the path text

@@ -158,3 +158,17 @@ Feature: US-09 [macOS] See and edit everything about a task
     When Barry sets the duration to 45 minutes
     Then the duration is saved at once, without Return
     And no unsaved marker is shown
+
+  @AC_US-09_AC24 @main @FOC-R26 @FOC-R01 @FOC-R94 @FLOW.03
+  Scenario: US-09 AC24 (main)
+    Given the item view shows a task with the link `https://example.org/a`
+    When Barry edits that link in place to `https://example.org/b` and presses Return
+    Then after the save the board file holds the link `https://example.org/b` and not `https://example.org/a`
+    And the same edit in place works for a note and for a subtask text, and Escape cancels the edit
+
+  @AC_US-09_AC25 @main @FOC-R26 @FOC-R01 @FLOW.03 @FOC-R82
+  Scenario: US-09 AC25 (main)
+    Given the item view shows a task with two subtasks, two links and two notes
+    When Barry presses the remove button of the second subtask, of the second link and of the second note, named by the texts `item.removeSubtask`, `item.removeLink` and `item.removeNote`
+    Then after the save the board file holds one subtask, one link and one note
+    And each remove button has an accessible name that names its entry

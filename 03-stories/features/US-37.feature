@@ -109,3 +109,11 @@ Feature: US-37 [macOS] Get started on first run
     Given the saved KB folder is gone at launch
     When the clock moves 30 seconds past the launch
     Then the app shows the loading state
+
+  @AC_US-37_AC17 @corner @FOC-R87 @FOC-R95 @I1
+  Scenario: US-37 AC17 (corner)
+    Given the app shows the boards "Errands" and "Garden" of a test KB
+    When the test replaces the KB's `boards.json` with text that is not valid JSON
+    Then the app still lists "Errands" and "Garden"
+    And the sticky notice `notice.boardsListUnreadable` shows
+    And no board file changes

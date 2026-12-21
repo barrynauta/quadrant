@@ -1,0 +1,376 @@
+{
+ "summary": {
+  "component": "quadrant",
+  "stories": 53,
+  "acs_live": 674,
+  "acs_with_a_finding": 48,
+  "findings": 51,
+  "info": 0,
+  "by_check": {
+   "AC-S04": 2,
+   "AC-S12": 1,
+   "AC-W01": 6,
+   "AC-W03": 2,
+   "AC-W05": 40
+  }
+ },
+ "findings": [
+  {
+   "id": "US-04/AC14",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Then board A shows the not-available-offline state with a retry",
+   "level": "pointer"
+  },
+  {
+   "id": "US-04/AC15",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Given the matrix of board A shows the not-available-offline state with a retry",
+   "level": "pointer"
+  },
+  {
+   "id": "US-04/AC15",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When Barry chooses the retry",
+   "level": "pointer"
+  },
+  {
+   "id": "US-06/AC4",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "And the failed-save error with a retry shows",
+   "level": "pointer"
+  },
+  {
+   "id": "US-06/AC5",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Given a date change failed and shows the failed-save error with a retry",
+   "level": "pointer"
+  },
+  {
+   "id": "US-06/AC5",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When Barry chooses retry",
+   "level": "pointer"
+  },
+  {
+   "id": "US-06/AC9",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Then the failed-save error with a retry shows",
+   "level": "pointer"
+  },
+  {
+   "id": "US-06/AC10",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Given a first try stored the new date but its answer was lost, and the failed-save error with a retry shows",
+   "level": "pointer"
+  },
+  {
+   "id": "US-06/AC10",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When Barry chooses retry",
+   "level": "pointer"
+  },
+  {
+   "id": "US-07/AC3",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "And the failed-save error with a retry shows",
+   "level": "pointer"
+  },
+  {
+   "id": "US-08/AC5",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "And the failed-save error with a retry shows",
+   "level": "pointer"
+  },
+  {
+   "id": "US-09/AC14",
+   "check": "AC-W01",
+   "detail": "vague word: etc",
+   "evidence": "When Barry adds the link `file:///etc/hosts` and saves",
+   "level": "pointer"
+  },
+  {
+   "id": "US-13/AC6",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "And the failed-save error with a retry shows",
+   "level": "pointer"
+  },
+  {
+   "id": "US-13/AC9",
+   "check": "AC-S04",
+   "detail": "2 When clauses",
+   "evidence": "",
+   "level": "pointer"
+  },
+  {
+   "id": "US-14/AC4",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Then the refusal names the quick item limit",
+   "level": "pointer"
+  },
+  {
+   "id": "US-14/AC9",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "And the failed-save error with a retry shows",
+   "level": "pointer"
+  },
+  {
+   "id": "US-15/AC13",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "And the failed-save error with a retry shows",
+   "level": "pointer"
+  },
+  {
+   "id": "US-16/AC3",
+   "check": "AC-W01",
+   "detail": "vague word: clear",
+   "evidence": "When I run `focus edit <id> --clear-duration --json`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-19/AC10",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Given a failed save of a task waits with its retry",
+   "level": "pointer"
+  },
+  {
+   "id": "US-19/AC18",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "And the failed-save error with a retry shows",
+   "level": "pointer"
+  },
+  {
+   "id": "US-19/AC21",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Given a failed save of a task waited with its retry, and Barry discarded the change",
+   "level": "pointer"
+  },
+  {
+   "id": "US-20/AC5",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Given the system text size is set larger",
+   "level": "pointer"
+  },
+  {
+   "id": "US-20/AC13",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When a code scan looks in the UI code for a literal colour, a literal font size and a literal spacing value",
+   "level": "pointer"
+  },
+  {
+   "id": "US-22/AC3",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Then the window opens at the same position and size",
+   "level": "pointer"
+  },
+  {
+   "id": "US-22/AC6",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Then the window opens at the same position and size",
+   "level": "pointer"
+  },
+  {
+   "id": "US-25/AC12",
+   "check": "AC-W03",
+   "detail": "optional or open wording: may",
+   "evidence": "And the file given as write command may be written by others",
+   "level": "pointer"
+  },
+  {
+   "id": "US-26/AC7",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "And the failed-save error with a retry shows and the typed task is kept",
+   "level": "pointer"
+  },
+  {
+   "id": "US-26/AC9",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When Barry chooses retry",
+   "level": "pointer"
+  },
+  {
+   "id": "US-26/AC14",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "And the retry is not offered until Barry edits the text",
+   "level": "pointer"
+  },
+  {
+   "id": "US-26/AC15",
+   "check": "AC-S04",
+   "detail": "2 When clauses",
+   "evidence": "",
+   "level": "pointer"
+  },
+  {
+   "id": "US-27/AC6",
+   "check": "AC-W01",
+   "detail": "vague word: some, several",
+   "evidence": "Given the board \"Errands\" holds open and done tasks in several quadrants, some due before 2026-12-31",
+   "level": "pointer"
+  },
+  {
+   "id": "US-28/AC1",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus matrix Errands --within month`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-28/AC2",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus matrix Errands --within week`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-28/AC4",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus matrix Errands --within week --json`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-28/AC5",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus matrix Errands --within month`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-28/AC6",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus matrix Errands --within month`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-28/AC9",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus matrix Errands --within month --json`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-28/AC10",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus matrix Errands --within all --json`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-36/AC7",
+   "check": "AC-W03",
+   "detail": "optional or open wording: may",
+   "evidence": "And stderr holds one line that says \"Errands 2\" may be a copy and is to be confirmed in the app",
+   "level": "pointer"
+  },
+  {
+   "id": "US-40/AC2",
+   "check": "AC-W01",
+   "detail": "vague word: clear",
+   "evidence": "When I run `focus edit <id of X> --clear-due --clear-notes --clear-links --clear-subtasks --json`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-40/AC10",
+   "check": "AC-W01",
+   "detail": "vague word: clear",
+   "evidence": "When I run `focus due <id of X> --clear-due`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-44/AC2",
+   "check": "AC-W01",
+   "detail": "vague word: normally",
+   "evidence": "And the KB write stand-in now answers normally",
+   "level": "pointer"
+  },
+  {
+   "id": "US-44/AC11",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Given in the app, a date change of a task failed and the failed-save error offers retry and discard",
+   "level": "pointer"
+  },
+  {
+   "id": "US-49/AC1",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "And the menu bar icon shows the waiting-notice mark until the retry succeeds",
+   "level": "pointer"
+  },
+  {
+   "id": "US-49/AC9",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "Given a failed write waits with its retry",
+   "level": "pointer"
+  },
+  {
+   "id": "US-53/AC1",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus list --within week`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-53/AC4",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus list --within week --json`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-53/AC5",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus day --within week`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-53/AC6",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus completed --within week`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-53/AC11",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When I run `focus matrix Errands --within week`",
+   "level": "pointer"
+  },
+  {
+   "id": "US-53/AC10",
+   "check": "AC-S12",
+   "detail": "nearly the same text as US-53/AC9",
+   "evidence": "",
+   "level": "pointer"
+  }
+ ]
+}

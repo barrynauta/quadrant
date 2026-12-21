@@ -81,3 +81,21 @@ Feature: US-25 [Core] Use one storage backend, chosen in settings
     When I run `focus boards`
     Then the command exits 5 with the error class `folderGone`
     And `settings.json` is unchanged
+
+  @AC_US-25_AC11 @main @FOC-R35 @FOC-R58 @FOC-R79 @I2
+  Scenario: US-25 AC11 (main)
+    Given no backend is set and a test KB folder holds `boards.json` with the board "Errands"
+    And the KB write stand-in is an executable owned by the test user that others cannot write
+    When I run `focus backend set kb <test KB folder> --write-command <path of the KB write stand-in>`
+    Then the command exits 0
+    And `settings.json` holds that path as `kbWriteCommand`
+    And `focus add "Buy milk" --board Errands` then exits 0 and the KB write stand-in received the write
+
+  @AC_US-25_AC12 @corner @FOC-R35 @FOC-R79 @I2 @C7
+  Scenario: US-25 AC12 (corner)
+    Given no backend is set and a test KB folder holds `boards.json`
+    And the file given as write command may be written by others
+    When I run `focus backend set kb <test KB folder> --write-command <that file>`
+    Then the command exits 5 with the error class `commandMissing` that names the setting `kbWriteCommand` and says the path is not trusted
+    And `settings.json` holds no backend and no `kbWriteCommand`
+    And the file is not run

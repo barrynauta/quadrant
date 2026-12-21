@@ -2,7 +2,7 @@
 
 Every example runs on the fixture of [README.md](README.md): clock 2026-12-21 10:00, time zone Europe/Brussels, KB backend, boards Errands, Garden and Books (hidden).
 
-When Stint refuses with exit 2 (a timer is active that the status did not show yet, AD-27) the entry is `waiting`; after any other refusal, a failure or no answer it is `missed` (see `focus day`).
+An explicit `focus start` always sends the request (2-V6). When Stint refuses because a timer is active, whether the status showed it or not (AD-27), the entry is `waiting`, stdout says so and the command exits 7; after any other refusal, a failure or no answer it is `missed` (see `focus day`).
 
 ## The slot runs now
 
@@ -47,21 +47,29 @@ Given: Pay the invoice is on today's plan from 10:30 to 11:00.
 
 ```console
 $ focus start m4n5p6q7r8
-Armed m4n5p6q7r8 for 10:30 to 11:00. Stint starts it then.
+Armed m4n5p6q7r8 for 10:30 to 11:00. Quadrant asks Stint at 10:30 while the app runs.
 ```
 
 Exit code: 0
 
 ## Another timer runs
 
-Given: Stint's status shows a timer that another app started.
+Given: Stint's status shows a timer that another app started, and Stint refuses the start with "a timer is already running".
 
 ```console
 $ focus start m4n5p6q7r8
 Another timer runs, so m4n5p6q7r8 waits. It starts when that timer ends, if its slot still runs.
 ```
 
-Exit code: 0
+stderr:
+
+```text
+focus: Stint refused: a timer is already running
+```
+
+Exit code: 7
+
+`focus day --json` shows the entry with `arm` `waiting`.
 
 ## Not on today's plan
 
@@ -83,6 +91,7 @@ Given: Stint's status showed no timer, but Stint refuses with "a timer is alread
 
 ```console
 $ focus start m4n5p6q7r8
+Another timer runs, so m4n5p6q7r8 waits. It starts when that timer ends, if its slot still runs.
 ```
 
 stderr:
@@ -97,6 +106,24 @@ With `--json`:
 
 ```console
 $ focus start m4n5p6q7r8 --json
+{
+  "schema": 1,
+  "entry": {
+    "entryId": "e1",
+    "kind": "task",
+    "taskId": "m4n5p6q7r8",
+    "board": "Errands",
+    "title": "Pay the invoice",
+    "date": "2026-12-21",
+    "start": "10:00",
+    "end": "11:00",
+    "arm": "waiting",
+    "state": "open",
+    "overlaps": false
+  },
+  "notices": [],
+  "effects": []
+}
 ```
 
 stderr:
@@ -107,7 +134,7 @@ stderr:
 
 Exit code: 7
 
-Stint refused with exit 2, so the entry waits: `focus day --json` shows it with `arm` `waiting`.
+The entry waits: `focus day --json` shows it with `arm` `waiting`.
 
 ## Stint does not answer
 

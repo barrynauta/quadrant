@@ -96,3 +96,13 @@ Feature: US-31 [Core] Keep the timer with a task when I replan it
     When I run `focus day --json`
     Then the entry of X shows `arm` ended
     And after `focus start <id of X>` the entry of X shows `arm` running and the Stint stand-in receives one start request
+
+  @AC_US-31_AC13 @corner @FOC-R48 @AD-28
+  Scenario: US-31 AC13 (corner)
+    Given task B is armed on today's day plan from 10:00 to 10:30
+    And the CLI disarms the entry of B between the moment the app reads it and the moment the app applies its transition armed to requested
+    When the app applies its transition under `state.lock`
+    Then the transition is not applied, because the entry is no longer armed
+    And the core re-reads `day.json` and plans again
+    And the Stint stand-in receives no start request for B
+    And `focus day --json` shows the entry of B with `arm` unarmed

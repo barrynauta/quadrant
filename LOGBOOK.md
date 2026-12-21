@@ -62,8 +62,8 @@ The steps and their outcomes, in short. The detail is in [JOURNAL.md](JOURNAL.md
 
 Changes to SAIL that came out of this run:
 
-- Gherkin as a core rule: every story in full form, a generated feature file per story, and the build must run the specified scenarios unchanged (rules BDD-01 to BDD-04).
-- A Definition of Done as an input next to patterns and guidelines (DOD-01 to DOD-03).
+- Gherkin as a core rule: every story in full form, a generated feature file per story, and the build must run the specified scenarios unchanged (D38).
+- A Definition of Done as an input next to patterns and guidelines (D40).
 - No stale decisions: a decision row always holds what is true now; a check fails on "changed by" pointers.
 - One session per process: a lock, after two sessions overwrote each other's round 2.
 

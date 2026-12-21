@@ -32,7 +32,7 @@ Feature: US-10 [macOS] Hand a task to Claude Code
   Scenario: US-10 AC4 (main)
     Given the marker seam never writes the marker
     When Barry presses the send-to-Claude-Code button
-    Then after 15 seconds the handoff error names the cause
+    Then after 15 seconds the handoff error shows the text `handoff.error.noStart`
     And nothing is pasted
     And the cleaned text is on the pasteboard of this Mac only
 
@@ -40,7 +40,7 @@ Feature: US-10 [macOS] Hand a task to Claude Code
   Scenario: US-10 AC5 (main)
     Given a task whose cleaned text is longer than 8,000 characters
     When Barry presses the send-to-Claude-Code button
-    Then the handoff error names the length limit
+    Then the handoff error shows the text `handoff.error.length`
     And nothing is pasted
     And the cleaned text is on the pasteboard of this Mac only
 
@@ -48,7 +48,7 @@ Feature: US-10 [macOS] Hand a task to Claude Code
   Scenario: US-10 AC6 (main)
     Given the paste seam reports that macOS refuses the permission to paste
     When Barry presses the send-to-Claude-Code button
-    Then the handoff error names the refused permission
+    Then the handoff error shows the text `handoff.error.permission`
     And nothing is pasted and the cleaned text is on the pasteboard of this Mac only
 
   @AC_US-10_AC7 @main @FOC-R27 @D45 @I7
@@ -56,7 +56,7 @@ Feature: US-10 [macOS] Hand a task to Claude Code
     Given the marker appears but another app is in front at the moment of the paste
     When Barry presses the send-to-Claude-Code button
     Then nothing is pasted
-    And the handoff error shows and the cleaned text is on the pasteboard of this Mac only
+    And the handoff error shows the text `handoff.error.notFront` and the cleaned text is on the pasteboard of this Mac only
 
   @AC_US-10_AC8 @main @FOC-R81 @I7
   Scenario: US-10 AC8 (main)
@@ -101,3 +101,10 @@ Feature: US-10 [macOS] Hand a task to Claude Code
     Given a task has no id yet
     When Barry opens the task
     Then the send-to-Claude-Code button is not offered
+
+  @AC_US-10_AC15 @corner @FOC-R27 @AD-19 @AD-30 @I7
+  Scenario: US-10 AC15 (corner)
+    Given a task whose cleaned text is exactly 8,000 characters
+    When Barry presses the send-to-Claude-Code button and the marker appears
+    Then the text is pasted without Enter
+    And no handoff error shows

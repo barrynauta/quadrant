@@ -25,7 +25,7 @@ Feature: US-01 [macOS] See what matters across my boards
     Given the clock reads 21 Dec 2026 10:00
     And an urgent task is due on 20 Dec
     When Barry opens the home view
-    Then the task shows the overdue colour accent and the overdue marker
+    Then the task shows the marker `icon.overdue` in `color.overdue`
     And VoiceOver reads the overdue marker with the task
 
   @AC_US-01_AC4 @main @FOC-R08 @FOC-R63

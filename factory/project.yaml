@@ -1,0 +1,11 @@
+# Spec factory project: Quadrant (Focus app v2, SAIL experiment). Steps 1 to 4 are approved in the
+# parent folder (spec-lifecycle); this folder is the factory side: steps 5 to 7 (handover, build, test).
+name: Quadrant
+engine:
+  path: ~/src/spec-factory
+  commit: 11282c6         # the engine commit at the handover (21 Dec 2026); ./factory warns when it differs
+sat: pna                   # Personal App SAT (engine sats/pna): rule pack core plus the native app rules NAT-01 to NAT-20
+channels: [macos, cli]     # step 4 channels (lifecycle.yaml)
+story_key: [US]            # local stories US-01 to US-53 (step 3), not in Jira
+components:
+  - quadrant

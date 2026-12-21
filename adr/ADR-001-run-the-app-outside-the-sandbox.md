@@ -18,7 +18,7 @@
 
 ### 1.2 Problem statement and context
 
-NAT-10 asks the app to run sandboxed. The approved requirements need the app to: run the `focus` CLI for every KB write, so kb-gate applies (FOC-R34, D35); run the `stint` CLI and read Stint's status file in Stint's own folder (FOC-R97, D42); start Warp and paste the task text into Claude Code without pressing Enter (FOC-R27, D9). A sandboxed process cannot post a key event to another app, and a child process it starts inherits its sandbox, so the KB tools could not write the KB folder. FOC-R79 and Q23 route this to step 2: a mechanism that fits the sandbox, or a proposed ADR with an exception to NAT-10.
+NAT-10 asks the app to run sandboxed. The approved requirements need the app to: run the `focus` CLI for every KB write, so the KB's write gate applies (FOC-R34, D35); run the `stint` CLI and read Stint's status file in Stint's own folder (FOC-R97, D42); start Warp and paste the task text into Claude Code without pressing Enter (FOC-R27, D9). A sandboxed process cannot post a key event to another app, and a child process it starts inherits its sandbox, so the KB tools could not write the KB folder. FOC-R79 and Q23 route this to step 2: a mechanism that fits the sandbox, or a proposed ADR with an exception to NAT-10.
 
 ### 1.3 Scope and non-scope
 

@@ -1,0 +1,21 @@
+# Step 10 manifest: where the input set of this component comes from. Local files only: the approved
+# steps 1 to 4 of the spec-lifecycle process in the parent folder, copied into specs/ (sha256 in specs/SOURCES.json).
+component: Quadrant
+local_source:
+  process: ../../..        # ~/src/sail-focus-v2, repository github.com/barrynauta/quadrant
+  commit: 66190ed          # step5-handover after the full-r1 carry and re-recorded approvals, 21 Dec 2026
+  approvals: validation/approvals.json
+stories:
+  source: local
+  path: 03-stories          # US-01 to US-53 with their criteria; feature files from gherkin.py
+api: []                     # no HTTP API (Personal App SAT)
+functional: []              # user flows FLOW.01 to FLOW.12 are in step 1 (specs/requirements)
+other:
+  - {path: 01-requirements, to: specs/requirements}
+  - {path: 02-architecture, to: specs/architecture}
+  - {path: 04-ux-ui, to: specs/ux}
+  - {path: adr, to: specs/adr}
+  - {path: DECISIONS.md, to: specs/DECISIONS.md}
+  - {path: STANDARDS.md, to: specs/STANDARDS.md}
+  - {path: RULES.md, to: specs/RULES.md}
+  - {path: RULES.json, to: specs/RULES.json}
