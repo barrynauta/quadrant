@@ -10,8 +10,8 @@ prefixes:
   requirement: FOC-R          # FOC-R01, step 1
   process_step: FLOW          # FLOW.01, step 1 (user flows instead of business processes)
   decision: AD                # AD-01, step 2
-  interface: I                # I1, step 2: storage interface, Claude Code handoff, calendar, weather, photos, App Intents
-  story: US                   # US-1, one file per story in step 3 (the dictation numbers US-01 to US-26)
+  interface: I                # I1, step 2: storage interface, Claude Code handoff, calendar, weather, photos, Stint (the timer app)
+  story: US                   # US-01 to US-28, one file per story in step 3 (one story id form)
 
 question_letters: [Q, A, S, C, U, V, O]
 

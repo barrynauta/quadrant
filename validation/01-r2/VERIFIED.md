@@ -176,3 +176,7 @@ Covered: 44 of 48 clusters (4 of them with a small remainder that is carried: K4
 | V28 | K40: Your rule D14 says "not on GitHub"; the Definition of Done (D40) asks for code "pushed to GitHub where applicable". Does the GitHub part apply to this app? | No: D14 stands. The item is met when code and documentation are committed in the local repository; D40 says so in one line. | The item must be checkable by SAIL, and the two decisions now read differently. | bp-overview | D14, D40, lifecycle.yaml dod | |
 
 The same row is appended to `01-requirements/QUESTIONS.md`, section "Validation round 2 (V22 to V28)".
+
+## Approval
+
+2026-12-21: Barry approved the plain corrections of this round, including those from the reconciliation (K37 to K43), as a group ("yes"), and answered V22 to V27 "all as proposed, carry them" and V28 (D41).
