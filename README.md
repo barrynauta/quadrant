@@ -34,14 +34,14 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 |---|---|
 | Requirements (98) and user flows (12) | [01-requirements/REQUIREMENTS.md](01-requirements/REQUIREMENTS.md) |
 | Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md) |
-| Decisions (D1 to D43) | [DECISIONS.md](DECISIONS.md) |
+| Decisions (D1 to D44) | [DECISIONS.md](DECISIONS.md) |
 | Baseline standards (STD-01 to STD-15) | [STANDARDS.md](STANDARDS.md) |
 | Definition of Done (13 items) | `dod` in [lifecycle.yaml](lifecycle.yaml), summary below |
-| User stories and acceptance criteria | first draft (US-01 to US-28) in [dictation/](dictation/); the specified stories with Gherkin scenarios come in step 3 |
+| User stories and acceptance criteria | first draft (US-01 to US-28) in [inputs/dictation/](inputs/dictation/); the specified stories with Gherkin scenarios come in step 3 |
 | Review rounds and verified findings | [validation/](validation/) |
 | Rules from the Personal App SAT | [RULES.md](RULES.md), [SAT.md](SAT.md) |
 | What happened, step by step | [LOGBOOK.md](LOGBOOK.md) (summary), [JOURNAL.md](JOURNAL.md) (detail) |
-| The notes I dictated on my phone | [dictation/](dictation/) |
+| The notes I dictated on my phone | [inputs/dictation/](inputs/dictation/) |
 
 ## Status
 

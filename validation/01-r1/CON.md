@@ -2,7 +2,7 @@
 
 Reviewer: one fresh agent, this lens only. Read only the files named in the brief. The writer's reasoning was not available.
 
-Files read: STANDARDS.md, SAT.md, RULES.md (ids only), DECISIONS.md (D1 to D39), README.md, JOURNAL.md, 01-requirements/REQUIREMENTS.md, 01-requirements/QUESTIONS.md, all 17 notes in dictation/, output of check_ids.py and counts.py (run by the reviewer). The adr/ folder is empty. Only step 1 exists; later steps are not judged. The COV-REQ and COV-BP errors from check_ids.py are expected at this stage and not reported.
+Files read: STANDARDS.md, SAT.md, RULES.md (ids only), DECISIONS.md (D1 to D39), README.md, JOURNAL.md, 01-requirements/REQUIREMENTS.md, 01-requirements/QUESTIONS.md, all 17 notes in inputs/dictation/, output of check_ids.py and counts.py (run by the reviewer). The adr/ folder is empty. Only step 1 exists; later steps are not judged. The COV-REQ and COV-BP errors from check_ids.py are expected at this stage and not reported.
 
 | Id | Severity | Step and id | Quote | Problem | Proposed fix |
 |---|---|---|---|---|---|

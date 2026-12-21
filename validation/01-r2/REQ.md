@@ -2,7 +2,7 @@
 
 Reviewer: one fresh agent, this lens only. Read only the files named in the brief. The writer's reasoning was not available.
 
-Files read: reviewer-requirements.md, templates/FINDINGS.md, STANDARDS.md, SAT.md, RULES.md (NAT rows), DECISIONS.md, 01-requirements/REQUIREMENTS.md, 01-requirements/QUESTIONS.md, validation/01-r1/VERIFIED.md, dictation/...requirements, user stories and acceptance criteria draft.md (stories only). `adr/` is empty. No `{LAW}` was given.
+Files read: reviewer-requirements.md, templates/FINDINGS.md, STANDARDS.md, SAT.md, RULES.md (NAT rows), DECISIONS.md, 01-requirements/REQUIREMENTS.md, 01-requirements/QUESTIONS.md, validation/01-r1/VERIFIED.md, inputs/dictation/...requirements, user stories and acceptance criteria draft.md (stories only). `adr/` is empty. No `{LAW}` was given.
 
 Round 1 findings that are carried and not repeated: K1 to K38 as carried into the rows. Not reported: BDD rules not in RULES.md (PR #39), COV-REQ "no story traces", answered questions as such.
 

@@ -1,6 +1,6 @@
 # Focus app v2: approved baseline (proposed 19 Dec 2026; approved by Barry 21 Dec 2026)
 
-The inner ring for a native macOS app. It replaces SAIL's default entries (API guidelines, CDM, EIF, ArchiMate, BPMN) that do not apply to a local app. Every row is approved by Barry (21 Dec 2026); a change goes through an ADR. Sources: the dictation notes and DECISIONS.md (D1 to D43).
+The inner ring for a native macOS app. It replaces SAIL's default entries (API guidelines, CDM, EIF, ArchiMate, BPMN) that do not apply to a local app. Every row is approved by Barry (21 Dec 2026); a change goes through an ADR. Sources: the dictation notes and DECISIONS.md (D1 to D44).
 
 Since 20 Dec 2026 the process uses the Personal App SAT (D31), and its rules are in RULES.md (the core engine rules and NAT-01 to NAT-18). Where a row says "also NAT-..", the rule already holds through RULES.md: the row can be dropped, or kept to make the choice visible here. Rows marked "own" hold something no rule covers.
 
