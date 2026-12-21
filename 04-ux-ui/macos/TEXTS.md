@@ -4,7 +4,7 @@ Status: draft. Approver: designer (Barry). Every visible text of the macOS surfa
 
 Rules for the texts: short sentences; say what happened and what to do; never blame; name the task, the board or the field the text is about; no em or en dashes; times as "09:15 to 09:45"; dates and times in the system locale format; one and many as separate keys (`.one`, `.other`).
 
-Count: 360 keys.
+Count: 361 keys.
 
 | Key | Text | Where |
 |---|---|---|
@@ -303,6 +303,7 @@ Count: 360 keys.
 | `settings.quadrants.onHome` | On Home | SF3 Settings |
 | `settings.quadrants.add` | Add quadrant | SF3 Settings |
 | `settings.quadrants.remove` | Remove quadrant | SF3 Settings |
+| `settings.quadrants.columns` | Matrix columns in the window | SF3 Settings |
 | `settings.weatherPlace` | Weather place | SF3 Settings |
 | `settings.photoSource` | Photo of the day | SF3 Settings |
 | `settings.photoSource.photos` | An album in Photos | SF3 Settings |

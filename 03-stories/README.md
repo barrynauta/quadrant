@@ -30,7 +30,7 @@ Story numbers: Barry's numbers US-01 to US-28 are kept, so decisions that name t
 | [US-16](US-16.md) | Story | Give a task an optional duration | Core | P2 | 5 | 4 | FOC-R01, FOC-R40, FOC-R83, I2, I3 |
 | [US-17](US-17.md) | Story | Arm a task so focus starts at its time | macOS | P2 | 14 | 8 | FOC-R44, FOC-R45, FOC-R51, FOC-R71, FLOW.05, I6, AD-21, AD-28 |
 | [US-18](US-18.md) | Story | See the running timer in Quadrant | macOS | P2 | 7 | 4 | FOC-R50, FOC-R49, FOC-R91, FOC-R97, FOC-R82, FLOW.05, I6, AD-24, AD-26 |
-| [US-19](US-19.md) | Story | Set up the app in one settings screen | macOS | P2 | 11 | 10 | FOC-R63, FOC-R07, FOC-R18, FOC-R54, FLOW.11, AD-31, AD-40, STD-03 |
+| [US-19](US-19.md) | Story | Set up the app in one settings screen | macOS | P2 | 12 | 11 | FOC-R63, FOC-R07, FOC-R18, FOC-R54, FLOW.11, AD-31, AD-40, STD-03 |
 | [US-20](US-20.md) | Story | An attractive, themeable and accessible app | macOS | P2 | 9 | 3 | FOC-R64, FOC-R82, FOC-R84, STD-01, STD-02, STD-08 |
 | [US-21](US-21.md) | Story | Quadrant lives in the menu bar | macOS | P1 | 8 | 2 | FOC-R52, FOC-R54, FOC-R68, FOC-R72, FOC-R74, FOC-R79, FLOW.12, AD-37, AD-45, STD-15 |
 | [US-22](US-22.md) | Story | Detach the app into a window | macOS | P2 | 4 | 2 | FOC-R53, FOC-R95, FLOW.12, AD-37 |
@@ -66,7 +66,7 @@ Story numbers: Barry's numbers US-01 to US-28 are kept, so decisions that name t
 | [US-53](US-53.md) | Story | Use the time horizon in the terminal | CLI | P2 | 5 | 6 | FOC-R62, FOC-R18, FOC-R19, FOC-R22, FLOW.09, I2 |
 | [US-54](US-54.md) | Story | See my day and control the timer in the terminal | CLI | P2 | 9 | 5 | FOC-R59, FOC-R61, FOC-R91, FOC-R49, FLOW.09, FLOW.05, FLOW.04, I2, I6, AD-28, AD-34 |
 
-Totals: 53 stories: 23 [Core], 26 [macOS], 4 [CLI]; 21 P1, 30 P2, 2 P3. Criteria of the [Core] and [CLI] stories: 166 main, 144 corner; [macOS]: 200 main, 139 corner. All stories: 366 main, 283 corner. P1 together is the smallest useful build: the KB backend, the core task rules, the CLI, and the menu bar app with the home view, the matrix, the item view, completing and outside changes (S6). A criterion of a P1 story that needs a P2 or P3 story stays in place and names that story on a `Needs:` line (for example `Needs: US-12`); the P1 acceptance skips it until that story is built (V3).
+Totals: 53 stories: 23 [Core], 26 [macOS], 4 [CLI]; 21 P1, 30 P2, 2 P3. Criteria of the [Core] and [CLI] stories: 166 main, 144 corner; [macOS]: 201 main, 140 corner. All stories: 367 main, 284 corner. P1 together is the smallest useful build: the KB backend, the core task rules, the CLI, and the menu bar app with the home view, the matrix, the item view, completing and outside changes (S6). A criterion of a P1 story that needs a P2 or P3 story stays in place and names that story on a `Needs:` line (for example `Needs: US-12`); the P1 acceptance skips it until that story is built (V3).
 
 ## Requirement coverage
 
@@ -136,7 +136,7 @@ Every requirement and the stories that trace to it. The Criteria column lists ev
 | FOC-R60 | US-27, US-52 | US-52 AC1, US-52 AC10 |
 | FOC-R61 | US-54 | US-54 AC1, US-54 AC2, US-54 AC3 |
 | FOC-R62 | US-28, US-53 | US-28 AC1, US-28 AC10, US-53 AC1, US-53 AC2, US-53 AC3, US-53 AC4, US-53 AC5, US-53 AC6, US-53 AC7, US-53 AC8, US-53 AC9, US-53 AC10, US-53 AC11 |
-| FOC-R63 | US-19 | US-01 AC4, US-03 AC3, US-04 AC6, US-15 AC10, US-17 AC20, US-19 AC1, US-19 AC2, US-19 AC3, US-19 AC4, US-19 AC5, US-19 AC6, US-19 AC11, US-19 AC12, US-19 AC13, US-19 AC14, US-19 AC19, US-19 AC20 |
+| FOC-R63 | US-19 | US-01 AC4, US-03 AC3, US-04 AC6, US-15 AC10, US-17 AC20, US-19 AC1, US-19 AC2, US-19 AC3, US-19 AC4, US-19 AC5, US-19 AC6, US-19 AC11, US-19 AC12, US-19 AC13, US-19 AC14, US-19 AC19, US-19 AC20, US-19 AC22, US-19 AC23 |
 | FOC-R64 | US-20 | US-20 AC1, US-20 AC2, US-20 AC3, US-20 AC10 |
 | FOC-R65 | US-47 | US-47 AC7 |
 | FOC-R66 | US-47 | US-47 AC7 |

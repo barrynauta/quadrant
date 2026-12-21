@@ -53,8 +53,8 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | Baseline (STANDARDS.md) | approved, 21 Dec 2026 |
 | 1 Requirements | approved 21 Dec 2026 after five review rounds (98 requirements, 12 user flows, 60 questions answered) |
 | 2 Architecture | approved 21 Dec 2026 after four review rounds (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); changed by the step 3 answers and the step 4 answers carried on 21 Dec 2026 |
-| 3 Stories and criteria (with Gherkin) | approved 21 Dec 2026 after two review rounds (53 stories, 649 criteria: 366 main, 283 corner, a `.feature` file per story; S1 to S9, C1 to C15, C50 to C57 and V1 to V10 answered); changed by the step 4 answers carried on 21 Dec 2026 |
-| 4 UX and UI | in review: drafted 21 Dec 2026 (the Mac app's surfaces, 360 texts, 93 design tokens and 18 wireframes; the command line's commands, 274 texts and example transcripts); validation round 1 carried 21 Dec 2026 (U1 to U13, U50 to U63 and V1 to V4 answered, ADR-002 approved); V5 answered; closing round 04-r2 carried 21 Dec 2026; waiting for approval |
+| 3 Stories and criteria (with Gherkin) | approved 21 Dec 2026 after two review rounds (53 stories, 651 criteria: 367 main, 284 corner, a `.feature` file per story; S1 to S9, C1 to C15, C50 to C57 and V1 to V10 answered); changed by the step 4 answers carried on 21 Dec 2026 |
+| 4 UX and UI | in review: drafted 21 Dec 2026 (the Mac app's surfaces, 361 texts, 93 design tokens and 18 wireframes; the command line's commands, 274 texts and example transcripts); validation round 1 carried 21 Dec 2026 (U1 to U13, U50 to U63 and V1 to V4 answered, ADR-002 approved); V5 answered; closing round 04-r2 carried 21 Dec 2026; waiting for approval |
 | 5 to 7 Build | not started; no build until the specifications are complete |
 
 ## Definition of Done

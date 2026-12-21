@@ -294,6 +294,7 @@
   "settings.quadrants.onHome": "On Home",
   "settings.quadrants.add": "Add quadrant",
   "settings.quadrants.remove": "Remove quadrant",
+  "settings.quadrants.columns": "Matrix columns in the window",
   "settings.weatherPlace": "Weather place",
   "settings.photoSource": "Photo of the day",
   "settings.photoSource.photos": "An album in Photos",

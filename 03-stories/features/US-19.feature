@@ -149,3 +149,16 @@ Feature: US-19 [macOS] Set up the app in one settings screen
     When Barry switches the backend
     Then the switch is done
     And the views reload from the new backend
+
+  @AC_US-19_AC22 @main @FOC-R63 @D47
+  Scenario: US-19 AC22 (main)
+    Given six quadrants are configured and the matrix columns setting is 2
+    When Barry sets the matrix columns to 1
+    Then the matrix in the window shows the six quadrants in one column
+    And the matrix in the popover stays stacked sections
+
+  @AC_US-19_AC23 @corner @FOC-R63 @D47
+  Scenario: US-19 AC23 (corner)
+    Given `settings.json` holds 3 as the matrix columns
+    When Quadrant reads its settings
+    Then the matrix in the window shows the quadrants in two columns

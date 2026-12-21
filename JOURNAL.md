@@ -174,3 +174,11 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - K1: 04-ux-ui/macos/wireframes/10-first-run.svg now draws Back (`first.back`) at the bottom left of the five steps after the welcome and a last step with Back and Start (`first.start`), as SURFACES V6 E10 and E11 say. No text, token or surface change.
 - V5 answered as proposed (Barry: "V5 i follow your proposal"): the plain CLI message names the app label with the key in brackets, the JSON `setting` field carries the key, US-44 AC5 unchanged. The CLI texts already followed the proposal, so nothing else changes.
 - Step 4 waits for Barry's approval.
+
+## D47: matrix columns, one or two (2026-12-21)
+
+- Barry: "the quadrant should be configurable. It currently has three columns, i want max two". Recorded as D47: the matrix in the window shows its quadrants in one or two columns, a setting `matrixColumns`, default two, never three. The popover keeps its stacked sections (U4). Carried by hand by the orchestrator, no review round: the change is one setting with two values.
+- Step 1: FOC-R63 names the setting (approved step; health shows it changed since approval).
+- Step 2: ARCHITECTURE 6.12 new row: default 2, range 1 or 2, another value in `settings.json` counts as 2.
+- Step 3: US-19 AC22 (main) and AC23 (corner); feature file regenerated; README index, totals (367 main, 284 corner, 651 criteria) and the FOC-R63 coverage row.
+- Step 4: SURFACES V2 layout line, SF3 E30 (pop-up 1, 2), coverage rows US-19 AC22 and AC23; texts.json and TEXTS.md `settings.quadrants.columns` (361 keys); U4 answer marked as changed by D47. No wireframe showed three columns, so none changes. The CLI has no layout and is not affected.
