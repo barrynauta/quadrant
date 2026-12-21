@@ -167,3 +167,10 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Checks: gherkin 0 errors, 0 warnings (649 scenarios); check_ids 0 errors, 0 warnings; check_criteria 0 errors, 0 warnings; check_files 0 errors, 0 warnings; health: form pass for steps 1 to 4, steps 2 and 3 stale (changed since approval), step 4 not yet approved. health.py and counts.py do not count the step 4 U and V questions in the step's own row (the questions files sit in the channel folders).
 - Counts after carrying (counts.py): 98 requirements, 12 process steps, 45 architecture decisions, 13 interfaces, 53 stories (P1 21, P2 30, P3 2), 649 criteria (366 main, 283 corner), 634 texts; 01-requirements/QUESTIONS.md 60 answered, 0 open; 02-architecture/QUESTIONS.md 10 answered, 0 open; 03-stories/QUESTIONS.md 42 answered, 0 open; 04-ux-ui/macos/QUESTIONS.md 17 answered, 0 open; 04-ux-ui/cli/QUESTIONS.md 14 answered, 1 open (V5).
 - Steps 5 to 7 have not started, so no factory component needs a refresh.
+
+## Step 4: closing round 2 carried (2026-12-21)
+
+- Round 04-r2: closing check of the 04-r1 carry, one lens (CON): 1 finding, kept as K1 (minor), 0 refuted, 0 questions (validation/04-r2/VERIFIED.md). Verified and carried by hand by the orchestrator (session 8be79675), which took over the lock after the process of session fb18103e had ended.
+- K1: 04-ux-ui/macos/wireframes/10-first-run.svg now draws Back (`first.back`) at the bottom left of the five steps after the welcome and a last step with Back and Start (`first.start`), as SURFACES V6 E10 and E11 say. No text, token or surface change.
+- V5 answered as proposed (Barry: "V5 i follow your proposal"): the plain CLI message names the app label with the key in brackets, the JSON `setting` field carries the key, US-44 AC5 unchanged. The CLI texts already followed the proposal, so nothing else changes.
+- Step 4 waits for Barry's approval.
