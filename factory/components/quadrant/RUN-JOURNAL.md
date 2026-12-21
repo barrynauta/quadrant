@@ -37,3 +37,7 @@
   - X3: "Fix it". `focus help <command>` shows that command's help, as `--help` does (US-52 AC3).
   - X4: "I have no idea. Do what you think is best". Claude's choice: keep the build; the contract (COMMANDS 0) is reworded to say options come after the command name, before or after its arguments.
   - X5: "Repair gap". To be fixed in the next cycle with the data-loss paths of the run 1b design review: a task open on its board and done in the done file must be repaired (AD-06: the done copy wins); how and when (on read or by a repair command) is decided in step 30.
+
+## 22 Dec 2026: decisions after run 1b
+
+- Barry approved all of Claude's proposals on F1, US-54 and the six patch round gaps (00:36: "I approve all your proposals."). No 30a agent: the owner decided, so Claude wrote the run findings R-001 to R-013 (`validation/run-findings.json`) and the decisions FD9 to FD21 (owner decisions, rank with level 1) by hand; FD1, FD8 and Q4 refined. Gate 30b passed. Cost 0 USD.

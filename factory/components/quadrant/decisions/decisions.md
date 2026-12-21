@@ -80,3 +80,25 @@ None. No decision here changes the meaning of an approved step: F-003 was not a 
 3. **E1 and E2** (test harness): confirm the environment variable and stand-in file names, or name others in the build profile.
 4. **Q1**: confirm the provisional throughput target.
 5. Optional wording, no change of meaning: say "running" in US-31/AC8 (FD3), add the 5 s boundary to US-18 (FD4), name 256 KB in US-02/AC15 (FD7).
+
+## After run 1b (22 Dec 2026): owner decisions
+
+The owner answered the run 1b questions (REPORT.md, the step 80 DOC-CHECK.md differences X1 to X5, the patch round gaps of tests/work COVERAGE.md) on 22 Dec 2026. They are in `validation/run-findings.json` as R-001 to R-013 and closed below. These are the owner's own words, so they rank with level 1 of the source hierarchy, above the criteria and the contract where they differ. Earlier decisions are not rewritten: FD1, FD8 and Q4 carry `refined_by` and `later_change`.
+
+| Id | Topic | Decision | Closes | Refines |
+|---|---|---|---|---|
+| FD9 | Restored task on today's plan | Restore does not reopen a done day entry; plan does not change it; to start it again: unplan, then plan | R-001 (X1) | |
+| FD10 | Status without Stint | Check the Stint program first; missing means not installed, whatever status file exists | R-002 (X2) | |
+| FD11 | Help for one command | `focus help <command>` equals `focus <command> --help`, exit 0 | R-003 (X3) | |
+| FD12 | Place of options | Options after the command name; before it is a usage error, exit 1; help and version anywhere | R-004 (X4) | FD8 |
+| FD13 | Open and done at once | Done copy wins (AD-06); reads report, the next write or a repeated done repairs; never shown twice after | R-005 (X5) | Q4 |
+| FD14 | New id on the KB backend | US-38 AC7 left out on the KB backend; I5 unchanged; kept for the folder backend | R-006 (F1) | |
+| FD15 | US-54 text | Contract text of COMMANDS 2.10 wins; story text corrected in the next spec round | R-007 | FD8 |
+| FD16 | File exists but unreadable | Never replaced; exit 5 naming the file; 5.4 stays for files that do not parse | R-008 | FD1 |
+| FD17 | Hide a hidden board | done.boardAlready, exit 0, nothing changes | R-009 | |
+| FD18 | Outside edit between two writes | Exit 3, nothing lost, user runs it again; fixes design review finding 2 | R-013 | Q4 |
+| FD19 | Requested entry Stint never saw | Marked missed with a notice; never requested again on its own | R-010 | |
+| FD20 | Requested entry blocking others | Tested in run 2 with the app's scheduler | R-011 | |
+| FD21 | Repeated done | done.alreadyCompleted, exit 0, still stops the task's timer (FOC-R85) | R-012 | |
+
+Gate (30b, 22 Dec 2026): passed, 0 blockers open, 0 majors without a default.

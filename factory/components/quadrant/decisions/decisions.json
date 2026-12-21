@@ -18,7 +18,11 @@
    "tests"
   ],
   "level": "l1",
-  "bp_effect": "none"
+  "bp_effect": "none",
+  "refined_by": [
+   "FD16"
+  ],
+  "later_change": "FD16: a file that exists but cannot be read."
  },
  {
   "id": "FD2",
@@ -159,7 +163,12 @@
    "tests"
   ],
   "level": "contract",
-  "bp_effect": "none"
+  "bp_effect": "none",
+  "refined_by": [
+   "FD12",
+   "FD15"
+  ],
+  "later_change": "FD12: place of options. FD15: us-54 text."
  },
  {
   "id": "E1",
@@ -304,7 +313,12 @@
    "tests"
   ],
   "level": "nfr",
-  "bp_effect": "none"
+  "bp_effect": "none",
+  "refined_by": [
+   "FD13",
+   "FD18"
+  ],
+  "later_change": "FD13: repair of a task open and done at once. FD18: move and done after an outside edit between the writes."
  },
  {
   "id": "Q5",
@@ -380,5 +394,279 @@
   ],
   "level": "nfr",
   "bp_effect": "none"
+ },
+ {
+  "id": "FD9",
+  "topic": "Restored task on today's plan",
+  "closes": [
+   "R-001"
+  ],
+  "decision": "Restoring a task does not reopen its done entry on the day plan, and plan does not change a done entry. To start a restored task again the user runs `focus unplan`, then `focus plan`. The user guide says so.",
+  "options": [],
+  "basis": "Barry, 00:33: 'unplan and than plan'.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "docs",
+   "tests"
+  ],
+  "level": "story",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026"
+ },
+ {
+  "id": "FD10",
+  "topic": "Status when Stint is not installed",
+  "closes": [
+   "R-002"
+  ],
+  "decision": "`focus status` first checks that the program at the Stint path exists and can run; if not, it says Stint is not installed (US-51 AC8), whatever status file is present. Only then it reads the status file.",
+  "options": [],
+  "basis": "Barry, 00:33: 'This is realy borderline. Fix as you proposed.'",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "story",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026"
+ },
+ {
+  "id": "FD11",
+  "topic": "Help for one command",
+  "closes": [
+   "R-003"
+  ],
+  "decision": "`focus help <command>` prints the same help as `focus <command> --help`, exit 0 (US-52 AC3). An unknown command after help is a usage error, exit 1.",
+  "options": [],
+  "basis": "Barry, 00:33: 'Fix it'.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "story",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026"
+ },
+ {
+  "id": "FD12",
+  "topic": "Place of options",
+  "closes": [
+   "R-004"
+  ],
+  "decision": "Options come after the command name, before or after its arguments. An option before the command name is a usage error, exit 1 (FD1 step 2). COMMANDS 0 'Global options' is read this way; `-h`, `--help` and `--version` stay valid anywhere (FD1 step 1).",
+  "options": [],
+  "basis": "Barry, 00:33: 'I have no idea. Do what you think is best'; Claude's choice: keep the build, the common CLI pattern.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "docs",
+   "tests"
+  ],
+  "level": "contract",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026",
+  "refines": [
+   "FD8"
+  ]
+ },
+ {
+  "id": "FD13",
+  "topic": "Repair of a task open and done at once",
+  "closes": [
+   "R-005"
+  ],
+  "decision": "A task that is open on its board and also in the done file is repaired: the done copy wins (AD-06) and the board copy is removed, without losing an outside edit (FD18). Reads report the double state; the next write to that board, or a repeated done, repairs it. List and completed never show the task twice after a repair.",
+  "options": [],
+  "basis": "Barry, 00:33: 'Repair gap'; Claude's proposal, approved 00:36.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026",
+  "refines": [
+   "Q4"
+  ]
+ },
+ {
+  "id": "FD14",
+  "topic": "New id on the KB backend",
+  "closes": [
+   "R-006"
+  ],
+  "decision": "US-38 AC7 is left out on the KB backend: I5 gets no new-id operation and the KB write command stays unchanged. AC7 is kept for the folder backend.",
+  "options": [],
+  "basis": "Barry, 22 Dec 2026, 00:36: 'I approve all your proposals.'",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "story",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026"
+ },
+ {
+  "id": "FD15",
+  "topic": "US-54 text",
+  "closes": [
+   "R-007"
+  ],
+  "decision": "The contract text of COMMANDS 2.10 wins (latest information); the US-54 story text is corrected to match it in the next spec round.",
+  "options": [],
+  "basis": "Barry, 22 Dec 2026, 00:36: 'I approve all your proposals.'",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "docs",
+   "tests"
+  ],
+  "level": "contract",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026",
+  "refines": [
+   "FD8"
+  ]
+ },
+ {
+  "id": "FD16",
+  "topic": "A file that exists but cannot be read",
+  "closes": [
+   "R-008"
+  ],
+  "decision": "A state file or done file that exists but cannot be read (permissions, I/O error) is never replaced. The command stops with exit 5 (storage failure) and names the file. ARCHITECTURE 5.4 (set aside, defaults) stays for files that do not parse.",
+  "options": [],
+  "basis": "Barry, 22 Dec 2026, 00:36: 'I approve all your proposals.'",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "l1",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026",
+  "refines": [
+   "FD1"
+  ]
+ },
+ {
+  "id": "FD17",
+  "topic": "Hiding a board already hidden",
+  "closes": [
+   "R-009"
+  ],
+  "decision": "`focus boards hide` on a hidden board answers done.boardAlready, exit 0, and changes nothing, the day plan included.",
+  "options": [],
+  "basis": "Barry, 22 Dec 2026, 00:36: 'I approve all your proposals.'",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "story",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026"
+ },
+ {
+  "id": "FD18",
+  "topic": "Move and done after an outside edit between the writes",
+  "closes": [
+   "R-013"
+  ],
+  "decision": "When the source file changed outside between the two writes of move or done, the command loses nothing: it exits 3 (conflict), the source keeps the outside edit, and the user runs it again. This is also the fix of the run 1b design review finding 2 (BoardEngine.swift:191, :275).",
+  "options": [],
+  "basis": "Barry, 22 Dec 2026, 00:36: 'I approve all your proposals.'",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026",
+  "refines": [
+   "Q4"
+  ]
+ },
+ {
+  "id": "FD19",
+  "topic": "Requested entry that Stint never saw",
+  "closes": [
+   "R-010"
+  ],
+  "decision": "An entry left in requested that Stint's status does not show is marked missed, with a notice. It is never requested again on its own, so a timer cannot start twice.",
+  "options": [],
+  "basis": "Barry, 22 Dec 2026, 00:36: 'I approve all your proposals.'",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "l1",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026"
+ },
+ {
+  "id": "FD20",
+  "topic": "Requested entry that blocks other entries",
+  "closes": [
+   "R-011"
+  ],
+  "decision": "Tested in run 2 with the app's scheduler; the CLI has no tick, so it is not tested in the CLI runs.",
+  "options": [],
+  "basis": "Barry, 22 Dec 2026, 00:36: 'I approve all your proposals.'",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests"
+  ],
+  "level": "method",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026"
+ },
+ {
+  "id": "FD21",
+  "topic": "Repeated done stops the timer",
+  "closes": [
+   "R-012"
+  ],
+  "decision": "`focus done` on a task already completed answers done.alreadyCompleted, exit 0, and still stops that task's timer if one runs (FOC-R85).",
+  "options": [],
+  "basis": "Barry, 22 Dec 2026, 00:36: 'I approve all your proposals.'",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "story",
+  "bp_effect": "none",
+  "added": "after run 1b, 22 Dec 2026"
  }
 ]
