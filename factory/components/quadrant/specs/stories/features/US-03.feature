@@ -29,7 +29,8 @@ Feature: US-03 [macOS] Start a classic Pomodoro with one click
   Scenario: US-03 AC4 (main)
     Given the Stint stand-in shows a running timer and refuses a start with its own message
     When Barry clicks the Pomodoro button
-    Then the app shows Stint's message unchanged
+    Then the Stint stand-in receives the start request
+    And the app shows Stint's refusal message (cleaned as ARCHITECTURE 5.6 says, otherwise as Stint worded it)
     And the running timer is left alone
 
   @AC_US-03_AC5 @main @FOC-R97 @FOC-R95
@@ -58,4 +59,4 @@ Feature: US-03 [macOS] Start a classic Pomodoro with one click
   Scenario: US-03 AC8 (corner)
     Given the Stint stand-in plays contract v1
     When Barry clicks the Pomodoro button
-    Then the Stint stand-in receives one `start` request with `--focus 25`, `--break 5` and `--from quadrant`, and no `--until`
+    Then the Stint stand-in receives one `start` request with `--until` at 10:25 and `--from quadrant`, and no `--focus`, `--break` or break end (2-V8)

@@ -97,7 +97,7 @@ Monday 2026-12-21
 stderr:
 
 ```text
-focus: Calendar events are not shown: open Quadrant to allow the calendar
+focus: Calendar events are not shown: calendar access is not granted to focus
 ```
 
 Exit code: 0
@@ -158,7 +158,7 @@ $ focus day --json
 stderr:
 
 ```text
-{"schema":1,"notice":{"kind":"calendarNotAllowed","taskId":null,"message":"Calendar events are not shown: open Quadrant to allow the calendar"}}
+{"schema":1,"notice":{"kind":"calendarNotAllowed","taskId":null,"message":"Calendar events are not shown: calendar access is not granted to focus"}}
 ```
 
 Exit code: 0

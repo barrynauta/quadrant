@@ -11,7 +11,7 @@ Feature: US-53 [CLI] Use the time horizon in the terminal
     And the board "Errands" holds open tasks due 2026-12-24 and 2026-12-31
     When I run `focus list --within week`
     Then the task due 2026-12-24 is listed and the task due 2026-12-31 is not
-    And the last line is `1 later tasks hidden`
+    And the last line is `1 later task hidden`
 
   @AC_US-53_AC2 @main @FOC-R62 @FOC-R83 @I2
   Scenario: US-53 AC2 (main)

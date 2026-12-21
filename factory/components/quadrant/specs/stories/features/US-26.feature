@@ -88,7 +88,7 @@ Feature: US-26 [macOS] Capture a task from anywhere
 
   @AC_US-26_AC13 @corner @FOC-R34
   Scenario: US-26 AC13 (corner)
-    Given the KB write stand-in changes the text of the write as kb-gate would
+    Given the KB write stand-in changes the text of the write as the KB's write gate would
     When Barry captures a task
     Then the gate-changed notice shows the stored text
 

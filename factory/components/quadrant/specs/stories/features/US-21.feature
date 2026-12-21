@@ -14,13 +14,13 @@ Feature: US-21 [macOS] Quadrant lives in the menu bar
 
   @AC_US-21_AC2 @main @FOC-R68 @AD-43 @FLOW.12
   Scenario: US-21 AC2 (main)
-    Given the full fixture is loaded and the app runs
+    Given the full fixture is loaded and the app runs, on the reference machine and fixture of ARCHITECTURE section 7
     When Barry clicks the menu bar icon, 20 times
     Then the 95th percentile from the click to the first row drawn and clickable is under 1 second
 
   @AC_US-21_AC3 @main @FOC-R72 @AD-43
   Scenario: US-21 AC3 (main)
-    Given the full fixture is loaded
+    Given the full fixture is loaded, on the reference machine and fixture of ARCHITECTURE section 7
     When the app launches, 20 times
     Then the 95th percentile from the launch to the first row drawn and clickable is under 2 seconds
 
@@ -44,15 +44,15 @@ Feature: US-21 [macOS] Quadrant lives in the menu bar
 
   @AC_US-21_AC7 @main @FOC-R74
   Scenario: US-21 AC7 (main)
-    Given the full fixture is loaded, the popover is closed and the watch is on
+    Given the full fixture is loaded, the popover is closed and the watch is on, on the reference machine and fixture of ARCHITECTURE section 7
     When the app rests for 10 minutes
-    Then it uses under 0.2 % of one core and under 120 MB of memory
+    Then it uses under 0.2 % of one core over the 10 minutes (1.2 s of CPU time) and under 120 MB physical footprint
 
   @AC_US-21_AC8 @main @FOC-R74 @needs_US-18
   Scenario: US-21 AC8 (main)
-    Given the full fixture is loaded and a Stint timer runs
+    Given the full fixture is loaded and a Stint timer runs, on the reference machine and fixture of ARCHITECTURE section 7
     When the app rests for 10 minutes with the popover closed
-    Then it uses under 0.5 % of one core and under 2 wake-ups per second
+    Then it uses under 0.5 % of one core over the 10 minutes and under 2 wake-ups per second
 
   @AC_US-21_AC9 @corner @FOC-R79 @STD-15
   Scenario: US-21 AC9 (corner)

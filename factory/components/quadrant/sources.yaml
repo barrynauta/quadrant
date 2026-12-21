@@ -3,7 +3,7 @@
 component: Quadrant
 local_source:
   process: ../../..        # ~/src/sail-focus-v2, repository github.com/barrynauta/quadrant
-  commit: 75f46f6          # main after step 4 approval (PR #9), 21 Dec 2026
+  commit: 66190ed          # step5-handover after the full-r1 carry and re-recorded approvals, 21 Dec 2026
   approvals: validation/approvals.json
 stories:
   source: local

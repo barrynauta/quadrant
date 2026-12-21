@@ -74,4 +74,22 @@ Feature: US-35 [Core] Use my knowledge base boards as the backend
   Scenario: US-35 AC10 (corner)
     Given a backend is set
     When I read `focus --help` and the help of every command
-    Then no command or option sets `kbWriteCommand` or the Stint command, which are set in the app only (US-37, US-19)
+    Then no command or option sets the Stint command, which is set in the app only (US-37, US-19)
+    And the only way the CLI sets `kbWriteCommand` is `focus backend set kb <path> --write-command <path>` (US-25, 2-V7)
+
+  @AC_US-35_AC11 @corner @FOC-R87 @FOC-R34 @I1 @I2
+  Scenario: US-35 AC11 (corner)
+    Given a test KB was set up and read once
+    And its `boards.json` is then replaced by text that is not valid JSON
+    When I run `focus add "Buy milk"`
+    Then the command exits 5 with the error class `boardsListUnreadable`
+    And no board file changes
+
+  @AC_US-35_AC12 @corner @FOC-R87 @I1 @I2
+  Scenario: US-35 AC12 (corner)
+    Given a test KB whose `boards.json` lists the boards "Errands" and "Garden"
+    And the file of "Garden" is deleted
+    When I run `focus boards --json`
+    Then the board "Garden" is listed with health `unreadable`
+    And the board "Errands" is listed with health `ok`
+    And `focus add "Buy milk" --board Garden` exits 5 and writes nothing

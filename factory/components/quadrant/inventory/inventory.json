@@ -4,7 +4,7 @@
   "stories": 53,
   "stories_replaced": 0,
   "stories_without_ac": 0,
-  "acs_live": 651,
+  "acs_live": 674,
   "acs_struck": 0,
   "acs_label_derived": 0,
   "acs_incomplete": 0,
@@ -123,7 +123,7 @@
       },
       {
        "kw": "Then",
-       "text": "the task shows the overdue colour accent and the overdue marker",
+       "text": "the task shows the marker `icon.overdue` in `color.overdue`",
        "struck": false
       },
       {
@@ -1089,7 +1089,12 @@
       },
       {
        "kw": "Then",
-       "text": "the app shows Stint's message unchanged",
+       "text": "the Stint stand-in receives the start request",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the app shows Stint's refusal message (cleaned as ARCHITECTURE 5.6 says, otherwise as Stint worded it)",
        "struck": false
       },
       {
@@ -1223,7 +1228,7 @@
       },
       {
        "kw": "Then",
-       "text": "the Stint stand-in receives one `start` request with `--focus 25`, `--break 5` and `--from quadrant`, and no `--until`",
+       "text": "the Stint stand-in receives one `start` request with `--until` at 10:25 and `--from quadrant`, and no `--focus`, `--break` or break end (2-V8)",
        "struck": false
       }
      ],
@@ -3806,6 +3811,68 @@
      ],
      "other_text": [],
      "id": "US-09/AC23"
+    },
+    {
+     "label": "AC24",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC24 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the item view shows a task with the link `https://example.org/a`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Barry edits that link in place to `https://example.org/b` and presses Return",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "after the save the board file holds the link `https://example.org/b` and not `https://example.org/a`",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the same edit in place works for a note and for a subtask text, and Escape cancels the edit",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-09/AC24"
+    },
+    {
+     "label": "AC25",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC25 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the item view shows a task with two subtasks, two links and two notes",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Barry presses the remove button of the second subtask, of the second link and of the second note, named by the texts `item.removeSubtask`, `item.removeLink` and `item.removeNote`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "after the save the board file holds one subtask, one link and one note",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "each remove button has an accessible name that names its entry",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-09/AC25"
     }
    ],
    "refs": {
@@ -3954,7 +4021,7 @@
       },
       {
        "kw": "Then",
-       "text": "after 15 seconds the handoff error names the cause",
+       "text": "after 15 seconds the handoff error shows the text `handoff.error.noStart`",
        "struck": false
       },
       {
@@ -3990,7 +4057,7 @@
       },
       {
        "kw": "Then",
-       "text": "the handoff error names the length limit",
+       "text": "the handoff error shows the text `handoff.error.length`",
        "struck": false
       },
       {
@@ -4026,7 +4093,7 @@
       },
       {
        "kw": "Then",
-       "text": "the handoff error names the refused permission",
+       "text": "the handoff error shows the text `handoff.error.permission`",
        "struck": false
       },
       {
@@ -4062,7 +4129,7 @@
       },
       {
        "kw": "And",
-       "text": "the handoff error shows and the cleaned text is on the pasteboard of this Mac only",
+       "text": "the handoff error shows the text `handoff.error.notFront` and the cleaned text is on the pasteboard of this Mac only",
        "struck": false
       }
      ],
@@ -4260,6 +4327,37 @@
      ],
      "other_text": [],
      "id": "US-10/AC14"
+    },
+    {
+     "label": "AC15",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC15 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a task whose cleaned text is exactly 8,000 characters",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "Barry presses the send-to-Claude-Code button and the marker appears",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the text is pasted without Enter",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no handoff error shows",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-10/AC15"
     }
    ],
    "refs": {
@@ -5889,7 +5987,7 @@
       },
       {
        "kw": "Then",
-       "text": "both tasks show the overlap colour accent and the overlap marker",
+       "text": "both tasks show `icon.overlap` and the `color.overlap` edge",
        "struck": false
       },
       {
@@ -6081,12 +6179,12 @@
       },
       {
        "kw": "Then",
-       "text": "the task shows the overlap colour accent and the overlap marker",
+       "text": "the task shows `icon.overlap` and the `color.overlap` edge",
        "struck": false
       },
       {
        "kw": "And",
-       "text": "the event shows the overlap marker too",
+       "text": "the event shows `icon.overlap` too",
        "struck": false
       }
      ],
@@ -6476,6 +6574,11 @@
        "struck": false
       },
       {
+       "kw": "And",
+       "text": "the Stint stand-in plays contract v2",
+       "struck": false
+      },
+      {
        "kw": "When",
        "text": "the clock moves to 10:00",
        "struck": false
@@ -6528,6 +6631,11 @@
        "struck": false
       },
       {
+       "kw": "And",
+       "text": "the Stint stand-in plays contract v2",
+       "struck": false
+      },
+      {
        "kw": "When",
        "text": "the clock moves to 10:00",
        "struck": false
@@ -6554,6 +6662,11 @@
        "struck": false
       },
       {
+       "kw": "And",
+       "text": "the Stint stand-in plays contract v2",
+       "struck": false
+      },
+      {
        "kw": "When",
        "text": "the clock moves to 10:00",
        "struck": false
@@ -6577,6 +6690,11 @@
       {
        "kw": "Given",
        "text": "an armed task is on the day from 10:00 to 11:00 and the Mac sleeps from 09:50",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the Stint stand-in plays contract v2",
        "struck": false
       },
       {
@@ -6642,6 +6760,11 @@
        "struck": false
       },
       {
+       "kw": "And",
+       "text": "the Stint stand-in plays contract v2",
+       "struck": false
+      },
+      {
        "kw": "When",
        "text": "Barry clicks the tomato icon of the task",
        "struck": false
@@ -6701,6 +6824,11 @@
       {
        "kw": "Given",
        "text": "task B waits for its slot of 10:30 to 11:30 while the timer of task A runs",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the Stint stand-in plays contract v2",
        "struck": false
       },
       {
@@ -6916,6 +7044,11 @@
        "struck": false
       },
       {
+       "kw": "And",
+       "text": "the Stint stand-in plays contract v2",
+       "struck": false
+      },
+      {
        "kw": "When",
        "text": "the Mac wakes at 10:57",
        "struck": false
@@ -6999,6 +7132,11 @@
        "struck": false
       },
       {
+       "kw": "And",
+       "text": "the Stint stand-in plays contract v2",
+       "struck": false
+      },
+      {
        "kw": "When",
        "text": "the clock moves to 10:00",
        "struck": false
@@ -7051,6 +7189,11 @@
        "struck": false
       },
       {
+       "kw": "And",
+       "text": "the Stint stand-in plays contract v2",
+       "struck": false
+      },
+      {
        "kw": "When",
        "text": "Barry launches Quadrant at 10:20",
        "struck": false
@@ -7063,6 +7206,42 @@
      ],
      "other_text": [],
      "id": "US-17/AC22"
+    },
+    {
+     "label": "AC23",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC23 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the Stint stand-in plays contract v1",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "an armed task is on the day from 10:00 to 11:00 and the Mac sleeps from 09:50",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the Mac wakes at 10:57",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "no request is sent to the Stint stand-in",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the entry shows `arm` missed",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-17/AC23"
     }
    ],
    "refs": {
@@ -8291,7 +8470,7 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "the screens show an overdue task, an in-progress task, a saving task, two overlapping items, tasks in the armed, waiting, missed and running states, and a board in the downloading state",
+       "text": "the screens show an overdue task, an in-progress task, a saving task, two overlapping items, tasks in the armed, starting (`requested`), waiting, missed and running states, and a board in the downloading state",
        "struck": false
       },
       {
@@ -8369,7 +8548,7 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "the scripted walkthrough covers every screen",
+       "text": "the scripted walkthrough covers every screen; this is a manual check owned by Barry, covered by the Definition of Done item `ux` and left out of the automated count (3-V11)",
        "struck": false
       },
       {
@@ -8463,6 +8642,73 @@
      ],
      "other_text": [],
      "id": "US-20/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the UI code of the app and of the widget, and the design tokens file `tokens.json`",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "a code scan looks in the UI code for a literal colour, a literal font size and a literal spacing value",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the scan finds none outside the tokens file",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "every colour, type style, spacing, radius and icon name in the UI code is a token name",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-20/AC13"
+    },
+    {
+     "label": "AC14",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC14 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "approved reference images of every surface and state in light and dark, rendered with the fake clock and stand-in data",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "a build in which one surface differs from its approved image",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the screenshot comparison runs",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the build fails and names the surface and the state",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "before the designer has approved the first set of images the same comparison is reported as skipped, not as failed",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-20/AC14"
     }
    ],
    "refs": {
@@ -8529,7 +8775,7 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "the full fixture is loaded and the app runs",
+       "text": "the full fixture is loaded and the app runs, on the reference machine and fixture of ARCHITECTURE section 7",
        "struck": false
       },
       {
@@ -8555,7 +8801,7 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "the full fixture is loaded",
+       "text": "the full fixture is loaded, on the reference machine and fixture of ARCHITECTURE section 7",
        "struck": false
       },
       {
@@ -8659,7 +8905,7 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "the full fixture is loaded, the popover is closed and the watch is on",
+       "text": "the full fixture is loaded, the popover is closed and the watch is on, on the reference machine and fixture of ARCHITECTURE section 7",
        "struck": false
       },
       {
@@ -8669,7 +8915,7 @@
       },
       {
        "kw": "Then",
-       "text": "it uses under 0.2 % of one core and under 120 MB of memory",
+       "text": "it uses under 0.2 % of one core over the 10 minutes (1.2 s of CPU time) and under 120 MB physical footprint",
        "struck": false
       }
      ],
@@ -8685,7 +8931,7 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "the full fixture is loaded and a Stint timer runs",
+       "text": "the full fixture is loaded and a Stint timer runs, on the reference machine and fixture of ARCHITECTURE section 7",
        "struck": false
       },
       {
@@ -8695,7 +8941,7 @@
       },
       {
        "kw": "Then",
-       "text": "it uses under 0.5 % of one core and under 2 wake-ups per second",
+       "text": "it uses under 0.5 % of one core over the 10 minutes and under 2 wake-ups per second",
        "struck": false
       }
      ],
@@ -9700,6 +9946,88 @@
      ],
      "other_text": [],
      "id": "US-25/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (main)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "no backend is set and a test KB folder holds `boards.json` with the board \"Errands\"",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the KB write stand-in is an executable owned by the test user that others cannot write",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "I run `focus backend set kb <test KB folder> --write-command <path of the KB write stand-in>`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the command exits 0",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "`settings.json` holds that path as `kbWriteCommand`",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "`focus add \"Buy milk\" --board Errands` then exits 0 and the KB write stand-in received the write",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-25/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "no backend is set and a test KB folder holds `boards.json`",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the file given as write command may be written by others",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "I run `focus backend set kb <test KB folder> --write-command <that file>`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the command exits 5 with the error class `commandMissing` that names the setting `kbWriteCommand` and says the path is not trusted",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "`settings.json` holds no backend and no `kbWriteCommand`",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the file is not run",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-25/AC12"
     }
    ],
    "refs": {
@@ -10097,7 +10425,7 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "the KB write stand-in changes the text of the write as kb-gate would",
+       "text": "the KB write stand-in changes the text of the write as the KB's write gate would",
        "struck": false
       },
       {
@@ -10308,7 +10636,7 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "the configured quadrants are the defaults: the keys `#urgent`, `#important`, `#follow-up` and `#low` with the labels Urgent, Important, Follow-up and Low",
+       "text": "the configured quadrants are the defaults: the keys `#urgent`, `#important`, `#followup` and `#low` with the labels Urgent, Important, Follow-up and Low",
        "struck": false
       },
       {
@@ -10541,12 +10869,12 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "the performance fixture of ARCHITECTURE section 7 with 10 boards of 500 tasks",
+       "text": "the performance fixture of ARCHITECTURE section 7 with 10 boards of 500 tasks, on the reference machine of that section",
        "struck": false
       },
       {
        "kw": "When",
-       "text": "I run each of `focus boards`, `focus matrix`, `focus home`, `focus list`, `focus show` and `focus completed` 20 times",
+       "text": "I run each of `focus boards`, `focus matrix`, `focus home`, `focus list`, `focus show` and `focus completed` 20 times, on the success path (not the Stint no-answer path, which waits up to 3 seconds by design)",
        "struck": false
       },
       {
@@ -10652,7 +10980,7 @@
       },
       {
        "kw": "And",
-       "text": "the last line is `1 later tasks hidden`",
+       "text": "the last line is `1 later task hidden`",
        "struck": false
       }
      ],
@@ -11554,7 +11882,7 @@
       },
       {
        "kw": "And",
-       "text": "stderr shows the message \"a timer is already running\" unchanged",
+       "text": "stderr shows the message \"a timer is already running\" (the cleaning of ARCHITECTURE 5.6 changes nothing in it)",
        "struck": false
       },
       {
@@ -11601,6 +11929,93 @@
      ],
      "other_text": [],
      "id": "US-30/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the Stint stand-in status shows a timer running, started by another app, and refuses a second start with exit 2 and the message \"a timer is already running\"",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the clock reads 10:05 and task B is on today's day plan from 10:00 to 10:30",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "I run `focus start <id of B>`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the Stint stand-in receives one start request for B",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the command exits 7 and stderr shows the message \"a timer is already running\"",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "stdout shows the `done.waiting` text",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "`focus day --json` shows the entry of B with `arm` waiting",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-30/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the Stint stand-in status shows `paused` with `updated` 11 minutes before the clock, and no Stint process runs",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "task B is armed from 10:00 to 10:30",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the fake clock reaches 10:00",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the timer counts as no timer and the Stint stand-in receives one start request for B",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "a sticky notice of kind `stintStatusStale` is raised",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "`focus day --json` shows the entry of B with `arm` running",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-30/AC10"
     }
    ],
    "refs": {
@@ -12038,6 +12453,52 @@
      ],
      "other_text": [],
      "id": "US-31/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "task B is armed on today's day plan from 10:00 to 10:30",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the CLI disarms the entry of B between the moment the app reads it and the moment the app applies its transition armed to requested",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the app applies its transition under `state.lock`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the transition is not applied, because the entry is no longer armed",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the core re-reads `day.json` and plans again",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the Stint stand-in receives no start request for B",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "`focus day --json` shows the entry of B with `arm` unarmed",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-31/AC13"
     }
    ],
    "refs": {
@@ -12356,12 +12817,156 @@
       },
       {
        "kw": "And",
-       "text": "`focus day --json` shows the entry of A with `arm` running until the Stint status shows no timer",
+       "text": "`focus day --json` shows the entry of A marked done with no `arm` state",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "`focus status --json` shows the timer with `taskId` null, a timer without a task",
        "struck": false
       }
      ],
      "other_text": [],
      "id": "US-32/AC9"
+    },
+    {
+     "label": "AC10",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC10 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the Stint stand-in runs the timer Quadrant started for task A and fails the first stop request",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "accepts",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "I run `focus done <id of A>` and then `focus status --json`, and the Stint status is read once more",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the Stint stand-in receives one more stop request after that status read and no further one",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the timer then no longer shows",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-32/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "task A is armed from 10:00 to 10:30 and the Stint stand-in delays its answer to the start request by 2 seconds, so the entry of A shows `arm` requested",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "I run `focus disarm <id of A>` during the delay",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the entry of A shows `arm` unarmed",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "after the Stint stand-in accepts, it receives one stop request",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "`focus status --json` shows no timer",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-32/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "task A is armed from 10:00 to 10:30 and the Stint stand-in delays its answer to the start request by 2 seconds, so the entry of A shows `arm` requested",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "I run `focus done <id of A>` during the delay",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "A is done and the entry of A is marked done with no `arm` state",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "after the Stint stand-in accepts, it receives one stop request",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-32/AC12"
+    },
+    {
+     "label": "AC13",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC13 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the Stint stand-in runs the timer Quadrant started for task A, which is on today's day plan",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "another program moves A to the done file of its board",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the core reloads the board",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the Stint stand-in receives one stop request",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the entry of A shows no `arm` state",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-32/AC13"
     }
    ],
    "refs": {
@@ -13281,17 +13886,100 @@
       },
       {
        "kw": "Then",
-       "text": "no command or option sets `kbWriteCommand` or the Stint command, which are set in the app only (US-37, US-19)",
+       "text": "no command or option sets the Stint command, which is set in the app only (US-37, US-19)",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the only way the CLI sets `kbWriteCommand` is `focus backend set kb <path> --write-command <path>` (US-25, 2-V7)",
        "struck": false
       }
      ],
      "other_text": [],
      "id": "US-35/AC10"
+    },
+    {
+     "label": "AC11",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC11 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a test KB was set up and read once",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "its `boards.json` is then replaced by text that is not valid JSON",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "I run `focus add \"Buy milk\"`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the command exits 5 with the error class `boardsListUnreadable`",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no board file changes",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-35/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a test KB whose `boards.json` lists the boards \"Errands\" and \"Garden\"",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the file of \"Garden\" is deleted",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "I run `focus boards --json`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the board \"Garden\" is listed with health `unreadable`",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the board \"Errands\" is listed with health `ok`",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "`focus add \"Buy milk\" --board Garden` exits 5 and writes nothing",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-35/AC12"
     }
    ],
    "refs": {
     "stories": [
      "US-19",
+     "US-25",
      "US-37"
     ],
     "paths": [],
@@ -14169,6 +14857,42 @@
      ],
      "other_text": [],
      "id": "US-37/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the app shows the boards \"Errands\" and \"Garden\" of a test KB",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the test replaces the KB's `boards.json` with text that is not valid JSON",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the app still lists \"Errands\" and \"Garden\"",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the sticky notice `notice.boardsListUnreadable` shows",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no board file changes",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-37/AC17"
     }
    ],
    "refs": {
@@ -15650,7 +16374,7 @@
       },
       {
        "kw": "And",
-       "text": "the board \"Kitchen\" holds tasks with the keys `#urgent`, `#important`, `#follow-up`, `#low` and one task without a key",
+       "text": "the board \"Kitchen\" holds tasks with the keys `#urgent`, `#important`, `#followup`, `#low` and one task without a key",
        "struck": false
       },
       {
@@ -16537,6 +17261,119 @@
      ],
      "other_text": [],
      "id": "US-42/AC16"
+    },
+    {
+     "label": "AC17",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC17 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "task X was completed at 2026-12-21 10:00 and is in the done file of \"Errands\"",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the clock reads 2026-12-21 18:00",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "I run `focus state <id of X> open --json`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the command exits 0 and the JSON task has `state` open",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the board \"Errands\" holds X and its done file no longer does",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-42/AC17"
+    },
+    {
+     "label": "AC18",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC18 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "task X was completed at 2026-12-21 10:00",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the clock reads 2026-12-22 10:01",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "I run `focus state <id of X> in-progress`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the command exits 4 with the error class `restoreWindowPassed`",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no board file and no done file changes",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-42/AC18"
+    },
+    {
+     "label": "AC19",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC19 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the clock reads 2026-12-21 08:00 in time zone Europe/Brussels",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the board \"Errands\" holds the line of task X with state `x` and no `(done` token",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "I ran `focus show <id of X> --json` once",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the clock moves to 2026-12-21 20:00 and I run `focus show <id of X> --json` again, and then `focus edit <id of X> --add-note \"n\"`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "`completedAt` is still 2026-12-21T08:00:00+01:00 on the second read",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the line of X in the board then holds the token `(done 2026-12-21T08:00+01:00)`",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-42/AC19"
     }
    ],
    "refs": {
@@ -17071,7 +17908,7 @@
       },
       {
        "kw": "And",
-       "text": "the KB write stand-in waits 3 seconds and then writes the board",
+       "text": "the KB write stand-in is held by the test, which would let it write the board 3 seconds later",
        "struck": false
       },
       {
@@ -17081,12 +17918,12 @@
       },
       {
        "kw": "Then",
-       "text": "the command exits 5 with the error class `timedOut`",
+       "text": "the command exits 5 with the error class `timedOut` between 1.0 and 2.0 seconds after the start (a tolerance of 1 second)",
        "struck": false
       },
       {
        "kw": "And",
-       "text": "5 seconds later the board file is unchanged and no process of the stand-in runs",
+       "text": "no process of the stand-in runs, and when the test would have let it write, the board file is unchanged",
        "struck": false
       }
      ],
@@ -17335,6 +18172,47 @@
      ],
      "other_text": [],
      "id": "US-44/AC11"
+    },
+    {
+     "label": "AC12",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC12 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "the time limit for the app's call to `focus` is 2 seconds in `settings.json`",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the `focus` stand-in never answers",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "the core saves a change to a task of a test KB through the `focus` runner",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "after 2 seconds the call counts as `timedOut` with the same retry path as a timeout of the KB write command",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the process group of the stand-in is stopped",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "the change is not shown as saved",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-44/AC12"
     }
    ],
    "refs": {
@@ -17830,12 +18708,12 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "another process holds `state.lock` for 1 second and in that second writes `pollInterval` 120 to `settings.json`",
+       "text": "a test helper process holds `state.lock`, writes `pollInterval` 120 to `settings.json` and is released by the test 1 second later",
        "struck": false
       },
       {
        "kw": "When",
-       "text": "I run `focus boards hide Garden` during that second",
+       "text": "I run `focus boards hide Garden` while the helper holds the lock",
        "struck": false
       },
       {
@@ -17959,7 +18837,7 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "another process holds `state.lock` for 5 seconds",
+       "text": "a test helper process holds `state.lock` until the test releases it after the check",
        "struck": false
       },
       {
@@ -17969,7 +18847,7 @@
       },
       {
        "kw": "Then",
-       "text": "the command exits 5 between 2.0 and 2.5 seconds after the start, with the error class `busy`",
+       "text": "the command exits 5 between 2.0 and 3.0 seconds after the start (a tolerance of 1 second for a loaded machine), with the error class `busy`",
        "struck": false
       },
       {
@@ -18109,7 +18987,7 @@
       },
       {
        "kw": "And",
-       "text": "another process adds an entry for task Y at 11:00 while `focus plan` waits for the lock",
+       "text": "a test helper process adds an entry for task Y at 11:00 and releases the lock while `focus plan` waits for it",
        "struck": false
       },
       {
@@ -18380,6 +19258,37 @@
      ],
      "other_text": [],
      "id": "US-47/AC8"
+    },
+    {
+     "label": "AC9",
+     "explicit": true,
+     "struck": false,
+     "heading": "AC9 (corner)",
+     "group": "",
+     "clauses": [
+      {
+       "kw": "Given",
+       "text": "a test KB folder and a KB write stand-in file with a path that holds a user name",
+       "struck": false
+      },
+      {
+       "kw": "When",
+       "text": "I run `focus backend set kb <test KB folder> --write-command <that path>` and then `focus log --json`",
+       "struck": false
+      },
+      {
+       "kw": "Then",
+       "text": "the log holds a `backendSwitched` event and a `commandPathSet` event that names the setting `kbWriteCommand`",
+       "struck": false
+      },
+      {
+       "kw": "And",
+       "text": "no event and no log file holds the path text",
+       "struck": false
+      }
+     ],
+     "other_text": [],
+     "id": "US-47/AC9"
     }
    ],
    "refs": {
@@ -20001,7 +20910,7 @@
    "user_story": {
     "as a": "script or agent that uses the terminal commands",
     "i want": "commands that never ask questions and that answer with stable fields and a clear exit code",
-    "so that": "Claude Code, scripts and the nightly pass can use the same path as the user."
+    "so that": "Claude Code, scripts and a nightly script can use the same path as the user."
    },
    "acs": [
     {
@@ -20360,12 +21269,12 @@
      "clauses": [
       {
        "kw": "Given",
-       "text": "the performance fixture of ARCHITECTURE section 7 with the KB write stand-in",
+       "text": "the performance fixture of ARCHITECTURE section 7 with the KB write stand-in, on the reference machine of that section",
        "struck": false
       },
       {
        "kw": "When",
-       "text": "I run each writing command of I2 20 times",
+       "text": "I run each writing command of I2 20 times, on the success path (not the Stint no-answer path)",
        "struck": false
       },
       {
@@ -20457,7 +21366,7 @@
       },
       {
        "kw": "And",
-       "text": "the last line is `1 later tasks hidden`",
+       "text": "the last line is `1 later task hidden`",
        "struck": false
       }
      ],

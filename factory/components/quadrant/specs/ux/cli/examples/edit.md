@@ -128,7 +128,7 @@ $ focus edit 7f3k9x2m4q --title "New"
 stderr:
 
 ```text
-focus: board busy, try again
+focus: Errands is busy, try again.
 ```
 
 Exit code: 5

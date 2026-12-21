@@ -16,7 +16,7 @@ Took r5s6t7v8w9 off 2026-12-21.
 stderr:
 
 ```text
-focus: 1 entries left the day plan: their board is hidden.
+focus: 1 entry left the day plan: their board is hidden.
 ```
 
 Exit code: 0
@@ -49,7 +49,7 @@ $ focus boards hide Garden --json
     {
       "kind": "entriesLeftDay",
       "taskId": null,
-      "message": "1 entries left the day plan: their board is hidden."
+      "message": "1 entry left the day plan: their board is hidden."
     }
   ]
 }
@@ -58,7 +58,7 @@ $ focus boards hide Garden --json
 stderr:
 
 ```text
-{"schema":1,"notice":{"kind":"entriesLeftDay","taskId":null,"message":"1 entries left the day plan: their board is hidden."}}
+{"schema":1,"notice":{"kind":"entriesLeftDay","taskId":null,"message":"1 entry left the day plan: their board is hidden."}}
 ```
 
 Exit code: 0

@@ -61,7 +61,7 @@ $ focus add "Learn the flute" --quadrant someday
 stderr:
 
 ```text
-focus: The quadrant #someday is not configured. Configured: #urgent, #important, #follow-up, #low.
+focus: The quadrant #someday is not configured. Configured: #urgent, #important, #followup, #low.
 ```
 
 Exit code: 4
@@ -75,7 +75,7 @@ $ focus add "Learn the flute" --quadrant someday --json
 stderr:
 
 ```text
-{"schema":1,"error":{"class":"invalid","message":"The quadrant #someday is not configured. Configured: #urgent, #important, #follow-up, #low.","taskId":null,"field":"quadrant"}}
+{"schema":1,"error":{"class":"invalid","message":"The quadrant #someday is not configured. Configured: #urgent, #important, #followup, #low.","taskId":null,"field":"quadrant"}}
 ```
 
 Exit code: 4
@@ -139,3 +139,34 @@ stderr:
 ```
 
 Exit code: 5
+
+## The list of boards cannot be read (2-V10)
+
+Given: the KB's `boards.json` is not valid JSON.
+
+```console
+$ focus add "Buy milk"
+```
+
+stderr:
+
+```text
+focus: The list of boards (boards.json) in the KB cannot be read, so nothing was written. Fix boards.json and try again.
+```
+
+Exit code: 5
+
+With `--json`:
+
+```console
+$ focus add "Buy milk" --json
+```
+
+stderr:
+
+```text
+{"schema":1,"error":{"class":"boardsListUnreadable","message":"The list of boards (boards.json) in the KB cannot be read, so nothing was written. Fix boards.json and try again.","taskId":null}}
+```
+
+Exit code: 5
+

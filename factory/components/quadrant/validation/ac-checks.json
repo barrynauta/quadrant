@@ -2,15 +2,15 @@
  "summary": {
   "component": "quadrant",
   "stories": 53,
-  "acs_live": 651,
-  "acs_with_a_finding": 47,
-  "findings": 50,
+  "acs_live": 674,
+  "acs_with_a_finding": 48,
+  "findings": 51,
   "info": 0,
   "by_check": {
    "AC-S04": 2,
    "AC-S12": 1,
    "AC-W01": 6,
-   "AC-W03": 1,
+   "AC-W03": 2,
    "AC-W05": 40
   }
  },
@@ -100,13 +100,6 @@
    "level": "pointer"
   },
   {
-   "id": "US-10/AC5",
-   "check": "AC-W05",
-   "detail": "a limit or time without a value",
-   "evidence": "Then the handoff error names the length limit",
-   "level": "pointer"
-  },
-  {
    "id": "US-13/AC6",
    "check": "AC-W05",
    "detail": "a limit or time without a value",
@@ -177,6 +170,13 @@
    "level": "pointer"
   },
   {
+   "id": "US-20/AC13",
+   "check": "AC-W05",
+   "detail": "a limit or time without a value",
+   "evidence": "When a code scan looks in the UI code for a literal colour, a literal font size and a literal spacing value",
+   "level": "pointer"
+  },
+  {
    "id": "US-22/AC3",
    "check": "AC-W05",
    "detail": "a limit or time without a value",
@@ -188,6 +188,13 @@
    "check": "AC-W05",
    "detail": "a limit or time without a value",
    "evidence": "Then the window opens at the same position and size",
+   "level": "pointer"
+  },
+  {
+   "id": "US-25/AC12",
+   "check": "AC-W03",
+   "detail": "optional or open wording: may",
+   "evidence": "And the file given as write command may be written by others",
    "level": "pointer"
   },
   {
