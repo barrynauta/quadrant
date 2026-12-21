@@ -53,3 +53,4 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Not carried: the copy of the approver cells of V1 to V21 into validation/01-r1/VERIFIED.md (part of K14): a tool permission check blocked writing approver text into another file; the cells stay in QUESTIONS.md. New questions raised: none.
 - Checks: check_files 0 errors; check_ids only COV-REQ (97) and COV-BP (12 warnings), no story exists until step 3.
 - Counts after carrying (counts.py): 97 requirements, 12 process steps, 0 decisions in the spec sense, 0 stories, 0 criteria; QUESTIONS.md 52 answered, 0 open. Step 1 awaits the short round 3 on the timer requirements and Barry's approval.
+- 21 Dec 2026: D43, board visibility setting (all ticked by default), FOC-R98; Barry: "Configuration over code!" Round 3 started on the timer requirements and FOC-R98.
