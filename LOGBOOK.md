@@ -1,0 +1,46 @@
+# Logbook
+
+The steps and their outcomes, in short. The detail is in [JOURNAL.md](JOURNAL.md), the reasons in [DECISIONS.md](DECISIONS.md).
+
+## 19 Dec 2026: prepared
+
+- 13 notes dictated on my phone: what the app must do, a first set of user stories (US-01 to US-26), the data model, storage, widgets.
+- D1 to D14 taken from the dictation before any agent ran.
+- A baseline of standards for a native macOS app proposed (STD-01 to STD-13).
+- Engine gaps found: SAIL's first projects were server components, not a Mac app (PREP.md, E1 to E7).
+
+## 20 Dec 2026: an engine for personal apps
+
+- SAIL got a Personal App SAT: rules, build and test channels for a Mac app and a command line. Engine gaps E1 to E5 closed.
+- D32: the calendar in the day view can be switched on or off, default on with the personal calendar.
+
+## 21 Dec 2026: baseline approved, step 1 written and reviewed twice
+
+**Baseline.** STD-01 to STD-15 approved, with macOS 27 as minimum and a test quality rule: 80 % line coverage and 80 % mutation score on the core logic, tests traced to criteria (D33).
+
+**Decisions before step 1.** One storage backend at a time: KB boards for me, an iCloud Drive folder for anyone without a KB (D34, D35); launch at login off, notifications without sound (D36); an in-progress state and the definition of "spec complete" (D37); every story as "As a, I want, so that", with Gherkin scenarios as part of the specifications (D38); a time horizon that hides tasks due far ahead (D39, US-28).
+
+**Step 1, written.** 84 requirements, 11 user flows, 24 questions.
+
+**Round 1.** Eight review lenses, 135 findings. The verifier kept 132, merged into 38 points, and turned 21 of them into questions. I answered all 45 questions and approved the plain corrections as a group. Carried: 92 requirements, 12 user flows.
+
+**Definition of Done** (D40): 13 items, checked right after delivery, before use.
+
+**Round 2.** Eight lenses again, 139 findings, no blockers. A second session ran the same round at the same time into the same folder; the two results were reconciled so nothing was lost. Result: 43 points, 7 questions (V22 to V28), 33 plain corrections.
+
+**Published** as Quadrant (D41).
+
+**Timer out** (D42): the focus and break timer becomes its own app, Stint, shared by Focus Board and Quadrant. The timer requirements are rewritten before step 1 is approved.
+
+## What the process taught the engine
+
+Changes to SAIL that came out of this run:
+
+- Gherkin as a core rule: every story in full form, a generated feature file per story, and the build must run the specified scenarios unchanged (rules BDD-01 to BDD-04).
+- A Definition of Done as an input next to patterns and guidelines (DOD-01 to DOD-03).
+- No stale decisions: a decision row always holds what is true now; a check fails on "changed by" pointers.
+- One session per process: a lock, after two sessions overwrote each other's round 2.
+
+## Cost so far
+
+About 23 agent runs for steps 1 and its two review rounds (writer, reviewers, verifiers, carrier). No code built yet.

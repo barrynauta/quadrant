@@ -1,0 +1,57 @@
+# spec-lifecycle settings for Focus app v2 (SAIL experiment, local only). Prepared 19 Dec 2026.
+process: Focus app v2
+root: .
+
+# Solution architecture template (SAIL sats/): the Personal App SAT, with the macOS app and the CLI (US-27).
+sat: pna
+channels: [macos, cli]
+
+prefixes:
+  requirement: FOC-R          # FOC-R01, step 1
+  process_step: FLOW          # FLOW.01, step 1 (user flows instead of business processes)
+  decision: AD                # AD-01, step 2
+  interface: I                # I1, step 2: storage interface, Claude Code handoff, calendar, weather, photos, App Intents
+  story: US                   # US-1, one file per story in step 3 (the dictation numbers US-01 to US-26)
+
+question_letters: [Q, A, S, C, U, V, O]
+
+standards: STANDARDS.md
+adr_folder: adr
+
+folders:
+  requirements: 01-requirements
+  architecture: 02-architecture
+  stories: 03-stories
+  ux: 04-ux-ui
+  code: 05-code
+  testing: 06-testing
+  documentation: 07-documentation
+  validation: validation
+
+api:                          # no HTTP API in this app; kept for the scripts
+  error_media_type: application/problem+json
+  generic_codes: []
+
+coverage_exceptions: {}
+
+validation:
+  default_lenses: [consistency, testability]
+  full_lenses: [requirements, architecture, security, testability, ux, consistency, operations]   # no api lens: no HTTP API
+
+# Definition of Done (D40, 21 Dec 2026; SAIL rules DOD-01 to DOD-03, SAIL PR #40). A check right after delivery,
+# before Barry starts using the app. Replaces the Personal App SAT's default list. Every run's acceptance report
+# maps the build to each item; the mapping never changes the good enough verdict.
+dod:
+  - {id: criteria, item: "Every acceptance criterion is met; a criterion without a test counts as not met (D33)", check: all_criteria}
+  - {id: gherkin, item: "Every specified Gherkin scenario runs unchanged and passes (D38, BDD-04)", check: criteria}
+  - {id: regressions, item: "No earlier bug comes back; every bug got a failing test first (D33)", check: regressions}
+  - {id: no_loss, item: "Nothing is lost: the markdown round trip keeps unknown lines, both backends pass the shared contract suite (NAT-16, STD-05, D34)", check: criteria}
+  - {id: kb_writes, item: "The app never writes a KB board file itself, only through the CLI or the KB's own write tools (D35)", check: none}
+  - {id: time, item: "Time logic is right with a fake clock: overdue at midnight, slots, breaks, the horizon (STD-07, D39)", check: criteria}
+  - {id: test_quality, item: "Line coverage and mutation score at least 80 % on the core logic; mutation is not measured until a Swift tool is confirmed in step 2 (STD-14)", check: coverage}
+  - {id: security, item: "No critical or high security finding; secrets only in the Keychain; task contents never logged (STD-09)", check: security}
+  - {id: stack, item: "Swift 6 with complete concurrency checking, Apple frameworks first, macOS 27 minimum (STD-11, STD-13, STD-15)", check: stack}
+  - {id: ux, item: "Every screen passes its UX review criterion, with VoiceOver labels and dark mode (STD-01, STD-02, STD-08)", check: person, who: Barry}
+  - {id: bugs, item: "Known bugs are fixed or accepted", check: person, who: Barry}
+  - {id: docs, item: "README and CLI help match the delivered app", check: person, who: Barry}
+  - {id: checked_in, item: "Code and documentation are committed, and pushed to GitHub where the project has a repository there", check: person, who: Barry}
