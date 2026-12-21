@@ -1,6 +1,6 @@
 # Focus app v2: decisions across steps
 
-Taken by Barry (business owner, architect, product owner and designer of this experiment) from 19 Dec 2026: D1 to D14 by voice on the phone before step 1 was written (source: the notes in `dictation/`), D15 to D42 in chat while the steps were written and validated. Steps 1 to 4 start from these; a writer that disagrees raises a question, it does not change them.
+Taken by Barry (business owner, architect, product owner and designer of this experiment) from 19 Dec 2026: D1 to D14 by voice on the phone before step 1 was written (source: the notes in `dictation/`), D15 to D43 in chat while the steps were written and validated. Steps 1 to 4 start from these; a writer that disagrees raises a question, it does not change them.
 
 | # | Date | From | Decision | Approver | What follows | Steps affected | Carried |
 |---|---|---|---|---|---|---|---|

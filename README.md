@@ -32,9 +32,9 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 
 | What | Where |
 |---|---|
-| Requirements (97) and user flows (12) | [01-requirements/REQUIREMENTS.md](01-requirements/REQUIREMENTS.md) |
+| Requirements (98) and user flows (12) | [01-requirements/REQUIREMENTS.md](01-requirements/REQUIREMENTS.md) |
 | Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md) |
-| Decisions (D1 to D42) | [DECISIONS.md](DECISIONS.md) |
+| Decisions (D1 to D43) | [DECISIONS.md](DECISIONS.md) |
 | Baseline standards (STD-01 to STD-15) | [STANDARDS.md](STANDARDS.md) |
 | Definition of Done (13 items) | `dod` in [lifecycle.yaml](lifecycle.yaml), summary below |
 | User stories and acceptance criteria | first draft (US-01 to US-28) in [dictation/](dictation/); the specified stories with Gherkin scenarios come in step 3 |
@@ -48,7 +48,7 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | Step | Status |
 |---|---|
 | Baseline (STANDARDS.md) | approved, 21 Dec 2026 |
-| 1 Requirements | two review rounds carried; timer requirements rewritten for Stint (D42); a short round 3 on them is next; not yet approved |
+| 1 Requirements | three review rounds carried; timer requirements rewritten for Stint (D42), the board setting added (D43, FOC-R98) and checked in round 3; not yet approved |
 | 2 Architecture | not started |
 | 3 Stories and criteria (with Gherkin) | not started |
 | 4 UX and UI | not started |
