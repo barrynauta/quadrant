@@ -1,0 +1,6 @@
+{
+  "backend" : "kb",
+  "folder" : "~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/checks/smoke/kb",
+  "kbWriteCommand" : "~/src/spec-factory-runs/quadrant-quadrant-run1/build/work/build/kb-write-standin",
+  "schema" : 1
+}

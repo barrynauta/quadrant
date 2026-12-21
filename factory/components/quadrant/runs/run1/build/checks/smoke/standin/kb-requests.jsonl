@@ -1,0 +1,4 @@
+{"board":"Inbox","expect":null,"id":"s1m2k3t4e5","op":"add","outcome":"ok","source":"cli:smoke","t":"2026-12-21T23:33:55+01:00","toBoard":null,"version":1}
+{"board":"Inbox","expect":"864c388f19d8310e3eedb87249e31dbefbcf02b6f409de93cb999c6f185bff47","id":"s1m2k3t4e5","op":"update","outcome":"ok","source":"cli:smoke","t":"2026-12-21T23:33:55+01:00","toBoard":null,"version":1}
+{"board":"Inbox","expect":null,"id":"s1m2k3t4e5","op":"complete","outcome":"ok","source":"cli:smoke","t":"2026-12-21T23:33:55+01:00","toBoard":null,"version":1}
+{"board":"Inbox","expect":null,"id":"s1m2k3t4e5","op":"restore","outcome":"ok","source":"cli:smoke","t":"2026-12-21T23:33:55+01:00","toBoard":null,"version":1}

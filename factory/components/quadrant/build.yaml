@@ -29,7 +29,7 @@ places:
 tests:
   harness: Python 3, behave, through the CLI on its own data folder per scenario (sats/pna black-box tests); the 53 feature files of step 3 run unchanged (D38), scenarios of [macOS] stories are tagged and skipped in run 1
   environment:                    # decision E1; each scenario sets its own folders
-    APP_CLI: work/build/focus
+    APP_CLI: ../../build/work/build/focus   # relative to tests/work, where run.sh runs (fixed 21 Dec 2026 after run 1 stopped at suite)
     QUADRANT_STATE_DIR: per scenario, a temporary folder
     QUADRANT_CLOCK: "per scenario, a fixed time (decision E3: expiries use the injected clock, never real waiting)"
     STINT_COMMAND: the Stint stand-in of decision E2
