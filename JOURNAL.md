@@ -134,3 +134,10 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Checks: gherkin 0 errors (649 scenarios); check_ids 0 errors, 0 warnings; check_criteria 0 errors, 0 warnings; check_files 0 errors, 0 warnings; health: form pass for steps 1 to 3, steps 1 and 2 "changed since approval".
 - Counts after carrying (counts.py): 98 requirements, 12 process steps, 45 architecture decisions, 13 interfaces, 53 stories (P1 21, P2 30, P3 2), 649 criteria (366 main, 283 corner); 01-requirements/QUESTIONS.md 60 answered, 0 open; 02-architecture/QUESTIONS.md 10 answered, 0 open; 03-stories/QUESTIONS.md 40 answered, 0 open.
 - Steps 5 to 7 have not started, so no factory component needs a refresh.
+
+## Step 3: Kimi second opinion and closing round 2 (2026-12-21)
+
+- Second opinion: Kimi K2.7 Code, blind, on requirements and stories only (inputs/second-opinion-step3-kimi.md, about 0.17 USD). Its findings mostly ask to leave values to step 2, which step 2 already decides; nothing new carried.
+- Round 03-r2 (closing check, CON and TST lenses on the carry): 0 blocker, 0 major, 5 minor, all kept (validation/03-r2/VERIFIED.md).
+- Carried by hand after Barry's approval ("Approve the minor fixes, then open the PR"): K1 ARCHITECTURE sequence diagram to the restore window; K2 FOC-R25 to the restore window (step 1); K3 closing bold on the 48 new criterion headings; V9 Eisenhower preset keys and labels in 6.12 and US-41 AC12; V10 `focus day` logs `permissionRefused` (I2).
+- Checks: gherkin, check_ids, check_criteria, check_files 0 errors; health step 3: form pass, 2 rounds, last 03-r2 verified, 0 open questions.

@@ -79,9 +79,9 @@ Feature: US-41 [Core] Boards and quadrants come from configuration
     Then the JSON task has `quadrant` `#urgent`
     And the line of X still holds `#low` in its place
 
-  @AC_US-41_AC12 @corner @FOC-R06 @FOC-R07 @D5
+  @AC_US-41_AC12 @corner @FOC-R06 @FOC-R07 @D5 @V9
   Scenario: US-41 AC12 (corner)
-    Given the default quadrants are configured and the hash of every board file is noted
-    When the Eisenhower preset is chosen through the core settings
-    Then the quadrants carry the Eisenhower labels
+    Given settings.json holds the quadrants of the Eisenhower preset and the hash of every board file is noted
+    When I run `focus matrix --json`
+    Then it lists the labels "Do first", "Schedule", "Delegate" and "Eliminate", in that order
     And every board file keeps its hash

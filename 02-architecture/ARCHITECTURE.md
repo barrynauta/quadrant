@@ -404,7 +404,7 @@ sequenceDiagram
   end
   App->>Barry: task gone from the matrix after the save; failure: FOC-R86
   Barry->>App: Done view
-  App->>Store: done tasks of the last 24 h from board and done file (FOC-R24)
+  App->>Store: done tasks within the restore window (default 24 h) from board and done file (FOC-R24)
   Barry->>App: restore
   alt within the window and the board exists
     Store->>Store: move back to the board as open (or set open in place)
@@ -694,7 +694,7 @@ Interface I2. Program `focus`, built with swift-argument-parser (STD-11). Every 
 | `focus restore <id>` | restores within the window | FOC-R25 |
 | `focus due <id> (<date> or --clear-due)` | reschedules; the same option name as `edit` | FOC-R58 |
 | `focus completed [--json]` | the Done list: the tasks completed within the restore window (default 24 hours, C51) | FOC-R58, FOC-R24 |
-| `focus day [--date D]` | the day as a vertical list: events (only when macOS has already granted the CLI calendar access; the CLI reads the authorisation status and never requests access; otherwise, also when access is not yet determined, one line, "open Quadrant to allow the calendar", and exit 0), scheduled tasks, quick items | FOC-R61 |
+| `focus day [--date D]` | the day as a vertical list: events (only when macOS has already granted the CLI calendar access; the CLI reads the authorisation status and never requests access; otherwise, also when access is not yet determined, one line, "open Quadrant to allow the calendar", and exit 0; it logs one `permissionRefused` event per run when access is not granted), scheduled tasks, quick items. *Updated 21 Dec 2026: V10 (03-r2).* | FOC-R61 |
 | `focus plan <id> [--at HH:MM] [--date D] [--length M]` | puts a task on the day; on a task already on that date it moves the entry (one entry per task per date, 3.2), and the arming follows as in 3.4 (S7); placing after 23:45 as in 3.5 (C53) | FOC-R59 |
 | `focus unplan <id> [--date D]` | takes it off the day, ends its timer as FOC-R85; not on the day: exit 0 with one line on stderr | FOC-R96 |
 | `focus start <id>` | slot running: asks Stint now; slot later: arms; not on today: exit 4 "plan it first" | FOC-R59 |
@@ -999,7 +999,7 @@ Every value that differs per user is a setting; the code holds no board, quadran
 
 | Setting | Default | Range |
 |---|---|---|
-| Quadrants (key, label, on home) | urgent, important, follow-up, low; first two on home; the Eisenhower set is an optional preset (D5) | 1 to 6; label 1 to 30 characters; at least one on home |
+| Quadrants (key, label, on home) | urgent, important, follow-up, low; first two on home; the Eisenhower set is an optional preset (D5): keys and labels do = "Do first", schedule = "Schedule", delegate = "Delegate", eliminate = "Eliminate", all four on home, chosen by editing the quadrants in `settings.json` (no preset command). *Updated 21 Dec 2026: V9 (03-r2).* | 1 to 6; label 1 to 30 characters; at least one on home |
 | Hidden boards (per backend) | none (every board shown) | any board ids |
 | Weather place | Brussels | a place Open-Meteo finds |
 | Photo source, album | Apple Photos, none picked | Apple Photos or Wikimedia; one album |
