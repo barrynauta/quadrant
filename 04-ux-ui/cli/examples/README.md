@@ -43,7 +43,7 @@ Invented test data (STD-12, D15). Clock 2026-12-21 10:00 (a Monday), time zone E
 
 Day plan of 2026-12-21, unless an example says otherwise: Pay the invoice from 10:30 to 11:00, armed; the quick item Lunch from 12:00 to 12:30. The calendar holds Dentist from 09:00 to 09:30. Stint runs no timer.
 
-A "Given" line above an example changes this fixture for that example only.
+A "Given" line above an example changes this fixture for that example only; a Given on the day plan replaces the day plan above.
 
 ## Files
 

@@ -179,7 +179,6 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 |---|---|
 | `day.empty` | Nothing planned. |
 | `day.calendar.notAllowed` | Calendar events are not shown: open Quadrant to allow the calendar |
-| `day.calendar.off` | Calendar events are off in the settings. |
 
 ## Backend
 
@@ -193,11 +192,11 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | Key | Text |
 |---|---|
 | `status.timer.idle` | Timer: none running |
-| `status.timer.focus` | Timer: focus, {minutes} min left, ends {ends}{task} |
-| `status.timer.break` | Timer: break, {minutes} min left, ends {ends}{task} |
-| `status.timer.paused` | Timer: paused by {from}, {minutes} min left |
+| `status.timer.focus` | Timer: focus, {minutes}m left, ends {ends}{task} |
+| `status.timer.break` | Timer: break, {minutes}m left, ends {ends}{task} |
+| `status.timer.paused` | Timer: paused by {from}, {minutes}m left |
 | `status.timer.task` |  ({title}, {id}) |
-| `status.timer.notInstalled` | Timer: Stint is not installed at the path in the setting stintCommand |
+| `status.timer.notInstalled` | Timer: Stint is not installed at the path of Stint command (stintCommand) in Quadrant Settings |
 | `status.timer.unreadable` | Timer: the Stint status cannot be read |
 | `status.backend` | Backend: {backend} {folder} |
 | `status.backend.none` | Backend: none set |
@@ -257,6 +256,7 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `effect.entryDisarmed` | Disarmed the slot of {id} on {date}. |
 | `effect.entryRemoved` | Took {id} off {date}. |
 | `effect.timerStopped` | Stopped the timer of {id}. |
+| `effect.timerStoppedOther` | Stopped the timer another app started. |
 
 ## Notices and warnings on stderr (notice.*)
 
@@ -264,7 +264,7 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 |---|---|
 | `notice.prefix` | focus:  |
 | `notice.idAssignFailed` | Could not give ids to the tasks without one on {board} ({errorClass}); they are listed without an id. |
-| `notice.conflictCopy` | {board} has a conflict copy from iCloud Drive ({file}). It is not listed; resolve it in the Quadrant app. |
+| `notice.conflictCopy` | {board} has a conflict copy from iCloud Drive ({file}). It is not listed; resolve it in Finder. |
 | `notice.maybeCopy` | {board} may be a copy of {original}. Confirm in the Quadrant app whether it is a board or a copy. |
 | `notice.duplicateId` | The id {id} was on {board} and on {otherBoard}. The task on {otherBoard} now has the id {newId}. |
 | `notice.unreadableLine` | {board}, line {line}: this line cannot be read. It is kept as it is. |
@@ -307,6 +307,7 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `error.notConfigured` | No backend is set. Set one with: focus backend set kb <folder>  or  focus backend set folder <folder> |
 | `error.notFound` | No task has the id {id}. |
 | `error.ambiguousId` | The id {prefix} matches {matches}. Give more characters. |
+| `error.ambiguousBoard` | The board name {board} matches {matches}. Use a board id. |
 | `error.boardNotFound` | There is no board {board}. See focus boards. |
 | `error.conflict` | {id} was changed by {writer} since you read it; nothing was written. Its hash is now {hash}. |
 | `error.writer.unknown` | another program |
@@ -314,7 +315,7 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `error.invalid.title.tooLong` | The title is too long: at most 200 characters. |
 | `error.invalid.title.lineBreak` | The title holds a line break; a title is one line. |
 | `error.invalid.title.control` | The title holds a control character. |
-| `error.invalid.duration` | The duration must be from 1 to 1440 minutes. |
+| `error.invalid.duration` | The duration must be from 1 to 1,440 minutes. |
 | `error.invalid.links` | The link {value} is not an http or https address of at most 2,048 characters. |
 | `error.invalid.links.tooMany` | Too many links: at most 20. |
 | `error.invalid.notes.tooMany` | Too many notes: at most 50. |
@@ -322,7 +323,7 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `error.invalid.text.tooLong` | The {field} is too long: at most {max} characters. |
 | `error.invalid.quadrant` | The quadrant {key} is not configured. Configured: {keys}. |
 | `error.invalid.subtasks` | {id} has no subtask {number}; it has {count}. |
-| `error.invalid.length` | The length must be from {min} to 1440 minutes. |
+| `error.invalid.length` | The length must be from {min} to 1,440 minutes. |
 | `error.noShownBoard` | No board is shown, so there is no default board. Name one with --board. |
 | `error.restoreWindowPassed` | {id} was completed more than {hours} hours ago, so it can no longer be restored. |
 | `error.boardGone` | {id} cannot be restored: its board {board} no longer exists. |
@@ -336,14 +337,14 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `error.busy` | board busy, try again |
 | `error.busyState` | The day plan and settings are busy, try again. |
 | `error.timedOut` | The write took longer than {seconds} s and was stopped; nothing was written. Try again. |
-| `error.commandMissing.kb` | The KB write command is not set. Set kbWriteCommand in the Quadrant app settings. |
-| `error.commandMissing.kbNotTrusted` | The KB write command in kbWriteCommand was not run: it is not a regular file owned by you, or others may change it. Fix it in the Quadrant app settings. |
-| `error.commandMissing.stint` | Stint is not installed at the path in stintCommand. Install Stint or fix the path in the Quadrant app settings. |
-| `error.commandMissing.stintNotTrusted` | Stint in stintCommand was not run: it is not a regular file owned by you, or others may change it. Fix it in the Quadrant app settings. |
+| `error.commandMissing.kb` | The KB write command is not set. Set KB write command (kbWriteCommand) in Quadrant Settings. |
+| `error.commandMissing.kbNotTrusted` | The KB write command was not run: it is not a regular file owned by you, or others may change it. Fix KB write command (kbWriteCommand) in Quadrant Settings. |
+| `error.commandMissing.stint` | Stint is not installed at the path of Stint command (stintCommand) in Quadrant Settings. Install Stint or fix the path there. |
+| `error.commandMissing.stintNotTrusted` | Stint was not run: it is not a regular file owned by you, or others may change it. Fix Stint command (stintCommand) in Quadrant Settings. |
 | `error.newerVersion` | {file} was written by a newer version of Quadrant. It is read only here; update focus. |
 | `error.quarantined` | The KB gate held this text back; nothing was written. |
 | `error.stintRefused` | Stint refused: {stintMessage} |
 | `error.stintFailed` | Stint failed ({errorClass}) for {id}; the slot is marked missed. |
 | `error.stintNoAnswer` | Stint did not answer within 3 s for {id}; the slot is marked missed. |
 
-Total: 273 keys.
+Total: 274 keys.

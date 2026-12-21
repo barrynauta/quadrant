@@ -2,7 +2,7 @@
 
 Every example runs on the fixture of [README.md](README.md): clock 2026-12-21 10:00, time zone Europe/Brussels, KB backend, boards Errands, Garden and Books (hidden).
 
-After a refusal the entry is `waiting`; after a failure or no answer it is `missed` (see `focus day`).
+When Stint refuses with exit 2 (a timer is active that the status did not show yet, AD-27) the entry is `waiting`; after any other refusal, a failure or no answer it is `missed` (see `focus day`).
 
 ## The slot runs now
 
@@ -107,6 +107,26 @@ stderr:
 
 Exit code: 7
 
+Stint refused with exit 2, so the entry waits: `focus day --json` shows it with `arm` `waiting`.
+
+## Stint does not answer
+
+Given: Stint gives no answer to the start request within 3 seconds, and its status then shows no timer.
+
+```console
+$ focus start m4n5p6q7r8 --json
+```
+
+stderr:
+
+```text
+{"schema":1,"error":{"class":"stintNoAnswer","message":"Stint did not answer within 3 s for m4n5p6q7r8; the slot is marked missed.","taskId":"m4n5p6q7r8"}}
+```
+
+Exit code: 7
+
+`focus day --json` shows the entry with `arm` `missed`.
+
 ## Stint is not installed
 
 ```console
@@ -116,7 +136,7 @@ $ focus start m4n5p6q7r8
 stderr:
 
 ```text
-focus: Stint is not installed at the path in stintCommand. Install Stint or fix the path in the Quadrant app settings.
+focus: Stint is not installed at the path of Stint command (stintCommand) in Quadrant Settings. Install Stint or fix the path there.
 ```
 
 Exit code: 7
@@ -130,7 +150,7 @@ $ focus start m4n5p6q7r8 --json
 stderr:
 
 ```text
-{"schema":1,"error":{"class":"commandMissing","message":"Stint is not installed at the path in stintCommand. Install Stint or fix the path in the Quadrant app settings.","taskId":"m4n5p6q7r8","setting":"stintCommand"}}
+{"schema":1,"error":{"class":"commandMissing","message":"Stint is not installed at the path of Stint command (stintCommand) in Quadrant Settings. Install Stint or fix the path there.","taskId":"m4n5p6q7r8","setting":"stintCommand"}}
 ```
 
 Exit code: 7

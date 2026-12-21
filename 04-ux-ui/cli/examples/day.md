@@ -6,7 +6,7 @@ Arm states print as words (`armed`, `starting`, `running`, `waiting`, `missed`, 
 
 ## Today, calendar allowed
 
-Given: macOS allows focus to read the calendar; the calendar holds Dentist from 09:00 to 09:30.
+Given: the day plan holds Pay the invoice from 10:30 to 11:00, armed; the quick item Lunch from 12:00 to 12:30; Draft the trip budget from 12:15 to 13:00, not armed (planned as in [plan.md](plan.md)). macOS allows focus to read the calendar; the calendar holds Dentist from 09:00 to 09:30.
 
 ```console
 $ focus day
@@ -84,7 +84,7 @@ Exit code: 0
 
 ## Calendar access not given to focus
 
-Given: macOS has not decided, or refused, calendar access for focus.
+Given: the day plan of the first example; macOS has not decided, or refused, calendar access for focus.
 
 ```console
 $ focus day

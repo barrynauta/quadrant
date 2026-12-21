@@ -1160,5 +1160,37 @@
   ],
   "source": "the factory's own; with OWT-A05 and OWT-A06",
   "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-19",
+  "level": "MUST",
+  "rule": "The look comes from one design tokens file approved in step 4 (colours per appearance, type styles, spacing, corner radii, icon names); UI code refers to token names only and holds no literal colour, font size or spacing value.",
+  "applies_to": [
+   "ui",
+   "code"
+  ],
+  "check": "review",
+  "steps": [
+   50,
+   70
+  ],
+  "source": "the factory's own; STD-14",
+  "origin": "sat (pna)"
+ },
+ {
+  "id": "NAT-20",
+  "level": "MUST",
+  "rule": "Every surface in every state of step 4, in light and dark, has an approved reference screenshot rendered with the fake clock and stand-in data; each build is compared against them, and a differing image fails the build until the designer approves it. The first set is made after the first build whose look the designer approves.",
+  "applies_to": [
+   "ui",
+   "tests"
+  ],
+  "check": "review",
+  "steps": [
+   60,
+   70
+  ],
+  "source": "the factory's own; STD-15",
+  "origin": "sat (pna)"
  }
 ]

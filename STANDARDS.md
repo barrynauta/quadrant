@@ -2,7 +2,7 @@
 
 The inner ring for a native macOS app. It replaces SAIL's default entries (API guidelines, CDM, EIF, ArchiMate, BPMN) that do not apply to a local app. Every row is approved by Barry (21 Dec 2026); a change goes through an ADR. STD-02 (a criterion cite) and STD-13 (the licence condition, after D41) were reworded on 21 Dec 2026 as plain corrections that Barry approved with validation/03-r1 (K14, K36). Sources: the dictation notes and DECISIONS.md (D1 to D46).
 
-Since 20 Dec 2026 the process uses the Personal App SAT (D31), and its rules are in RULES.md (the core engine rules and NAT-01 to NAT-18). Where a row says "also NAT-..", the rule already holds through RULES.md: the row can be dropped, or kept to make the choice visible here. Rows marked "own" hold something no rule covers.
+Since 20 Dec 2026 the process uses the Personal App SAT (D31), and its rules are in RULES.md (the core engine rules and NAT-01 to NAT-20; NAT-19 and NAT-20 adopted by ADR-002, answer V4 of step 4, 21 Dec 2026). Where a row says "also NAT-..", the rule already holds through RULES.md: the row can be dropped, or kept to make the choice visible here. Rows marked "own" hold something no rule covers.
 
 | Id | Kind | Name and version | Applies to steps | Scope and how it is checked | Status | Owner | ADR |
 |---|---|---|---|---|---|---|---|

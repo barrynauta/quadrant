@@ -33,13 +33,14 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | What | Where |
 |---|---|
 | Requirements (98) and user flows (12) | [01-requirements/REQUIREMENTS.md](01-requirements/REQUIREMENTS.md) |
-| Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md), [02-architecture/QUESTIONS.md](02-architecture/QUESTIONS.md), [03-stories/QUESTIONS.md](03-stories/QUESTIONS.md) |
+| Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md), [02-architecture/QUESTIONS.md](02-architecture/QUESTIONS.md), [03-stories/QUESTIONS.md](03-stories/QUESTIONS.md), [04-ux-ui/macos/QUESTIONS.md](04-ux-ui/macos/QUESTIONS.md), [04-ux-ui/cli/QUESTIONS.md](04-ux-ui/cli/QUESTIONS.md) |
 | Architecture | [02-architecture/ARCHITECTURE.md](02-architecture/ARCHITECTURE.md) |
-| Architecture decision records | [adr/](adr/) (ADR-001: the app runs outside the sandbox, accepted) |
+| Architecture decision records | [adr/](adr/) (ADR-001: the app runs outside the sandbox, accepted; ADR-002: the rules NAT-19 design tokens and NAT-20 reference screenshots adopted, approved) |
 | Decisions (D1 to D46) | [DECISIONS.md](DECISIONS.md) |
 | Baseline standards (STD-01 to STD-15) | [STANDARDS.md](STANDARDS.md) |
 | Definition of Done (13 items) | `dod` in [lifecycle.yaml](lifecycle.yaml), summary below |
 | User stories and acceptance criteria | [03-stories/](03-stories/README.md): the specified stories with their criteria, and a Gherkin `.feature` file per story in `03-stories/features/`; my first draft (US-01 to US-28) is in [inputs/dictation/](inputs/dictation/) |
+| UX and UI: the Mac app's surfaces, texts, design tokens and wireframes; the command line's commands, texts and example transcripts | [04-ux-ui/macos/](04-ux-ui/macos/SURFACES.md), [04-ux-ui/cli/](04-ux-ui/cli/COMMANDS.md) |
 | Review rounds and verified findings | [validation/](validation/) |
 | Rules from the Personal App SAT | [RULES.md](RULES.md), [SAT.md](SAT.md) |
 | What happened, step by step | [LOGBOOK.md](LOGBOOK.md) (summary), [JOURNAL.md](JOURNAL.md) (detail) |
@@ -51,9 +52,9 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 |---|---|
 | Baseline (STANDARDS.md) | approved, 21 Dec 2026 |
 | 1 Requirements | approved 21 Dec 2026 after five review rounds (98 requirements, 12 user flows, 60 questions answered) |
-| 2 Architecture | approved 21 Dec 2026 after four review rounds (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); changed by the step 3 answers carried on 21 Dec 2026 |
-| 3 Stories and criteria (with Gherkin) | in review: drafted 21 Dec 2026 (53 stories, 649 criteria: 366 main, 283 corner, a `.feature` file per story); validation round 1 carried 21 Dec 2026 (S1 to S9, C1 to C15, C50 to C57 and V1 to V8 answered) |
-| 4 UX and UI | not started |
+| 2 Architecture | approved 21 Dec 2026 after four review rounds (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); changed by the step 3 answers and the step 4 answers carried on 21 Dec 2026 |
+| 3 Stories and criteria (with Gherkin) | approved 21 Dec 2026 after two review rounds (53 stories, 649 criteria: 366 main, 283 corner, a `.feature` file per story; S1 to S9, C1 to C15, C50 to C57 and V1 to V10 answered); changed by the step 4 answers carried on 21 Dec 2026 |
+| 4 UX and UI | in review: drafted 21 Dec 2026 (the Mac app's surfaces, 360 texts, 93 design tokens and 18 wireframes; the command line's commands, 274 texts and example transcripts); validation round 1 carried 21 Dec 2026 (U1 to U13, U50 to U63 and V1 to V4 answered, ADR-002 approved); V5 open |
 | 5 to 7 Build | not started; no build until the specifications are complete |
 
 ## Definition of Done

@@ -4,6 +4,8 @@ Every example runs on the fixture of [README.md](README.md): clock 2026-12-21 10
 
 ## At a time
 
+Given: the day plan of the fixture: Pay the invoice from 10:30 to 11:00, armed; the quick item Lunch from 12:00 to 12:30. Draft the trip budget is not on it.
+
 ```console
 $ focus plan 7f3k9x2m4q --at 12:15
 Planned 7f3k9x2m4q on 2026-12-21 from 12:15 to 13:00.

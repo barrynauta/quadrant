@@ -29,7 +29,7 @@ $ focus completed --json
       "quadrant": "#low",
       "state": "done",
       "added": null,
-      "completedAt": "2026-12-21T09:12+01:00",
+      "completedAt": "2026-12-21T09:12:00+01:00",
       "board": "Errands",
       "notes": [],
       "links": [],

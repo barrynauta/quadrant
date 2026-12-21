@@ -1,10 +1,10 @@
 # Quadrant: macOS texts (step 4)
 
-Status: draft. Approver: designer (Barry). Every visible text of the macOS surfaces, by key, in English (U9). The values live in [texts.json](texts.json); this table adds where each text shows. A key ending in `.aria` is an accessibility label: it contains the visible text of the same control (NAT-13, WCAG 2.5.3), and `check_files.py` checks that. Placeholders in braces are filled by the app: `{title}`, `{board}`, `{date}`, `{time}`, `{start}`, `{end}`, `{count}`, `{minutes}` and so on.
+Status: draft. Approver: designer (Barry). Every visible text of the macOS surfaces, by key, in English (U9). The values live in [texts.json](texts.json); this table adds where each text shows. A key ending in `.aria` is an accessibility label: it contains the visible text of the same control (NAT-13, WCAG 2.5.3), and `check_files.py` checks that. Placeholders in braces are filled by the app: `{title}`, `{board}`, `{date}`, `{time}`, `{start}`, `{end}`, `{count}`, `{minutes}` and so on; `{when}` is the time alone for today, else the date and time, both in the locale format.
 
 Rules for the texts: short sentences; say what happened and what to do; never blame; name the task, the board or the field the text is about; no em or en dashes; times as "09:15 to 09:45"; dates and times in the system locale format; one and many as separate keys (`.one`, `.other`).
 
-Count: 341 keys.
+Count: 360 keys.
 
 | Key | Text | Where |
 |---|---|---|
@@ -17,6 +17,7 @@ Count: 341 keys.
 | `common.saving.aria` | {title}, saving | shared |
 | `common.unsaved` | Unsaved | shared |
 | `common.unsaved.aria` | Unsaved: press Return to save, Escape to undo | shared |
+| `common.unsaved.description.aria` | Unsaved: press Command-Return to save, Escape to undo | V3 E3 beside E4 |
 | `common.loading` | Loading your boards | shared |
 | `common.continue` | Continue | shared |
 | `common.notNow` | Not now | shared |
@@ -30,6 +31,7 @@ Count: 341 keys.
 | `menubar.timer.aria` | Quadrant, {phase}, {minutes} min left | MB1 |
 | `menubar.timer.paused` | Paused | MB1 |
 | `menubar.timer.paused.aria` | Quadrant, timer Paused by another app | MB1 |
+| `menubar.timerNotices.aria` | Quadrant, {phase}, {minutes} min left, {count} notices wait | MB1 |
 | `nav.home` | Home | SF1, SF2 header |
 | `nav.matrix` | Matrix | SF1, SF2 header |
 | `nav.day` | My day | SF1, SF2 header |
@@ -43,15 +45,16 @@ Count: 341 keys.
 | `menu.quit` | Quit Quadrant | SF1 E3 more menu, MB1 right-click |
 | `home.pomodoro` | Pomodoro | V1 Home |
 | `home.pomodoro.aria` | Start a Pomodoro: {focus} min focus, {break} min break | V1 Home |
-| `home.nothingUrgent` | Nothing urgent or important right now. | V1 Home |
+| `home.nothingUrgent` | Nothing on your home list right now. | V1 Home |
 | `home.noBoardsShown` | No boards are shown. | V1 E7, V2 E8 |
-| `home.weather.aria` | Weather in {place}: {conditions}, {temperature}. Today {low} to {high} | V1 Home |
+| `home.weather.aria` | Weather in {place}: {temperature}, {conditions}. Today {low} to {high} | V1 Home |
 | `home.weather.now` | {temperature}, {conditions} | V1 Home |
 | `home.weather.today` | Today {low} to {high} | V1 Home |
 | `home.weather.asOf` | As of {time} | V1 Home |
+| `home.weather.asOf.aria` | Weather in {place}: {temperature}, {conditions}. Today {low} to {high}, as of {time} | V1 Home, old weather |
 | `home.photo.aria` | Photo of the day | V1 Home |
 | `home.photo.wikimedia` | Wikimedia picture of the day | V1 Home |
-| `row.done.aria` | Mark {title} as done | P1 task row (V1, V2, V5) |
+| `row.done.aria` | Mark {title} as done, {state} | P1 task row (V1, V2, V5) |
 | `row.board` | {board} | P1 task row (V1, V2, V5) |
 | `row.due` | {date} | P1 task row (V1, V2, V5) |
 | `row.noDate` | No date | P1 task row (V1, V2, V5) |
@@ -109,6 +112,7 @@ Count: 341 keys.
 | `duration.none` | None | V3 E9, SF4 E4 |
 | `duration.minutes` | {minutes} min | V3 E9, SF4 E4 |
 | `duration.other` | Other… | V3 E9, SF4 E4 |
+| `duration.otherField` | Minutes | V3 E9 Other… popover, SF4 E4 |
 | `item.subtasks` | Subtasks | V3 Item view |
 | `item.addSubtask` | Add subtask | V3 Item view |
 | `item.links` | Links | V3 Item view |
@@ -124,6 +128,8 @@ Count: 341 keys.
 | `item.conflict` | {title} was also changed by {writer}. Which version stays? | V3 Item view |
 | `item.conflict.mine` | Keep my version | V3 Item view |
 | `item.conflict.theirs` | Use the other version | V3 Item view |
+| `item.doneOutside` | {title} was completed by {writer}. | V3 Item view, task done or gone outside |
+| `item.goneOutside` | {title} was moved or removed by {writer}. | V3 Item view, task done or gone outside |
 | `refuse.title.length` | Title: at most 200 characters. | V3 E14, SF4 E8, SF7 E5 |
 | `refuse.title.empty` | Title: a title is needed. | V3 E14, SF4 E8, SF7 E5 |
 | `refuse.title.lineBreak` | Title: one line only, without line breaks. | V3 E14, SF4 E8, SF7 E5 |
@@ -135,9 +141,9 @@ Count: 341 keys.
 | `refuse.duration.range` | Duration: 1 to 1,440 minutes. | V3 E14, SF4 E8, SF7 E5 |
 | `refuse.control` | {field}: control characters cannot be saved. | V3 E14, SF4 E8, SF7 E5 |
 | `refuse.quick.limit` | Quick items: at most 50 on one day. | SF7 E5 |
-| `handoff.error.noStart` | Claude Code did not start within 15 seconds, so nothing was pasted. | V3 E18 |
+| `handoff.error.noStart` | Claude Code did not start within {seconds} seconds, so nothing was pasted. | V3 E18 |
 | `handoff.error.warp` | Warp could not be opened, so nothing was pasted. | V3 E18 |
-| `handoff.error.length` | The task text is longer than 8,000 characters, so it was not pasted. | V3 E18 |
+| `handoff.error.length` | The task text is longer than {max} characters, so it was not pasted. | V3 E18 |
 | `handoff.error.permission` | macOS does not allow Quadrant to paste. Turn on Quadrant in System Settings, Privacy and Security, Accessibility. | V3 E18 |
 | `handoff.error.notFront` | Warp was not in front, so nothing was pasted. | V3 E18 |
 | `handoff.clipboard` | The task text is on the clipboard of this Mac for 2 minutes. | V3 E18 |
@@ -163,6 +169,9 @@ Count: 341 keys.
 | `dayMenu.takeOff` | Take off my day | V4 E14 |
 | `dayMenu.removeQuick` | Remove | V4 E14 |
 | `dayMenu.renameQuick` | Rename… | V4 E14 |
+| `dayMenu.arm` | Arm focus | V4 E14 |
+| `dayMenu.disarm` | Disarm | V4 E14 |
+| `dayMenu.armAgain` | Arm again | V4 E14 |
 | `editor.quick.title` | New quick item | SF7 Day item editor |
 | `editor.rename.title` | Rename quick item | SF7 Day item editor |
 | `editor.move.title` | Move to | SF7 Day item editor |
@@ -178,6 +187,8 @@ Count: 341 keys.
 | `arm.unarmed.aria` | Arm focus for {title}: Not armed | V4 E10 tomato control |
 | `arm.armed` | Armed | V4 E10 tomato control |
 | `arm.armed.aria` | Focus for {title}: Armed. Click to disarm | V4 E10 tomato control |
+| `arm.requested` | Starting | V4 E10 tomato control |
+| `arm.requested.aria` | Focus for {title}: Starting | V4 E10 tomato control |
 | `arm.waiting` | Waiting | V4 E10 tomato control |
 | `arm.waiting.aria` | Focus for {title}: Waiting for the running timer. Click to disarm | V4 E10 tomato control |
 | `arm.running` | Running | V4 E10 tomato control |
@@ -197,7 +208,7 @@ Count: 341 keys.
 | `timer.aria` | {phase}, {minutes} min left, {task} | V4 E2 timer strip |
 | `done.title` | Done in the last {hours} hours | V5 Done tasks |
 | `done.empty` | Nothing was completed in the last {hours} hours. | V5 Done tasks |
-| `done.completedAt` | Completed {time} | V5 Done tasks |
+| `done.completedAt` | Completed {when} | V5 Done tasks |
 | `done.restore` | Restore | V5 Done tasks |
 | `done.restore.aria` | Restore {title} | V5 Done tasks |
 | `notice.failedWrite` | {title} was not saved: {reason}. | SF1 E4 notices (P2) |
@@ -207,10 +218,10 @@ Count: 341 keys.
 | `reason.write` | the file could not be written | SF1 E4 notices, SF4 E10 |
 | `reason.lock` | another program held the file | SF1 E4 notices, SF4 E10 |
 | `reason.command` | the KB write command failed | SF1 E4 notices, SF4 E10 |
-| `reason.quarantined` | the knowledge base gate held it back. Edit the text, then save again | SF1 E4 notices, SF4 E10 |
+| `reason.quarantined` | the KB gate held it back. Edit the text, then save again | SF1 E4 notices, SF4 E10 |
 | `notice.outsideChange` | {title} was changed by {writer}. That change was kept. | SF1 E4 notices (P2) |
 | `notice.writer.unknown` | another program | SF1 E4 notices (P2) |
-| `notice.gateChanged` | The knowledge base changed the text on save. Stored as: {text} | SF1 E4 notices (P2) |
+| `notice.gateChanged` | The KB gate changed the text on save. Stored as: {text} | SF1 E4 notices (P2) |
 | `notice.conflictCopy` | iCloud Drive made a conflict copy of {board}: {file}. It is not merged. | SF1 E4 notices (P2) |
 | `notice.missedSlot` | Focus for {title} did not start. Its slot {start} to {end} was missed. | SF1 E4 notices (P2) |
 | `notice.stintMissing` | Stint is not installed, so focus timers cannot start. | SF1 E4 notices (P2) |
@@ -227,15 +238,18 @@ Count: 341 keys.
 | `reason.refused` | it refused | SF1 E4 notices, SF4 E10 |
 | `reason.unreadable` | its status file cannot be read | SF1 E4 notices, SF4 E10 |
 | `notice.boardGone` | {board} no longer exists, so {title} cannot be restored. It stays in the done file. | SF1 E4 notices (P2) |
-| `notice.entriesLeft.untick.one` | 1 day entry left your day because {board} was unticked. | SF1 E4 notices (P2) |
-| `notice.entriesLeft.untick.other` | {count} day entries left your day because {board} was unticked. | SF1 E4 notices (P2) |
+| `notice.entriesLeft.untick.one` | 1 day entry left your day because {board} was hidden. | SF1 E4 notices (P2) |
+| `notice.entriesLeft.untick.other` | {count} day entries left your day because {board} was hidden. | SF1 E4 notices (P2) |
 | `notice.entriesLeft.backend.one` | 1 day entry left your day because the backend changed. | SF1 E4 notices (P2) |
 | `notice.entriesLeft.backend.other` | {count} day entries left your day because the backend changed. | SF1 E4 notices (P2) |
 | `notice.hotkey` | The capture hotkey {hotkey} is used by another app. Choose another in Settings. | SF1 E4 notices (P2) |
 | `notice.commandMissing` | The {command} command cannot be found at {path}. | SF1 E4 notices (P2) |
+| `notice.commandNotTrusted` | The {command} command at {path} is not a regular file owned by you, or others may change it, so Quadrant does not run it. | SF1 E4 notices (P2) |
 | `notice.newerVersion` | {file} was written by a newer version of Quadrant. It is open read only. | SF1 E4 notices (P2) |
 | `notice.stateReset` | {file} could not be read and was set aside. Quadrant uses the defaults. | SF1 E4 notices (P2) |
+| `notice.duplicateId` | The id {id} was on {board} and on {otherBoard}. The task on {otherBoard} now has the id {newId}. | SF1 E4 notices (P2), passing |
 | `notice.more` | {count} more notices | SF1 E4 notices (P2) |
+| `notice.more.aria` | {count} more notices, show them | SF1 E4 notices (P2) |
 | `first.welcome.title` | Welcome to Quadrant | V6 First run |
 | `first.welcome.body` | Quadrant reads your boards from one folder. Choose the folder of your knowledge base, the one with boards.json, or use a folder in iCloud Drive. | V6 First run |
 | `first.chooseFolder` | Choose folder… | V6 First run |
@@ -247,12 +261,13 @@ Count: 341 keys.
 | `first.noKB` | No knowledge base was chosen. Quadrant can keep your boards in a folder in iCloud Drive. | V6 First run |
 | `first.kbCommand` | Choose the KB write command. Quadrant writes your boards only through it. | V6 First run |
 | `first.chooseFile` | Choose file… | V6 First run |
-| `first.untrusted` | {file} can be changed by other users, so Quadrant does not trust it. Choose another file. | V6 First run |
+| `first.untrusted` | {file} is not a regular file owned by you, or others may change it, so Quadrant does not trust it. Choose another file. | V6 First run |
 | `first.calendar.intro` | Quadrant can show your calendar events in My day. macOS asks for access next. | V6 First run |
 | `first.calendar.choose` | Show events of these calendars | V6 First run |
 | `first.photo.intro` | Quadrant can show a photo of the day from one album. macOS asks for access to Photos next. | V6 First run |
 | `first.photo.choose` | Album for the photo of the day | V6 First run |
 | `first.start` | Start | V6 First run |
+| `first.back` | Back | V6 First run |
 | `storage.noBoards.title` | No boards yet | V7 Storage states |
 | `storage.noBoards.body` | Add a board as a .md file in {folder}. Quadrant shows it at once. | V7 Storage states |
 | `storage.folderGone` | The folder {folder} cannot be found. | V7 Storage states |
@@ -316,7 +331,7 @@ Count: 341 keys.
 | `settings.refuse.quadrantLabel` | A label has 1 to 30 characters. | SF3 E28 |
 | `settings.refuse.break` | The break must be shorter than the short-task threshold of {threshold} min. | SF3 E28 |
 | `settings.refuse.home` | At least one quadrant stays on Home. | SF3 E28 |
-| `settings.refuse.untrusted` | {file} can be changed by other users, so Quadrant does not trust it. The old command stays. | SF3 E28 |
+| `settings.refuse.untrusted` | {file} is not a regular file owned by you, or others may change it, so Quadrant does not trust it. The old command stays. | SF3 E28 |
 | `settings.refuse.switch` | A change waits to be saved. Save or discard it first, then switch. | SF3 E28 |
 | `capture.placeholder` | New task | SF4 Capture box |
 | `capture.title.aria` | New task title | SF4 Capture box |
@@ -326,9 +341,13 @@ Count: 341 keys.
 | `capture.target` | Saves to {board}, {quadrant} | SF4 Capture box |
 | `capture.defaultGone` | The default board is not shown, so this task goes to {board}, Unsorted. | SF4 Capture box |
 | `capture.noBoards` | No boards are shown, so the task cannot be saved. | SF4 Capture box |
+| `capture.noStorage` | Quadrant is not set up yet, so the task cannot be saved. Open Quadrant to finish the first run. | SF4 Capture box |
 | `capture.hint` | Return saves, Escape closes. | SF4 Capture box |
 | `quit.title` | Quit Quadrant? | SF5 Quit warning |
 | `quit.body` | A change that was not saved will be lost: {title}. | SF5 Quit warning |
+| `quit.body.other` | {count} changes that were not saved will be lost: {titles}. | SF5 Quit warning |
+| `quit.body.day` | A change to your day that was not saved will be lost. | SF5 Quit warning |
+| `quit.body.settings` | A setting that was not saved will be lost: {setting}. | SF5 Quit warning |
 | `quit.confirm` | Quit | SF5 Quit warning |
 | `copy.title` | Is {file} a board or a copy? | SF6 Board or copy |
 | `copy.body` | The name looks like an iCloud Drive conflict copy of {board}. Quadrant remembers your answer. | SF6 Board or copy |
@@ -337,8 +356,8 @@ Count: 341 keys.
 | `widget.small.noTask` | No focus task | W1 |
 | `widget.medium.title` | Next on my day | W2 |
 | `widget.medium.empty` | Nothing else on your day. | W2 |
-| `widget.large.title` | Urgent and important | W3 |
-| `widget.large.empty` | Nothing urgent or important. | W3 |
+| `widget.large.title` | Home tasks | W3 |
+| `widget.large.empty` | Nothing on your home list. | W3 |
 | `widget.large.more` | {count} more | W3 |
 | `widget.noData` | Open Quadrant to see your tasks. | W1, W2, W3 |
 | `widget.updated` | Updated {time} | W1, W2, W3 |

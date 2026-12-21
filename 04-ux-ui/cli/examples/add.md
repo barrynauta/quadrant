@@ -121,7 +121,7 @@ $ focus add "Buy milk"
 stderr:
 
 ```text
-focus: The KB write command in kbWriteCommand was not run: it is not a regular file owned by you, or others may change it. Fix it in the Quadrant app settings.
+focus: The KB write command was not run: it is not a regular file owned by you, or others may change it. Fix KB write command (kbWriteCommand) in Quadrant Settings.
 ```
 
 Exit code: 5
@@ -135,7 +135,7 @@ $ focus add "Buy milk" --json
 stderr:
 
 ```text
-{"schema":1,"error":{"class":"commandMissing","message":"The KB write command in kbWriteCommand was not run: it is not a regular file owned by you, or others may change it. Fix it in the Quadrant app settings.","taskId":null,"setting":"kbWriteCommand"}}
+{"schema":1,"error":{"class":"commandMissing","message":"The KB write command was not run: it is not a regular file owned by you, or others may change it. Fix KB write command (kbWriteCommand) in Quadrant Settings.","taskId":null,"setting":"kbWriteCommand"}}
 ```
 
 Exit code: 5

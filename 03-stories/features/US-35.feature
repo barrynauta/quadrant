@@ -32,7 +32,7 @@ Feature: US-35 [Core] Use my knowledge base boards as the backend
     And the done file of "Errands" holds the version 0 line `- [x] Renew the library card (done 7 Dec 2026) <!-- id:q9w8e7r6t5 -->`
     When I run `focus completed --json`
     Then the task is not listed
-    And `focus show q9w8e7r6t5 --json` gives `completedAt` 2026-12-07T00:00+01:00
+    And `focus show q9w8e7r6t5 --json` gives `completedAt` 2026-12-07T00:00:00+01:00
 
   @AC_US-35_AC5 @main @FOC-R34 @I5 @I2
   Scenario: US-35 AC5 (main)
