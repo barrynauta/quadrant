@@ -35,14 +35,14 @@ Feature: US-01 [macOS] See what matters across my boards
     When Barry opens the home view
     Then only the follow-up tasks are listed
 
-  @AC_US-01_AC5 @main @FOC-R10 @FOC-R11 @FOC-R12
+  @AC_US-01_AC5 @main @FOC-R10 @FOC-R11 @FOC-R12 @needs_US-02
   Scenario: US-01 AC5 (main)
     Given no shown board holds an urgent or important task
     And the weather and the photo of the day are available
     When Barry opens the home view
     Then the home view shows the weather, the photo and the nothing-urgent line
 
-  @AC_US-01_AC6 @main @FOC-R10 @FOC-R20 @D39
+  @AC_US-01_AC6 @main @FOC-R10 @FOC-R20 @D39 @needs_US-28 @needs_US-48
   Scenario: US-01 AC6 (main)
     Given the clock reads 21 Dec 2026 10:00 and the horizon is next month
     And the only urgent task is due on 1 Mar 2027

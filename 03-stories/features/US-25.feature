@@ -37,7 +37,7 @@ Feature: US-25 [Core] Use one storage backend, chosen in settings
     Then the command exits 0
     And `focus boards` lists only "Books"
 
-  @AC_US-25_AC5 @main @FOC-R31 @FOC-R85 @FLOW.11 @I2 @I4
+  @AC_US-25_AC5 @main @FOC-R31 @FOC-R85 @FLOW.11 @I2 @I4 @needs_US-50 @needs_US-54
   Scenario: US-25 AC5 (main)
     Given the backend is the test KB and the clock reads 2026-12-21 09:00
     And today holds the armed entry of KB task X from 10:00 to 10:30 and the quick item "Lunch" from 12:00 to 12:30
@@ -46,7 +46,7 @@ Feature: US-25 [Core] Use one storage backend, chosen in settings
     And `effects` lists the entry of X as disarmed and removed from the day
     And `focus day` lists "Lunch" and not X
 
-  @AC_US-25_AC6 @main @FOC-R31 @FOC-R85 @I2 @I6
+  @AC_US-25_AC6 @main @FOC-R31 @FOC-R85 @I2 @I6 @needs_US-54
   Scenario: US-25 AC6 (main)
     Given the backend is the test KB and the Stint stand-in runs the timer that Quadrant started for KB task X
     When I run `focus backend set folder <test folder>`
