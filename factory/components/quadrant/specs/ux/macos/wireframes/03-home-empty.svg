@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="720" viewBox="0 0 460 720" font-family="-apple-system, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="8" y="16" font-size="11" fill="#666" font-weight="bold" text-anchor="start">V1 Home, empty states (US-01 AC5, AC6, AC13, US-02 AC4, AC8)</text>
+<text x="20" y="650" font-size="9" fill="#a05" text-anchor="start">Popover 420 x 600 pt; content below the fold scrolls.</text>
+<rect x="20" y="30" width="420" height="600" rx="10" fill="#fff" stroke="#666"/>
+<rect x="20" y="30" width="420" height="36" rx="0" fill="#f2f2f2" stroke="#bbb"/>
+<rect x="32" y="37" width="78" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="71.0" y="52" font-size="11" fill="#222" text-anchor="middle">Home</text>
+<rect x="32" y="37" width="78" height="22" rx="5" fill="none" stroke="#333"/>
+<rect x="110" y="37" width="78" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="149.0" y="52" font-size="11" fill="#222" text-anchor="middle">Matrix</text>
+<rect x="188" y="37" width="70" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="223.0" y="52" font-size="11" fill="#222" text-anchor="middle">My day</text>
+<circle cx="389.0" cy="48.0" r="7.0" fill="#ddd" stroke="#888"><title>arrow.clockwise</title></circle>
+<circle cx="419.0" cy="48.0" r="7.0" fill="#ddd" stroke="#888"><title>ellipsis.circle</title></circle>
+<rect x="20" y="66" width="420" height="140" rx="0" fill="#ccc" stroke="#999"/>
+<text x="230" y="126" font-size="11" fill="#555" text-anchor="middle">[photo of the day]</text>
+<rect x="30" y="152" width="180" height="46" rx="8" fill="#f4f4f4" stroke="#999"/>
+<text x="40" y="170" font-size="11" fill="#222" text-anchor="start">6°, rain</text>
+<text x="40" y="188" font-size="10" fill="#666" text-anchor="start">As of 09:30</text>
+<rect x="320" y="166" width="110" height="26" rx="8" fill="#f4f4f4" stroke="#999"/>
+<text x="375" y="183" font-size="11" fill="#222" text-anchor="middle">[timer] Pomodoro</text>
+<text x="230" y="286" font-size="13" fill="#444" text-anchor="middle">Nothing on your home list right now.</text>
+<line x1="20" y1="346" x2="440" y2="346" stroke="#ddd"/>
+<text x="30" y="366" font-size="10" fill="#a05" text-anchor="start">Variant: empty only because of the horizon</text>
+<circle cx="41.0" cy="385.0" r="7.0" fill="#ddd" stroke="#888"><title>eye.slash</title></circle>
+<text x="56" y="389" font-size="12" fill="#06c" text-anchor="start">1 later task hidden. Show</text>
+<line x1="20" y1="416" x2="440" y2="416" stroke="#ddd"/>
+<text x="30" y="436" font-size="10" fill="#a05" text-anchor="start">Variant: no photo (refused or none picked): plain band size.photo.none (56 pt)</text>
+<rect x="20" y="446" width="420" height="56" rx="0" fill="#f0f0f0" stroke="#bbb"/>
+<text x="40" y="478" font-size="11" fill="#222" text-anchor="start">6°, rain</text>
+<text x="230" y="536" font-size="13" fill="#444" text-anchor="middle">Nothing on your home list right now.</text>
+<text x="30" y="586" font-size="10" fill="#a05" text-anchor="start">Variant: no boards shown</text>
+<text x="30" y="606" font-size="12" fill="#222" text-anchor="start">No boards are shown.  </text>
+<text x="170" y="606" font-size="12" fill="#06c" text-anchor="start">Choose boards</text>
+</svg>

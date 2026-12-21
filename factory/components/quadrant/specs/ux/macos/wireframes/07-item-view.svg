@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="720" viewBox="0 0 460 720" font-family="-apple-system, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="8" y="16" font-size="11" fill="#666" font-weight="bold" text-anchor="start">V3 Item view: unsaved marker, refusal, conflict choice, handoff error</text>
+<text x="20" y="650" font-size="9" fill="#a05" text-anchor="start">Popover 420 x 600 pt; content below the fold scrolls.</text>
+<rect x="20" y="30" width="420" height="600" rx="10" fill="#fff" stroke="#666"/>
+<rect x="20" y="30" width="420" height="36" rx="0" fill="#f2f2f2" stroke="#bbb"/>
+<rect x="32" y="37" width="78" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="71.0" y="52" font-size="11" fill="#222" text-anchor="middle">Home</text>
+<rect x="110" y="37" width="78" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="149.0" y="52" font-size="11" fill="#222" text-anchor="middle">Matrix</text>
+<rect x="110" y="37" width="78" height="22" rx="5" fill="none" stroke="#333"/>
+<rect x="188" y="37" width="70" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="223.0" y="52" font-size="11" fill="#222" text-anchor="middle">My day</text>
+<circle cx="389.0" cy="48.0" r="7.0" fill="#ddd" stroke="#888"><title>arrow.clockwise</title></circle>
+<circle cx="419.0" cy="48.0" r="7.0" fill="#ddd" stroke="#888"><title>ellipsis.circle</title></circle>
+<text x="30" y="88" font-size="12" fill="#06c" text-anchor="start">&lt; Back</text>
+<rect x="30" y="100" width="400" height="52" rx="8" fill="#fff8ee" stroke="#cb9"/>
+<text x="40" y="118" font-size="10" fill="#222" text-anchor="start">Renew the card was also changed by cli:nightly. Which version stays?</text>
+<rect x="40" y="124" width="119" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="99.5" y="139" font-size="11" fill="#222" text-anchor="middle">Keep my version</text>
+<rect x="160" y="124" width="161" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="240.5" y="139" font-size="11" fill="#222" text-anchor="middle">Use the other version</text>
+<text x="30" y="162" font-size="10" fill="#777" text-anchor="start">Title</text>
+<rect x="30" y="166" width="330" height="26" rx="5" fill="#fff" stroke="#888"/>
+<text x="36" y="184" font-size="13" fill="#222" text-anchor="start">Renew the library card</text>
+<text x="368" y="184" font-size="10" fill="#555" text-anchor="start">(pencil) Unsaved</text>
+<text x="30" y="204" font-size="9" fill="#888" text-anchor="start">Return saves, Escape undoes.</text>
+<text x="30" y="218" font-size="10" fill="#b00" text-anchor="start">(x) Title: at most 200 characters.</text>
+<text x="30" y="232" font-size="10" fill="#777" text-anchor="start">Description</text>
+<rect x="30" y="236" width="400" height="50" rx="5" fill="#fff" stroke="#bbb"/>
+<text x="30" y="312" font-size="11" fill="#555" text-anchor="start">Due date</text>
+<text x="140" y="312" font-size="11" fill="#222" text-anchor="start">24 Dec 2026   [No date]</text>
+<text x="30" y="336" font-size="11" fill="#555" text-anchor="start">State</text>
+<text x="140" y="336" font-size="11" fill="#222" text-anchor="start">[ Open | In progress | Done ]</text>
+<text x="30" y="360" font-size="11" fill="#555" text-anchor="start">Board</text>
+<text x="140" y="360" font-size="11" fill="#222" text-anchor="start">Errands  v</text>
+<text x="30" y="384" font-size="11" fill="#555" text-anchor="start">Quadrant</text>
+<text x="140" y="384" font-size="11" fill="#222" text-anchor="start">Urgent  v</text>
+<text x="30" y="408" font-size="11" fill="#555" text-anchor="start">Duration</text>
+<text x="140" y="408" font-size="11" fill="#222" text-anchor="start">45 min  v</text>
+<text x="30" y="432" font-size="11" fill="#555" text-anchor="start">Subtasks</text>
+<text x="140" y="432" font-size="11" fill="#222" text-anchor="start">[x] Find the form   [ ] Take a photo</text>
+<text x="140" y="454" font-size="11" fill="#06c" text-anchor="start">+ Add subtask</text>
+<text x="30" y="476" font-size="11" fill="#555" text-anchor="start">Links</text>
+<text x="140" y="476" font-size="11" fill="#222" text-anchor="start">https://example.org/library</text>
+<text x="30" y="498" font-size="11" fill="#555" text-anchor="start">Notes</text>
+<text x="140" y="498" font-size="11" fill="#222" text-anchor="start">Opening hours 9 to 5</text>
+<text x="30" y="524" font-size="10" fill="#777" text-anchor="start">Added 1 Dec 2026</text>
+<rect x="30" y="538" width="130" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="95.0" y="553" font-size="11" fill="#222" text-anchor="middle">[cal+] Send to my day</text>
+<rect x="170" y="538" width="170" height="22" rx="5" fill="#f6f6f6" stroke="#888"/>
+<text x="255.0" y="553" font-size="11" fill="#222" text-anchor="middle">[terminal] Send to Claude Code</text>
+<text x="30" y="580" font-size="10" fill="#b00" text-anchor="start">(x) Warp was not in front, so nothing was pasted.</text>
+<text x="30" y="594" font-size="10" fill="#555" text-anchor="start">The task text is on the clipboard of this Mac for 2 minutes.</text>
+<text x="30" y="626" font-size="9" fill="#a05" text-anchor="start">No delete action. Busy: the Claude button reads Starting Claude Code…</text>
+</svg>
