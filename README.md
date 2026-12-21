@@ -33,13 +33,13 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | What | Where |
 |---|---|
 | Requirements (98) and user flows (12) | [01-requirements/REQUIREMENTS.md](01-requirements/REQUIREMENTS.md) |
-| Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md), [02-architecture/QUESTIONS.md](02-architecture/QUESTIONS.md) |
+| Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md), [02-architecture/QUESTIONS.md](02-architecture/QUESTIONS.md), [03-stories/QUESTIONS.md](03-stories/QUESTIONS.md) |
 | Architecture | [02-architecture/ARCHITECTURE.md](02-architecture/ARCHITECTURE.md) |
 | Architecture decision records | [adr/](adr/) (ADR-001: the app runs outside the sandbox, accepted) |
 | Decisions (D1 to D46) | [DECISIONS.md](DECISIONS.md) |
 | Baseline standards (STD-01 to STD-15) | [STANDARDS.md](STANDARDS.md) |
 | Definition of Done (13 items) | `dod` in [lifecycle.yaml](lifecycle.yaml), summary below |
-| User stories and acceptance criteria | first draft (US-01 to US-28) in [inputs/dictation/](inputs/dictation/); the specified stories with Gherkin scenarios come in step 3 |
+| User stories and acceptance criteria | [03-stories/](03-stories/README.md): the specified stories with their criteria, and a Gherkin `.feature` file per story in `03-stories/features/`; my first draft (US-01 to US-28) is in [inputs/dictation/](inputs/dictation/) |
 | Review rounds and verified findings | [validation/](validation/) |
 | Rules from the Personal App SAT | [RULES.md](RULES.md), [SAT.md](SAT.md) |
 | What happened, step by step | [LOGBOOK.md](LOGBOOK.md) (summary), [JOURNAL.md](JOURNAL.md) (detail) |
@@ -51,8 +51,8 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 |---|---|
 | Baseline (STANDARDS.md) | approved, 21 Dec 2026 |
 | 1 Requirements | approved 21 Dec 2026 after five review rounds (98 requirements, 12 user flows, 60 questions answered) |
-| 2 Architecture | in progress: drafted, validation rounds 1 and 2 carried 21 Dec 2026 (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); a further round is due (D37) |
-| 3 Stories and criteria (with Gherkin) | not started |
+| 2 Architecture | approved 21 Dec 2026 after four review rounds (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); changed by the step 3 answers carried on 21 Dec 2026 |
+| 3 Stories and criteria (with Gherkin) | in review: drafted 21 Dec 2026 (53 stories, 649 criteria: 366 main, 283 corner, a `.feature` file per story); validation round 1 carried 21 Dec 2026 (S1 to S9, C1 to C15, C50 to C57 and V1 to V8 answered) |
 | 4 UX and UI | not started |
 | 5 to 7 Build | not started; no build until the specifications are complete |
 

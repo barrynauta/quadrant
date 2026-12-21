@@ -110,3 +110,34 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Stop condition (D37) not met: round 2 had 4 major findings; a further round is due.
 
 - Final check (02-r3, one architecture reviewer): 2 major, both fixed by hand as plain corrections of answered questions: the ready marker path is shell single-quoted before YAML escaping, since Warp types the command into a shell (V1); the W1 retry rule is "applying the change changes nothing", covering move by id, additive edits counted as applied when their text is already the last entry, and complete or restore with a base. Engine gap noted: counts.py does not count W questions.
+
+## Step 2: approved (2026-12-21)
+
+- Barry approved step 2 after reading and merging PR #3: "Done" (validation/approvals.json, recorded with the hashes of steps 1 and 2). Rounds 02-r3 and 02-r4 were the closing checks.
+- This entry was written later, by the carrier of validation round 03-r1 (K31), as the journal had no entry for the approval.
+
+## Step 3: drafted (2026-12-21)
+
+- Pass 1 wrote 53 stories (US-01 to US-23 and US-25 to US-54; US-24 is outside the factory, D30) and EPIC.md; pass 2 wrote the criteria and `gherkin.py` wrote one `.feature` file per story (D38). Questions raised: S1 to S9 and C1 to C15, C50 to C57 (32), with proposed answers that the draft followed.
+- Counts after the draft (counts.py): 98 requirements, 12 process steps, 45 architecture decisions, 13 interfaces, 53 stories (P1 21, P2 30, P3 2), 601 criteria (352 main, 249 corner).
+- This entry was written later, by the carrier of validation round 03-r1 (K31).
+
+## Step 3: validation round 1 carried (2026-12-21)
+
+- Round 03-r1: four lenses (REQ, TST, CON, UX), 59 findings, 57 kept in 51 clusters (1 blocker, 10 major, 40 minor), 2 refuted (validation/03-r1/VERIFIED.md).
+- Carried: S1 to S9, C1 to C15, C50 to C57 (accepted as proposed), V1, V2, V3, V5, V6, V7, V8 (accepted as proposed; V5 with board creation kept as a later change request), V4 (changed by Barry: follow FOC-R47, no start request while Stint's status shows a timer, running or paused), and the 43 plain corrections, approved as a group ("Fix them now please"; validation/03-r1/VERIFIED.md, Approval).
+- Step 3, stories: US-01, US-03 to US-10, US-12 to US-15, US-17, US-19 to US-23, US-25, US-26, US-28, US-30 to US-33, US-35 to US-37, US-40 to US-44, US-46 to US-50. New criteria: US-04 AC15, US-07 AC8 and AC9 (C52), US-08 AC12, US-09 AC17 to AC23 (K39, V6), US-13 AC11 to AC14 (K3, C53), US-14 AC10 to AC12 (V8), US-15 AC13 and AC14 (K47, C54), US-17 AC22 (K19), US-19 AC19 to AC21 (V1, K4), US-20 AC11 and AC12 (K12, K41), US-22 AC6 (C57), US-23 AC13, US-26 AC16 and AC17, US-31 AC12, US-37 AC13 to AC16 (V1, V5, K48), US-40 AC16, US-41 AC12, US-42 AC15 and AC16 (K15, K20), US-44 AC11 (K4), US-47 AC8 (K16), US-49 AC11 to AC15 (K8, K29), US-50 AC16 and AC17 (K29, C53). Changed criteria (main points): US-30 AC1, AC6, AC7 (V4: no start request while the status shows a timer; AC7 now the case of a timer the status did not show yet), AC2 (K7); US-35 AC4 (V2: not listed, `completedAt` 2026-12-07T00:00+01:00), AC1 (K26), AC10; US-15 AC1, AC2, AC10 (K22); US-37 AC6 (C50), AC11 (K17); `Needs:` lines on the P1 criteria of K5 (V3): US-01 AC5, AC6, US-04 AC7, AC13 to AC15, US-08 AC7, AC10, US-21 AC8, AC10, US-25 AC5, AC6, US-37 AC4, AC5, AC6, AC7, AC9, AC12, AC15. US-17 AC15 stays (V4). US-32 title. README.md: status, story numbers line (K14), index counts, totals, P1 line (V3), requirement coverage (regenerated from the Traces lines), FLOW.01, FLOW.05, I2 rows. QUESTIONS.md: Affects of S7 and C4 (K34), Approver column unchanged. Feature files regenerated.
+- Step 2 (approved; the approval stands, health.py shows the change since approval): ARCHITECTURE.md header (K31), 3.1 (C13), 3.2 notice kind `entriesLeftDay` (V7), 3.3 (V2, C12), 3.4 (V4: armed to waiting without a request; S7), 3.5 (C53, C54, V8), 4.1 (V1, C50, V5), 4.4 (K22), 4.5 (V4), 5.1 contract group "Complete and restore" (V2), 5.2 (C2, C3, C5, C6, C7, C10, C11, C12, C13, C14, C51, S7, K23), 5.3 (V2, C8, C9, C15), 5.5 (K15), 5.6 gaps table (C4), 5.10 (K24, C13), 6.4 (C4), 6.5 (V1, C7), 6.7 (K37), 6.9 (V7), 6.12 (C50, V1, C57), AD-06 (K15), AD-12 (C15), AD-13 (V2), AD-14 (C8), AD-19 (C1), AD-27 and AD-28 (V4). No new AD or interface ids.
+- Step 1 (approved; the approval stands, health.py shows the change since approval): REQUIREMENTS.md intro line; rows FOC-R17 (C52), FOC-R20 (C55), FOC-R24 (C51), FOC-R37 (C50), FOC-R41 (V8), FOC-R43 (C54), FOC-R53 (C57). FOC-R47 text unchanged (V4 follows it). No new ids.
+- Other files: DECISIONS.md (D10, D16, D19, D26 criterion numbers, K14; D20 rewritten for C51 and 3-V2; D32 rewritten for C50; Carried filled for D20 and D32), STANDARDS.md (STD-02 cite, K14; STD-13 licence, K36; intro line), README.md (status rows, where things are, K31), validation/03-r1/VERIFIED.md (Approval section).
+- Not carried here: K32 (gherkin.py keeps the story id as written) is a factory script change; it is already in the factory, and the regenerated feature files are `US-01.feature` with `@US-01`. The tag from a `Needs:` line (V3) also needs a change to gherkin.py in the factory; until then the `Needs:` lines are in the stories only. New questions raised: none.
+- Checks: gherkin 0 errors (649 scenarios); check_ids 0 errors, 0 warnings; check_criteria 0 errors, 0 warnings; check_files 0 errors, 0 warnings; health: form pass for steps 1 to 3, steps 1 and 2 "changed since approval".
+- Counts after carrying (counts.py): 98 requirements, 12 process steps, 45 architecture decisions, 13 interfaces, 53 stories (P1 21, P2 30, P3 2), 649 criteria (366 main, 283 corner); 01-requirements/QUESTIONS.md 60 answered, 0 open; 02-architecture/QUESTIONS.md 10 answered, 0 open; 03-stories/QUESTIONS.md 40 answered, 0 open.
+- Steps 5 to 7 have not started, so no factory component needs a refresh.
+
+## Step 3: Kimi second opinion and closing round 2 (2026-12-21)
+
+- Second opinion: Kimi K2.7 Code, blind, on requirements and stories only (inputs/second-opinion-step3-kimi.md, about 0.17 USD). Its findings mostly ask to leave values to step 2, which step 2 already decides; nothing new carried.
+- Round 03-r2 (closing check, CON and TST lenses on the carry): 0 blocker, 0 major, 5 minor, all kept (validation/03-r2/VERIFIED.md).
+- Carried by hand after Barry's approval ("Approve the minor fixes, then open the PR"): K1 ARCHITECTURE sequence diagram to the restore window; K2 FOC-R25 to the restore window (step 1); K3 closing bold on the 48 new criterion headings; V9 Eisenhower preset keys and labels in 6.12 and US-41 AC12; V10 `focus day` logs `permissionRefused` (I2).
+- Checks: gherkin, check_ids, check_criteria, check_files 0 errors; health step 3: form pass, 2 rounds, last 03-r2 verified, 0 open questions.

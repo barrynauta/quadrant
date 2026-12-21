@@ -69,4 +69,4 @@ Changes to SAIL that came out of this run:
 
 ## Cost so far
 
-About 36 agent runs for step 1 and its five review rounds (writer, reviewers, verifiers, carrier). No code built yet.
+About 36 agent runs for step 1 and its five review rounds (writer, reviewers, verifiers, carrier), about 17 for step 2 (four rounds) and 18 for step 3 (three writers, two rounds, one helper), plus two non-Claude second opinions (DeepSeek for step 1, Kimi for steps 2 and 3, under 0.30 USD together). No code built yet.
