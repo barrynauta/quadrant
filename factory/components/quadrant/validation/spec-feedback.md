@@ -1,6 +1,6 @@
 # Spec feedback: Quadrant
 
-Step 29 of SAIL, assembled on 21 Dec 2026 by `spec-factory/pipeline/build_feedback.py` (engine 11282c6). For the owners of the stories, the API definitions, the CDMs and the business process. Every point cites the ids it is about and the question that needs an answer; the full evidence is in the linked files.
+Step 29 of SAIL, assembled on 21 Dec 2026 by `spec-factory/pipeline/build_feedback.py` (engine 47e6f4d). For the owners of the stories, the API definitions, the CDMs and the business process. Every point cites the ids it is about and the question that needs an answer; the full evidence is in the linked files.
 
 **What this is.** An automated reading of the published specifications, as a builder would read them, before anything is built. A finding says where two careful readers would build different things, or where a builder would have to guess. It is not a judgement on the people who wrote the specs: most points are normal for specifications written by several teams over time.
 
@@ -8,7 +8,7 @@ Step 29 of SAIL, assembled on 21 Dec 2026 by `spec-factory/pipeline/build_feedba
 
 - **Input:** 53 stories with 674 live acceptance criteria, 0 API operations, 0 business process requirements, and the CDMs of each API.
 - **Findings:** 7: **0 to decide before building**, 3 to confirm, 4 small.
-- **Mechanical checks:** 51 hits on the acceptance criteria and 0 on the API and CDM names; the agents triaged them, and the real ones are part of the findings above.
+- **Mechanical checks:** 49 hits on the acceptance criteria and 0 on the API and CDM names; the agents triaged them, and the real ones are part of the findings above.
 - **Coverage:** 674 of 674 criteria link to no operation and no process requirement; 0 of 0 operations and 0 of 0 process requirements have no criterion.
 
 ## Decide first

@@ -21,3 +21,9 @@
 - 29 (script): spec-feedback.md, 7 findings.
 - 30a (Opus): 22 decisions (FD, E and Q ids, so they cannot be confused with D1 to D47 of the process): 16 follow the specs, 6 provisional (FD1 CLI check order, FD2 widget leaves out hidden boards, E1 test environment variables, E2 file-backed stand-ins, E3 injected clock for expiries, Q1 timing targets). F-003 is not a contradiction (3.4 covers both cases). None changes an approved step.
 - 30b (script): gate PASSED (0 blockers, 3 of 3 majors with a default, AI risk passed).
+
+## 21 Dec 2026: build profile drafted, engine 47e6f4d
+
+- SAIL PR #52 (merged, 47e6f4d) fixes the parser split: the inventory now matches the source for all 674 criteria (the 11 split ones included), and the `Traces to:` lines are kept. Gate still passed.
+- `build.yaml` drafted for run 1. Proposed scope: phase 1 of ARCHITECTURE 2.1 (D22): the core, the KB backend, the `focus` CLI, the Stint adapter and the contract suite; the 27 [Core] and [CLI] stories. The macOS app, the folder backend and the widget wait for later runs; the phase 0 spike is done by hand before run 2.
+- `./factory run quadrant run1 --dry-run` shows the plan: store_down and fuzz skipped by the SAT, nothing else missing.
