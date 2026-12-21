@@ -32,7 +32,7 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 
 | What | Where |
 |---|---|
-| Requirements (92) and user flows (12) | [01-requirements/REQUIREMENTS.md](01-requirements/REQUIREMENTS.md) |
+| Requirements (97) and user flows (12) | [01-requirements/REQUIREMENTS.md](01-requirements/REQUIREMENTS.md) |
 | Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md) |
 | Decisions (D1 to D42) | [DECISIONS.md](DECISIONS.md) |
 | Baseline standards (STD-01 to STD-15) | [STANDARDS.md](STANDARDS.md) |
@@ -48,7 +48,7 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | Step | Status |
 |---|---|
 | Baseline (STANDARDS.md) | approved, 21 Dec 2026 |
-| 1 Requirements | two review rounds done; timer requirements to rewrite for Stint (D42); not yet approved |
+| 1 Requirements | two review rounds carried; timer requirements rewritten for Stint (D42); a short round 3 on them is next; not yet approved |
 | 2 Architecture | not started |
 | 3 Stories and criteria (with Gherkin) | not started |
 | 4 UX and UI | not started |
