@@ -1001,7 +1001,7 @@ Every value that differs per user is a setting; the code holds no board, quadran
 | Setting | Default | Range |
 |---|---|---|
 | Quadrants (key, label, on home) | keys `#urgent`, `#important`, `#follow-up`, `#low` with the labels "Urgent", "Important", "Follow-up", "Low" (the same labels in the app and the CLI); first two on home; the Eisenhower set is an optional preset (D5): keys `#do`, `#schedule`, `#delegate`, `#eliminate` with the labels "Do first", "Schedule", "Delegate", "Eliminate", all four on home, chosen by editing the quadrants in `settings.json` (no preset command). *Updated 21 Dec 2026: V9 (03-r2), U55.* | 1 to 6; label 1 to 30 characters; at least one on home |
-| Matrix columns in the window (`matrixColumns`, D47) | 2 | 1 or 2; another value in `settings.json` counts as 2; the popover always stacks the quadrants (U4). *Updated 21 Dec 2026: D47.* |
+| Matrix columns in the window (`matrixColumns`, D47) | 2 | 1, 2 or 3; another value in `settings.json` counts as 2; the popover always stacks the quadrants (U4). *Updated 21 Dec 2026: D47.* |
 | Hidden boards (per backend) | none (every board shown) | any board ids |
 | Weather place | Brussels | a place Open-Meteo finds |
 | Photo source, album | Apple Photos, none picked | Apple Photos or Wikimedia; one album |

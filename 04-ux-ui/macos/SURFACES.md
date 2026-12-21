@@ -118,7 +118,7 @@ Purpose: one board in its quadrants (US-04), with moves (US-07), dates (US-06) a
 | E7 empty quadrant drop area | `matrix.quadrant.empty` | label = text |
 | E8 no-boards-shown line | `home.noBoardsShown`, `common.chooseBoards` | label = text |
 
-Layout: in SF1 the quadrants are stacked sections, each collapsible, in one scroll (U4); in SF2 they form a grid of one or two columns, as the SF3 E30 setting says (default two, never three, D47), with the unsorted strip across the bottom (P10).
+Layout: in SF1 the quadrants are stacked sections, each collapsible, in one scroll (U4); in SF2 they form a grid of one, two or three columns, as the SF3 E30 setting says (default two, D47), with the unsorted strip across the bottom (P10).
 
 States:
 - Normal: rows of P1, sorted by date then file order (US-04 AC4).
@@ -294,7 +294,7 @@ Purpose: every setting of FOC-R63 and ARCHITECTURE 6.12 (US-19). A settings wind
 | Boards | E11 shown boards | `settings.boards.shown` | check box per board, all ticked |
 | Quadrants | E12 quadrant table | `settings.quadrants.label`, `settings.quadrants.key`, `settings.quadrants.onHome` | label field (1 to 30), key read only, on-Home check box; defaults Urgent (`#urgent`), Important (`#important`), Follow-up (`#follow-up`), Low (`#low`), the first two on Home (U55); the Eisenhower preset, set by editing `settings.json`, is Do first (`#do`), Schedule (`#schedule`), Delegate (`#delegate`), Eliminate (`#eliminate`), all on Home |
 | Quadrants | E13 add and remove | `settings.quadrants.add`, `settings.quadrants.remove` | buttons, 1 to 6 quadrants |
-| Quadrants | E30 matrix columns in the window (D47) | `settings.quadrants.columns` | pop-up: 1, 2; default 2 |
+| Quadrants | E30 matrix columns in the window (D47) | `settings.quadrants.columns` | pop-up: 1, 2, 3; default 2 |
 | Home | E14 weather place | `settings.weatherPlace` | text field, checked on Return |
 | Home | E15 photo source | `settings.photoSource`, `settings.photoSource.photos`, `settings.photoSource.wikimedia` | radio group |
 | Home | E16 album | `settings.album` | pop-up of albums |
@@ -721,7 +721,7 @@ Every criterion of the [macOS] stories (339), with the surface and element that 
 | US-19 AC20 | SF3 Boards: E9, E28 settings.refuse.untrusted |
 | US-19 AC21 | SF3 Boards: E7 storage backend (after SF1 E4 Discard change) |
 | US-19 AC22 | SF3 Quadrants: E30; V2 layout (SF2 grid, SF1 stacked) |
-| US-19 AC23 | V2 layout (SF2 grid of two columns) |
+| US-19 AC23 | V2 layout (SF2 grid of two columns, the default) |
 | US-20 AC1 | every surface: tokens in their dark values (section 7) |
 | US-20 AC2 | SF3 General: E2 Appearance; every surface in light values |
 | US-20 AC3 | V2 Matrix: E3 rows move without motion.move under Reduce Motion |

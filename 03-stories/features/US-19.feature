@@ -159,6 +159,6 @@ Feature: US-19 [macOS] Set up the app in one settings screen
 
   @AC_US-19_AC23 @corner @FOC-R63 @D47
   Scenario: US-19 AC23 (corner)
-    Given `settings.json` holds 3 as the matrix columns
+    Given `settings.json` holds 4 as the matrix columns
     When Quadrant reads its settings
     Then the matrix in the window shows the quadrants in two columns
