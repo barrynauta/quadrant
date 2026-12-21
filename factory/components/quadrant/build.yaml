@@ -1,0 +1,46 @@
+# Build profile of quadrant, run 1. Drafted 21 Dec 2026 at the handover (05-code/HANDOVER.md, step 6);
+# the scope of run 1 is a PROPOSAL for the operator (Barry), see "scope" below.
+component: quadrant
+start: bash stack.sh up
+agents:
+  models:                 # the strongest model for the code writer (CLI default); cheaper ones for the rest
+    write_tests: sonnet   # also fix_45b and ui_60
+    review_45a: sonnet
+    design_70c: sonnet
+    report_70b: sonnet
+  max_budget_usd: 40      # per agent call
+scope:
+  run: run 1 = phase 1 of ARCHITECTURE 2.1 (D22, D44)
+  build: the shared core (domain model, rules, the arm state machine, the injectable clock), KBStore (the KB backend through the KB write command), the `focus` CLI with every command of I2, the Stint adapter (contract v2 with the v1 fallbacks of AD-29), the contract suite on the KB backend
+  not_built: the macOS app, the folder backend (FolderStore, phase 3) and the widget (phase 4); their criteria have no scenario in run 1 and do not count against it
+  stories: "the 27 [Core] and [CLI] stories: US-05, US-16, US-25, US-27, US-28, US-29, US-30, US-31, US-32, US-34, US-35, US-36, US-38, US-39, US-40, US-41, US-42, US-43, US-44, US-45, US-46, US-47, US-50, US-51, US-52, US-53, US-54; the 26 [macOS] stories wait for run 2"
+  phase_0: the spike of ARCHITECTURE 2.1 phase 0 (App Group signing, Warp, the Swift mutation tool) is done by hand before run 2; run 1 needs none of it, so mutation score is "not measured" in run 1 (dod test_quality)
+stack:
+  language: Swift 6.4 (Swift 6 language mode, complete concurrency checking, NAT-03), swift-argument-parser for the CLI
+  toolchain: Xcode 27.3, Swift 6.4.4, on macOS 27.2 (Apple M5 Max, Mac17,6), minimum macOS 27 (STD-15)
+  build_system: Swift Package Manager; `swift build -c release`
+  app: none in run 1 (scope above); `stack.sh up` builds the CLI only and prints that the app is not in scope
+  signing: none needed for the CLI in run 1 (local signing and the App Group come with the app, phase 0 spike)
+  stand_ins: the Stint stand-in and the KB write command stand-in as executables of the package, keeping state in files (decision E2)
+  settings: through the test environment variables of decision E1; a release build ignores them
+places:
+  APP_CLI: build/focus            # relative to work/; stack.sh up puts the release CLI here
+  APP_BUNDLE: none                # no app in run 1
+tests:
+  harness: Python 3, behave, through the CLI on its own data folder per scenario (sats/pna black-box tests); the 53 feature files of step 3 run unchanged (D38), scenarios of [macOS] stories are tagged and skipped in run 1
+  environment:                    # decision E1; each scenario sets its own folders
+    APP_CLI: work/build/focus
+    QUADRANT_STATE_DIR: per scenario, a temporary folder
+    QUADRANT_CLOCK: "per scenario, a fixed time (decision E3: expiries use the injected clock, never real waiting)"
+    STINT_COMMAND: the Stint stand-in of decision E2
+    KB_WRITE_COMMAND: the KB write stand-in of decision E2
+  ui: none in run 1 ('run.sh ui' exits 0 with an empty report that says the app is not in scope of run 1)
+  reset: every scenario has its own state folder and test KB; nothing is shared
+  timing: no scenario waits in real time for more than 5 s (decision E3)
+  load: the full fixture of ARCHITECTURE 7 (10 boards of 500 tasks, a done file of 20,000 tasks, invented test data, STD-12); the CLI targets of decision Q1 (each command under 500 ms, 95th percentile of 20 runs)
+finish_line:
+  - the start command succeeds from a clean state and places the CLI at APP_CLI
+  - smoke.sh: on a fresh test KB, add a task, list it, move it to a quadrant, put it on today, complete it, restore it; one rejected command with its exit code
+  - swift test green with code coverage on, the report kept; line coverage of the core at least 80 % (FOC-R80, dod test_quality)
+  - the contract suite passes on the KB backend
+  - Trivy scan of work/ (Package.resolved); HIGH and CRITICAL fixed or listed with a reason in SECURITY-SCAN.md (Trivy is at /opt/homebrew/bin/trivy)
