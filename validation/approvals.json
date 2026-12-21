@@ -12,9 +12,9 @@
   "inputs": "00aae1107078"
  },
  "03": {
-  "by": "Barry (product owner), 21 Dec 2026: \"Merged, step 3 approved, re-record steps 1 and 2\" (after reading and merging PR #5)",
+  "by": "Barry (product owner), 21 Dec 2026: \"Merged, step 3 approved, re-record steps 1 and 2\" (after reading and merging PR #5); re-recorded the same day with the same words after SAIL #51 left the generated feature files out of the approval hash and the feature files gained the @needs_ tags of V3 (no story changed)",
   "date": "2026-12-21",
-  "hash": "af82aee5ad3a",
+  "hash": "1a70a2142e75",
   "inputs": "2c8d30261ee9"
  }
 }

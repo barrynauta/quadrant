@@ -26,25 +26,25 @@ Feature: US-37 [macOS] Get started on first run
     Then the first-run screen stays as it was
     And no settings are written
 
-  @AC_US-37_AC4 @main @FOC-R35 @FOC-R33
+  @AC_US-37_AC4 @main @FOC-R35 @FOC-R33 @needs_US-36
   Scenario: US-37 AC4 (main)
     Given the Mac has no Quadrant settings and no KB is picked
     When Barry accepts the proposed iCloud Drive folder
     Then the settings hold the folder backend with the iCloud Drive folder
 
-  @AC_US-37_AC5 @main @FOC-R35 @FOC-R33
+  @AC_US-37_AC5 @main @FOC-R35 @FOC-R33 @needs_US-36
   Scenario: US-37 AC5 (main)
     Given the picked folder holds `boards.json`
     When Barry chooses the iCloud Drive folder instead of the KB backend
     Then the settings hold the folder backend with the iCloud Drive folder
 
-  @AC_US-37_AC6 @main @FOC-R37 @FOC-R38 @C50
+  @AC_US-37_AC6 @main @FOC-R37 @FOC-R38 @C50 @needs_US-12
   Scenario: US-37 AC6 (main)
     Given calendar access is granted and the calendar seam holds Home, Sport and Personal, and macOS names Personal as the default calendar for new events
     When the first run reaches the calendar step
     Then the calendar list shows with only Personal selected
 
-  @AC_US-37_AC7 @main @FOC-R90 @FLOW.01
+  @AC_US-37_AC7 @main @FOC-R90 @FLOW.01 @needs_US-12
   Scenario: US-37 AC7 (main)
     Given Barry refuses calendar access during the first run
     When Barry opens the day view
@@ -57,7 +57,7 @@ Feature: US-37 [macOS] Get started on first run
     Then the app shows the state without boards with one line and the choose-folder-again action
     And nothing is written
 
-  @AC_US-37_AC9 @main @FOC-R35
+  @AC_US-37_AC9 @main @FOC-R35 @needs_US-36
   Scenario: US-37 AC9 (main)
     Given the folder backend uses the iCloud Drive folder and iCloud Drive is off
     When the app launches
@@ -77,7 +77,7 @@ Feature: US-37 [macOS] Get started on first run
     Then the app reads no folder outside the picked folder, its state folder, Warp's launch configuration folder and Stint's status folder
     And the app writes only in the picked folder, its state folder and Warp's launch configuration folder
 
-  @AC_US-37_AC12 @corner @FOC-R90
+  @AC_US-37_AC12 @corner @FOC-R90 @needs_US-02
   Scenario: US-37 AC12 (corner)
     Given Barry refuses photo access during the first run and the photo source is Apple Photos
     When Barry opens the home view
@@ -97,7 +97,7 @@ Feature: US-37 [macOS] Get started on first run
     Then the app refuses it with one line that says why
     And the settings hold no KB write command and the app asks again
 
-  @AC_US-37_AC15 @main @FOC-R33 @FOC-R35 @V5
+  @AC_US-37_AC15 @main @FOC-R33 @FOC-R35 @V5 @needs_US-36
   Scenario: US-37 AC15 (main)
     Given the Mac has no Quadrant settings and no KB is picked
     When Barry accepts the proposed iCloud Drive folder, which holds no board file

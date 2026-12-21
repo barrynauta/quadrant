@@ -68,26 +68,26 @@ Feature: US-49 [macOS] Problems that need me stay until I deal with them
     When Quadrant sends its system notification
     Then the notification plays no sound and is sent once
 
-  @AC_US-49_AC11 @main @FOC-R88 @AD-14
+  @AC_US-49_AC11 @main @FOC-R88 @AD-14 @needs_US-36
   Scenario: US-49 AC11 (main)
     Given the folder backend holds `Errands.md` and `Errands 2.md`, and no answer about `Errands 2.md` is kept
     When the app reads the boards
     Then the app shows one question that names the board "Errands" and the file `Errands 2.md`
 
-  @AC_US-49_AC12 @main @FOC-R88 @AD-14
+  @AC_US-49_AC12 @main @FOC-R88 @AD-14 @needs_US-36
   Scenario: US-49 AC12 (main)
     Given the app asks whether `Errands 2.md` is a board or a copy
     When Barry answers that it is a copy
     Then "Errands 2" is not listed as a board
     And the conflict-copy notice shows for the board "Errands"
 
-  @AC_US-49_AC13 @corner @FOC-R88 @AD-14
+  @AC_US-49_AC13 @corner @FOC-R88 @AD-14 @needs_US-36
   Scenario: US-49 AC13 (corner)
     Given the app asks whether `Errands 2.md` is a board or a copy
     When Barry answers that it is a board
     Then "Errands 2" is listed as a board
 
-  @AC_US-49_AC14 @corner @FOC-R88 @AD-14 @STD-03
+  @AC_US-49_AC14 @corner @FOC-R88 @AD-14 @STD-03 @needs_US-36
   Scenario: US-49 AC14 (corner)
     Given Barry answered that `Errands 2.md` is a board
     When the app restarts and reads the boards again
