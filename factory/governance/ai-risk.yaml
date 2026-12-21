@@ -11,3 +11,10 @@ ai_risk:
     assumption, not legal advice).
   confirmed_by: "Barry Nauta, 21 Dec 2026"
   account: personal
+  account_exception:
+    accepted_by: "Barry Nauta, owner"
+    date: "2026-12-21"
+    scope: >-
+      A personal project outside Commission work: Quadrant is Barry's own task app, built on his own
+      account with public specifications and invented test data. The corporate account condition of
+      DG CNECT applies to Commission work, not to this project.

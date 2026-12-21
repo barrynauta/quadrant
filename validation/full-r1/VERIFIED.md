@@ -134,3 +134,8 @@ Each kept cluster that needs a choice. The rows below are appended unchanged to 
 |---|---|---|---|---|---|---|
 | V6 | K8 (UX-1): the item view can add subtasks, links and notes, and tick subtasks, but not edit or remove one, while FOC-R26 says it edits them. | Each entry gets an edit in place (Return saves, Escape cancels) and a remove button with an accessible name, new keys `item.removeSubtask`, `item.removeLink`, `item.removeNote`; one criterion in US-09 for edit and one for remove. | FOC-R26 asks for editing; a typo in a link must be fixable from the app. | design | SURFACES V3 E10 to E12, texts.json, wireframe 07; US-09 | |
 | V7 | K34 (UX-4): a 15 minute block is 12 pt high and a 5 minute block 4 pt, while the tomato needs 22 pt and the bottom edge must be draggable. | Raise the minimum of E24 to 15 minutes, and add a token `size.block.min` of 22 pt: a block under 22 pt is drawn 22 pt high and may overlap the next quarter, with the overlap rule. | Keeps every block reachable by mouse; the menu items stay the VoiceOver path. | design | tokens.json, SURFACES V4 E9, E10, SF3 E24; 6.12 range of the shortest item | |
+
+## Approval
+
+2026-12-21: Barry answered the questions of this round: V37 to V39 (step 1) and 2-V6 to 2-V16 (step 2) as proposed ("V37 ok v38 ok v39 yes architecture all yes"); 3-V11, 3-V12, 4-V6 and 4-V7 as proposed, and the 36 plain corrections as a group ("yes, approve and merge it").
+
