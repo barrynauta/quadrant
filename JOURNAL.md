@@ -183,3 +183,7 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Step 3: US-19 AC22 (main) and AC23 (corner); feature file regenerated; README index, totals (367 main, 284 corner, 651 criteria) and the FOC-R63 coverage row.
 - Step 4: SURFACES V2 layout line, SF3 E30 (pop-up 1, 2), coverage rows US-19 AC22 and AC23; texts.json and TEXTS.md `settings.quadrants.columns` (361 keys); U4 answer marked as changed by D47. No wireframe showed three columns, so none changes. The CLI has no layout and is not affected.
 - Changed the same day. Barry: "Configuration could also mean three columns. Default two". D47 now allows one, two or three columns, with two as the default. Changed: FOC-R63, the ARCHITECTURE 6.12 range (1, 2 or 3; another value counts as 2), US-19 AC23 (a 4 in `settings.json` gives two columns), SURFACES V2 layout and SF3 E30 (pop-up 1, 2, 3), and the U4 note.
+
+## Step 4: approved (2026-12-21)
+
+- Barry approved step 4 with D47 after reading PR #8: "Yes. Merge and push please". PR #8 merged (861b198). Steps 1 to 3 re-recorded with the same words, as D47 and the 04-r1 carry had changed them (validation/approvals.json). Lock released.
