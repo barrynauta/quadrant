@@ -48,8 +48,8 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | Step | Status |
 |---|---|
 | Baseline (STANDARDS.md) | approved, 21 Dec 2026 |
-| 1 Requirements | four review rounds carried; timer requirements rewritten for Stint (D42), the board setting added (D43, FOC-R98), both checked in rounds 3 and 4; a short round 5 confirms round 4; not yet approved |
-| 2 Architecture | not started |
+| 1 Requirements | approved 21 Dec 2026 after five review rounds (98 requirements, 12 user flows, 60 questions answered) |
+| 2 Architecture | in progress |
 | 3 Stories and criteria (with Gherkin) | not started |
 | 4 UX and UI | not started |
 | 5 to 7 Build | not started; no build until the specifications are complete |

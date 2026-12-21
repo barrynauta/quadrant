@@ -14,7 +14,7 @@ The steps and their outcomes, in short. The detail is in [JOURNAL.md](JOURNAL.md
 - SAIL got a Personal App SAT: rules, build and test channels for a Mac app and a command line. Engine gaps E1 to E5 closed.
 - D32: the calendar in the day view can be switched on or off, default on with the personal calendar.
 
-## 21 Dec 2026: baseline approved, step 1 written and reviewed four times
+## 21 Dec 2026: baseline approved, step 1 written, reviewed five times and approved
 
 **Baseline.** STD-01 to STD-15 approved, with macOS 27 as minimum and a test quality rule: 80 % line coverage and 80 % mutation score on the core logic, tests traced to criteria (D33).
 
@@ -37,6 +37,14 @@ The steps and their outcomes, in short. The detail is in [JOURNAL.md](JOURNAL.md
 **Published** as Quadrant (D41).
 
 **Timer out** (D42): the focus and break timer becomes its own app, Stint, shared by Focus Board and Quadrant. The timer requirements are rewritten before step 1 is approved.
+
+## What the numbers mean (21 Dec 2026)
+
+- Rounds 1 and 2 were full rounds: eight reviewers over all requirements, 135 and 139 findings. That is where the hardening happened: 45 questions for me and about 60 plain corrections.
+- Rounds 3 to 5 only looked at what changed, after two new decisions (Stint, the board setting). Their findings went from 24 to 10 to 2 minor: the fixes converged and did not create new problems.
+- So "2 minor" says the last changes are sound, not that a fresh full review would find only 2 issues.
+- Every reviewer is a Claude model, so they share blind spots; a human reviewer would look differently. And specifications have not met reality yet: steps 2 and 3 will expose gaps no requirements review can see.
+- The comparison that counts comes after the build: does Quadrant need fewer fixes than Focus Board did?
 
 ## What the process taught the engine
 
