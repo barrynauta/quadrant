@@ -84,3 +84,5 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 
 - The dictation folder moved to `inputs/dictation/` (Barry), next to `inputs/LANDSCAPE.md`; paths updated.
 - A blind second opinion on the requirements by DeepSeek V4 Pro (inputs/second-opinion-step1-deepseek.md). D44 (Barry): iCloud backend after the KB backend, 500 tasks per board (FOC-R69, R72, R73, R77), widget conditional. Step 1 approval re-recorded (Barry asked for it).
+
+- 21 Dec 2026: a blind second opinion on the architecture draft by Kimi K2.7 Code (inputs/second-opinion-step2-kimi.md). Barry kept A1 (app outside the sandbox) after its challenge. Two findings fixed in ARCHITECTURE.md: the widget timeline reload after each widget.json write (AD-35), and conflict copies decided by NSFileVersion, a name match asked once (AD-14).
