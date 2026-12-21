@@ -2,7 +2,7 @@
 
 Reviewer: one fresh agent, this lens only. Read only the files named in the brief. The writer's reasoning was not available.
 
-Files read: README.md, JOURNAL.md, DECISIONS.md, STANDARDS.md, SAT.md, RULES.md (NAT, NFR and OWT rows), lifecycle.yaml, 01-requirements/REQUIREMENTS.md, 01-requirements/QUESTIONS.md, validation/01-r1/VERIFIED.md, dictation/ (requirements draft, CLI addendum, app form addendum, quick capture note, pluggable storage note), output of `scripts/counts.py` and `scripts/check_ids.py`.
+Files read: README.md, JOURNAL.md, DECISIONS.md, STANDARDS.md, SAT.md, RULES.md (NAT, NFR and OWT rows), lifecycle.yaml, 01-requirements/REQUIREMENTS.md, 01-requirements/QUESTIONS.md, validation/01-r1/VERIFIED.md, inputs/dictation/ (requirements draft, CLI addendum, app form addendum, quick capture note, pluggable storage note), output of `scripts/counts.py` and `scripts/check_ids.py`.
 
 Not reported again: round 1 clusters K1 to K38 that the carry settled, the refuted REQ-1, CON-1, REQ-13 (BDD and DOD rule ids sit in unmerged SAIL PRs, not in RULES.md yet), the COV-REQ and COV-BP errors of check_ids (no story exists before step 3), and all answered questions as decisions.
 

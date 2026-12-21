@@ -2,7 +2,7 @@
 
 Reviewer: one fresh agent, this lens only. Read only the files named in the brief. The writer's reasoning was not available.
 
-Files read: STANDARDS.md, SAT.md, RULES.md, DECISIONS.md, adr/ (empty, no ADR exists), 01-requirements/REQUIREMENTS.md, 01-requirements/QUESTIONS.md, every file in dictation/ (19 and 20 Dec 2026). No law or guideline text was named as a source, so no {LAW} input was read. Questions Q1 to Q24 and O1, O2 are open with a proposed answer; they are not reported again, only where a gap sits outside what they ask.
+Files read: STANDARDS.md, SAT.md, RULES.md, DECISIONS.md, adr/ (empty, no ADR exists), 01-requirements/REQUIREMENTS.md, 01-requirements/QUESTIONS.md, every file in inputs/dictation/ (19 and 20 Dec 2026). No law or guideline text was named as a source, so no {LAW} input was read. Questions Q1 to Q24 and O1, O2 are open with a proposed answer; they are not reported again, only where a gap sits outside what they ask.
 
 | Id | Severity | Step and id | Quote | Problem | Proposed fix |
 |---|---|---|---|---|---|

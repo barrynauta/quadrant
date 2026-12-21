@@ -48,7 +48,7 @@ dod:
   - {id: no_loss, item: "Nothing is lost: the markdown round trip keeps unknown lines, both backends pass the shared contract suite (NAT-16, STD-05, D34)", check: criteria}
   - {id: kb_writes, item: "The app never writes a KB board file itself, only through the CLI or the KB's own write tools (D35)", check: none}
   - {id: time, item: "Time logic is right with a fake clock: overdue at midnight, slots, breaks, the horizon (STD-07, D39)", check: criteria}
-  - {id: test_quality, item: "Line coverage and mutation score at least 80 % on the core logic; mutation is not measured until a Swift tool is confirmed in step 2 (STD-14)", check: coverage}
+  - {id: test_quality, item: "Line coverage and mutation score at least 80 % on the core logic; mutation is not measured until a Swift tool is confirmed in the phase 0 spike of the build (A4, STD-14)", check: coverage}
   - {id: security, item: "No critical or high security finding; secrets only in the Keychain; task contents never logged (STD-09)", check: security}
   - {id: stack, item: "Swift 6 with complete concurrency checking, Apple frameworks first, macOS 27 minimum (STD-11, STD-13, STD-15)", check: stack}
   - {id: ux, item: "Every screen passes its UX review criterion, with VoiceOver labels and dark mode (STD-01, STD-02, STD-08)", check: person, who: Barry}

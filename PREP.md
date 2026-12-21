@@ -4,8 +4,8 @@ Prepared 19 Dec 2026 by Claude Code. Two of Barry's to-dos meet here: the SAIL e
 
 ## Ready
 
-- `dictation/`: the 13 phone notes of 19 Dec (requirements draft US-01 to US-20, addenda US-21 to US-26, decisions, data model, test strategy, migration brief).
-- `dictation/`: addendum of 20 Dec, CLI front end (US-27) on the same core; ties in with gap E3.
+- `inputs/dictation/`: the 13 phone notes of 19 Dec (requirements draft US-01 to US-20, addenda US-21 to US-26, decisions, data model, test strategy, migration brief).
+- `inputs/dictation/`: addendum of 20 Dec, CLI front end (US-27) on the same core; ties in with gap E3.
 - `DECISIONS.md`: D1 to D14, your decisions of 19 Dec, with the steps each one reaches.
 - `STANDARDS.md`: a proposed baseline for a native macOS app (13 rows, all `proposed`).
 - `lifecycle.yaml`: ids FOC-R (requirements), FLOW (user flows instead of business processes), AD (architecture decisions), I (interfaces), US (stories, one file each).
@@ -24,7 +24,7 @@ Prepared 19 Dec 2026 by Claude Code. Two of Barry's to-dos meet here: the SAIL e
 
 ## The evening, step by step (spec-lifecycle skill, `~/src/spec-factory/skills/spec-lifecycle/SKILL.md`)
 
-1. **Step 1 Requirements.** Writer agent from `dictation/`; checks; two reviewers (consistency, testability); verifier; you answer the questions; carrier.
+1. **Step 1 Requirements.** Writer agent from `inputs/dictation/`; checks; two reviewers (consistency, testability); verifier; you answer the questions; carrier.
 2. **Step 2 Architecture.** Data model, storage interface (the seam the tests use), Claude Code handoff through Warp (D9), iCloud for app state (D1), clock interface (STD-07). Same loop.
 3. **Step 3 Stories and criteria.** US-01 to US-26 with Given/When/Then; the AI adds corner cases (fake clock, overlaps, sleep and wake).
 4. **Step 4 UX and UI.** Screens, texts, states; no copy of the current Focus Board (D14).

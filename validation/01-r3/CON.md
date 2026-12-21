@@ -2,7 +2,7 @@
 
 Reviewer: one fresh agent, this lens only. Read only the files named in the brief. The writer's reasoning was not available.
 
-Files read: README.md, LOGBOOK.md, JOURNAL.md, DECISIONS.md, STANDARDS.md, lifecycle.yaml, SAT.md, 01-requirements/REQUIREMENTS.md, 01-requirements/QUESTIONS.md, counts.py and check_ids.py output. Scope: the timer is Stint (D42) and the board setting (D43, FOC-R98). Round 3 is short; dictation/ and validation rounds 1 and 2 were not read.
+Files read: README.md, LOGBOOK.md, JOURNAL.md, DECISIONS.md, STANDARDS.md, lifecycle.yaml, SAT.md, 01-requirements/REQUIREMENTS.md, 01-requirements/QUESTIONS.md, counts.py and check_ids.py output. Scope: the timer is Stint (D42) and the board setting (D43, FOC-R98). Round 3 is short; inputs/dictation/ and validation rounds 1 and 2 were not read.
 
 | Id | Severity | Step and id | Quote | Problem | Proposed fix |
 |---|---|---|---|---|---|

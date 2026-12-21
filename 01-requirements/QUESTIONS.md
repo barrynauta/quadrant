@@ -35,7 +35,7 @@ All questions are answered (21 Dec 2026): Q1 to Q24 and V1 to V27 by Barry (as p
 
 | # | Question | Owner (role) | Default in the step until answered | From |
 |---|---|---|---|---|
-| O1 | Does an App Group work for the macOS widget when the app is signed with a free personal team? Checked at the start of step 2 (D36). | Barry (architect), step 2 | The widget is specified as in FOC-R55; if the check fails, a proposed ADR moves the widget out of v2. | D36, FLOW.10 |
+| O1 | Does an App Group work for the macOS widget when the app is signed with a free personal team? Checked in the phase 0 spike of the build (A4 of step 2, D36). | Barry (architect), step 2 | The widget is specified as in FOC-R55; if the check fails, a proposed ADR moves the widget out of v2. | D36, FLOW.10 |
 | O2 | The iOS widget may need a manual refresh, and the phone side must return the new fields (id, due, duration) after the migration. | Barry (owner of the phone side) | Outside the factory; no requirement in this step. | D30, DECISIONS.md still open |
 
 Approver cell: empty or "proposed" while open; "<date>: accepted as proposed", "<date>: yes", or "<date>: changed to ..." once decided.

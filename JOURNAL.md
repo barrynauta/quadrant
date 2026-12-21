@@ -5,11 +5,11 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 ## Prepared (2026-12-19)
 
 - Process folder set up from the spec-lifecycle templates (engine ~/src/spec-factory). Local git only, no remote.
-- Dictation: the 13 phone notes of 19 Dec 2026 copied into `dictation/` (originals stay in the KB inbox).
+- Dictation: the 13 phone notes of 19 Dec 2026 copied into `inputs/dictation/` (originals stay in the KB inbox).
 - DECISIONS.md: D1 to D14 from the dictation, taken by Barry before step 1.
 - STANDARDS.md: a proposed baseline for a native macOS app; every row `proposed` until Barry approves it.
 - Nothing written in steps 1 to 4 yet; no agent has run.
-- 20 Dec 2026: carried the two calendar inclusion notes of 20 Dec (requirement change and its default) into `dictation/` and DECISIONS.md as D32.
+- 20 Dec 2026: carried the two calendar inclusion notes of 20 Dec (requirement change and its default) into `inputs/dictation/` and DECISIONS.md as D32.
 - 21 Dec 2026: D33 (macOS 27.0, test quality 80 % coverage and 80 % mutation on the core logic, traced and reviewed tests); STD-14 and STD-15 approved; default backend and backup added to the open list.
 - 21 Dec 2026: Barry approved STD-01 to STD-13 as proposed.
 - 21 Dec 2026: D34, one storage backend at a time: KB boards for Barry, iCloud Drive folder as the alternative for other users.
@@ -46,7 +46,7 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Carried: V22 to V27 ("all as proposed, carry them"), V28 (answered by D41), the plain corrections K7 to K32 and the reconciled K37 to K43 of validation round 2 (approved as a group, VERIFIED.md, Approval), and decision D42 (the timer is the separate app Stint). Rule from Barry: no stale decisions, so every column of a changed row and every place that repeated an old decision was rewritten.
 - Step 1, 01-requirements/REQUIREMENTS.md: rows changed FOC-R02 to R05, R07, R09, R10, R12, R13, R15 to R18, R20, R21, R23, R25, R27, R30 to R35, R37, R40, R42, R44 to R51, R53, R55 to R59, R61 to R63, R67, R71, R73 to R75, R77, R79 to R83, R85, R86, R89, R91, R92; FLOW.01, FLOW.02, FLOW.04, FLOW.05, FLOW.09 to FLOW.12; intro, section 2 (scope), section 3 (new actor Stint), section 7 (known limits) and section 8. New ids at the end: FOC-R93 (shared app state), R94 (field types and lengths), R95 (notices that need Barry, unsaved edits), R96 (take a task off the day), R97 (Quadrant and Stint). Section 4.9 is now "Focus timer (Stint)".
 - The timer (D42): Quadrant plans when a slot starts and how long focus and break are, and asks Stint to start, stop, pause or resume; it shows the running timer from Stint's status. Stint runs the timer, shows the tomato and the time left, sends the start, break and end notifications and refuses a second start. Rewritten in that sense: FOC-R13, R44 to R51, R55, R57, R59, R63, R71, R74, R79, R80, R85, R91, FLOW.05, FLOW.09, scope, actors, purpose. Stint is a dependency (FOC-R79, R97): if it is not installed Quadrant shows one line and the rest works. No URL or file format is named; that is Stint's contract, step 2.
-- Reading kept: D42 lets Quadrant ask Stint to pause and resume; this supersedes "no pause in v2" of V6 (D42 is later). What a pause does to the slot end is left to step 2 in FOC-R91. The stories US-03, US-17 and US-18 in `dictation/` are not changed here (step 3 writes them for the Stint split).
+- Reading kept: D42 lets Quadrant ask Stint to pause and resume; this supersedes "no pause in v2" of V6 (D42 is later). What a pause does to the slot end is left to step 2 in FOC-R91. The stories US-03, US-17 and US-18 in `inputs/dictation/` are not changed here (step 3 writes them for the Stint split).
 - DECISIONS.md: D1, D2, D4, D7, D13, D19, D23, D28, D29, D36, D40 rewritten to their current state (each ends "Updated 21 Dec 2026"), D12 Carried cell set (K43), intro line brought up to date. D42 stays as Barry wrote it. The Carried column stays empty for the others: steps 2 to 4 are not started.
 - STANDARDS.md: intro (approved, D1 to D42), STD-04 (day plan, Stint), STD-08 (system text size where macOS offers it). lifecycle.yaml: story and interface comments (K43). README.md: counts, status line. 01-requirements/QUESTIONS.md: top line, the doubled "|" before the Approver cell of V22 to V27 removed (cell text unchanged), Affects of Q10, Q12, Q14 to Q16, V6, V16 completed, O2 "duration" (K15).
 - Left for step 2 and step 4 (not written into step 1; named in the rows as "step 2" or "step 4" and in section 7): the list under "For step 2" and "For step 4" of validation/01-r2/VERIFIED.md, K33 to K36 included, plus the Stint contract (how Quadrant asks, reads the status, passes a changed end, what a pause does to the slot).
@@ -79,3 +79,34 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 ## Step 1: round 5 (2026-12-21)
 
 - One lens (REQ) on the round 4 carry: 0 high or medium findings, 2 minor wording points (FOC-R59 exit status, FOC-R85 wording), carried as plain corrections. The stop condition of D37 is met for step 1. No new questions.
+
+## Step 1: after approval (2026-12-21)
+
+- The dictation folder moved to `inputs/dictation/` (Barry), next to `inputs/LANDSCAPE.md`; paths updated.
+- A blind second opinion on the requirements by DeepSeek V4 Pro (inputs/second-opinion-step1-deepseek.md). D44 (Barry): iCloud backend after the KB backend, 500 tasks per board (FOC-R69, R72, R73, R77), widget conditional. Step 1 approval re-recorded (Barry asked for it).
+
+- 21 Dec 2026: a blind second opinion on the architecture draft by Kimi K2.7 Code (inputs/second-opinion-step2-kimi.md). Barry kept A1 (app outside the sandbox) after its challenge. Two findings fixed in ARCHITECTURE.md: the widget timeline reload after each widget.json write (AD-35), and conflict copies decided by NSFileVersion, a name match asked once (AD-14).
+
+## Step 2: validation round 1 carried (2026-12-21)
+
+- Carried: A1 to A5 (Barry: "all five as proposed"; A1 kept after the challenge of inputs/second-opinion-step2-kimi.md), V1 to V5 (Barry: "Yes, as proposed"), and the 31 plain corrections of validation/02-r1/VERIFIED.md, approved as a group. All 36 clusters K1 to K36 are in the files. New decisions: D45 (A1 to A5 and V1 to V5, pointing to the AD ids), D46 (V2: Focus Board stops writing the KB boards before the D4 migration). No stale decisions: D4, D9, D28, D33, D35, D36 rewritten to what holds now; STD-04, STD-14 and the `test_quality` DoD item follow A4 (mutation tool and App Group check in the phase 0 spike of the build).
+- Step 2, 02-architecture/ARCHITECTURE.md: header, sections 1, 2 (new part QuadrantSystem; stand-ins as executables), 2.1, 3.4, 3.5, 4.1, 4.2, 4.4, 4.5, 4.7, 4.10, 4.11, 5.1 to 5.7, 5.9, 5.10, 6.1, 6.5, 6.9, 6.10, 6.12, 7 (FOC-R74, R75, R77, R80), 8 (AD-02, AD-05, AD-06, AD-07, AD-09, AD-16, AD-19, AD-24, AD-28, AD-30, AD-31, AD-35, AD-41, AD-45), 9, 10 (FOC-R06, R20, R64, R74, R86), 12; new sections 13 (for the build) and 14 (for step 4). No new AD or interface ids. ADR-001 moved to `adr/` (lifecycle `adr_folder`), status Accepted, reach claim reworded (6.3, 6.4), approval table with Barry's words. 02-architecture/QUESTIONS.md: O3, O4, summary (Approver column unchanged).
+- Step 1, plain corrections made stale by the answers: FOC-R35, FOC-R79 (app outside the sandbox, ADR-001, widget sandboxed), section 7 (O1 in the spike), section 8, sources line (D1 to D46); 01-requirements/QUESTIONS.md O1 text. Step 1 was approved; its health signal now shows "changed since approval".
+- Other files: DECISIONS.md, README.md (D1 to D46, architecture rows, status), STANDARDS.md, lifecycle.yaml, inputs/LANDSCAPE.md (Open-Meteo, App Group check in the spike), LOGBOOK.md.
+- Not carried: nothing. New questions raised: none.
+- Checks: check_files 0 errors; check_ids only COV-REQ (98) and COV-BP (12 warnings), no story exists until step 3; check_criteria AC-NONE (no stories yet).
+- Counts after carrying (counts.py): 98 requirements, 12 process steps, 45 architecture decisions, 13 interfaces, 0 stories, 0 criteria; 01-requirements/QUESTIONS.md 60 answered, 0 open; 02-architecture/QUESTIONS.md 10 answered, 0 open.
+
+## Step 2: validation round 2 carried (2026-12-21)
+
+- Round 2: 19 findings (ARC 5, SEC 4, CON 10), 0 blockers, 19 kept in 15 clusters (validation/02-r2/VERIFIED.md).
+- Carried: W1 to W3 (Barry: "yes on all three", each proposed answer as written) and the 12 plain corrections K2, K3, K6 to K15, approved as a group. No stale decisions: D45 rewritten to what holds now (W1 to W3, step 2 V ids as 2-V1 to 2-V5), D1 and D22 point to the build order of 2.1, D36 and D46 use 2-V ids. No new D rows.
+- Step 2, 02-architecture/ARCHITECTURE.md: header, 2.1 phase 0, 3.2 (notice kinds), 4.2, 4.7, 5.1 (W1 compare, contract cases), 5.2 (`--expect` without `add`, base without `--expect`, best effort ids on read, calendar not determined, exit 3), 5.4, 5.5 (process group, retry), 5.7 (marker path as an argument, tab title check, template without State, LF only cleaning), 6.5, 6.9, 6.10, 6.12, AD-05, AD-07, AD-30, section 9 (W2 and W3 limits), 10 (FOC-R86), 13. No new AD or interface ids. 02-architecture/QUESTIONS.md: id letters line, "Updated" notes in the Question or Finding cells of A1, A5, V1, V3, V4, summary (Approver column unchanged). ADR-001: W2 known limit in 6.3, approval row; status stays Accepted.
+- Other files: DECISIONS.md (D1, D22, D36, D45, D46; Carried filled for D4, D15, D21, D25, D30 and D24 after checking the step text), STANDARDS.md (STD-11 app state), README.md, LOGBOOK.md. inputs/LANDSCAPE.md holds no step 2 V id, so it is unchanged.
+- Step 1: no text changed; FOC-R86 already says a retry never creates a second task, and W1 does not contradict it. Its approval stands.
+- Not carried: nothing. New questions raised: none.
+- Checks: check_files 0 errors; check_ids only COV-REQ (98) and COV-BP (12 warnings), no story exists until step 3; check_criteria AC-NONE (no stories yet); health: step 2 form pass. All were there before.
+- Counts after carrying (counts.py): 98 requirements, 12 process steps, 45 architecture decisions, 13 interfaces, 0 stories, 0 criteria; 01-requirements/QUESTIONS.md 60 answered, 0 open; 02-architecture/QUESTIONS.md 10 answered, 0 open (counts.py does not count the W rows; W1 to W3 are answered).
+- Stop condition (D37) not met: round 2 had 4 major findings; a further round is due.
+
+- Final check (02-r3, one architecture reviewer): 2 major, both fixed by hand as plain corrections of answered questions: the ready marker path is shell single-quoted before YAML escaping, since Warp types the command into a shell (V1); the W1 retry rule is "applying the change changes nothing", covering move by id, additive edits counted as applied when their text is already the last entry, and complete or restore with a base. Engine gap noted: counts.py does not count W questions.

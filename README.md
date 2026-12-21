@@ -33,23 +33,25 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | What | Where |
 |---|---|
 | Requirements (98) and user flows (12) | [01-requirements/REQUIREMENTS.md](01-requirements/REQUIREMENTS.md) |
-| Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md) |
-| Decisions (D1 to D43) | [DECISIONS.md](DECISIONS.md) |
+| Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md), [02-architecture/QUESTIONS.md](02-architecture/QUESTIONS.md) |
+| Architecture | [02-architecture/ARCHITECTURE.md](02-architecture/ARCHITECTURE.md) |
+| Architecture decision records | [adr/](adr/) (ADR-001: the app runs outside the sandbox, accepted) |
+| Decisions (D1 to D46) | [DECISIONS.md](DECISIONS.md) |
 | Baseline standards (STD-01 to STD-15) | [STANDARDS.md](STANDARDS.md) |
 | Definition of Done (13 items) | `dod` in [lifecycle.yaml](lifecycle.yaml), summary below |
-| User stories and acceptance criteria | first draft (US-01 to US-28) in [dictation/](dictation/); the specified stories with Gherkin scenarios come in step 3 |
+| User stories and acceptance criteria | first draft (US-01 to US-28) in [inputs/dictation/](inputs/dictation/); the specified stories with Gherkin scenarios come in step 3 |
 | Review rounds and verified findings | [validation/](validation/) |
 | Rules from the Personal App SAT | [RULES.md](RULES.md), [SAT.md](SAT.md) |
 | What happened, step by step | [LOGBOOK.md](LOGBOOK.md) (summary), [JOURNAL.md](JOURNAL.md) (detail) |
-| The notes I dictated on my phone | [dictation/](dictation/) |
+| The notes I dictated on my phone | [inputs/dictation/](inputs/dictation/) |
 
 ## Status
 
 | Step | Status |
 |---|---|
 | Baseline (STANDARDS.md) | approved, 21 Dec 2026 |
-| 1 Requirements | four review rounds carried; timer requirements rewritten for Stint (D42), the board setting added (D43, FOC-R98), both checked in rounds 3 and 4; a short round 5 confirms round 4; not yet approved |
-| 2 Architecture | not started |
+| 1 Requirements | approved 21 Dec 2026 after five review rounds (98 requirements, 12 user flows, 60 questions answered) |
+| 2 Architecture | in progress: drafted, validation rounds 1 and 2 carried 21 Dec 2026 (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); a further round is due (D37) |
 | 3 Stories and criteria (with Gherkin) | not started |
 | 4 UX and UI | not started |
 | 5 to 7 Build | not started; no build until the specifications are complete |
