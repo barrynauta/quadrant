@@ -1,0 +1,76 @@
+# Generated from US-35.md by gherkin.py. Do not edit: change the story and run gherkin.py again.
+@US-35 @P1
+Feature: US-35 [Core] Use my knowledge base boards as the backend
+  As a Quadrant user,
+  I want my knowledge base boards to be where my tasks live, with every write going through my knowledge base's own tools,
+  so that my existing boards stay the one place for my tasks.
+
+  @AC_US-35_AC1 @main @FOC-R34 @FOC-R79 @D35 @I5 @AD-07 @I1 @add
+  Scenario: US-35 AC1 (main)
+    Given the backend is a test KB with the board "Errands" and the KB write stand-in
+    And the hash of the file of "Errands" is noted before the stand-in runs
+    When I run `focus add "Test task" --id 7f3k9x2m4q --board Errands`
+    Then the KB write stand-in receives one request with `version` 1, `op` add, `board` Errands, `id` 7f3k9x2m4q and the title "Test task"
+    And no file of the test KB was written by `focus` itself
+    And the command exits 0
+
+  @AC_US-35_AC2 @main @FOC-R32 @I1 @boards
+  Scenario: US-35 AC2 (main)
+    Given a test KB whose `boards.json` lists "Errands" and "Garden", and whose folder also holds `Notes.md`
+    When I run `focus boards`
+    Then only "Errands" and "Garden" are listed
+
+  @AC_US-35_AC3 @main @FOC-R32 @AD-04 @I3
+  Scenario: US-35 AC3 (main)
+    Given the board "Errands" holds the version 0 line `- [ ] Call the plumber (added 2026-12-01 via phone) #urgent (due 2026-12-30)`
+    When I run `focus list --board Errands --json`
+    Then the task has the title "Call the plumber", `quadrant` `#urgent`, `due` 2026-12-30 and `added` 2026-12-01
+
+  @AC_US-35_AC4 @main @FOC-R32 @FOC-R23 @AD-13 @I3
+  Scenario: US-35 AC4 (main)
+    Given the clock reads 2026-12-21 08:00 in time zone Europe/Brussels
+    And the done file of "Errands" holds the version 0 line `- [x] Renew the library card (done 7 Dec 2026)`
+    When I run `focus completed --json`
+    Then the task is listed as done with `completedAt` 2026-12-21T08:00+01:00
+
+  @AC_US-35_AC5 @main @FOC-R34 @I5 @I2
+  Scenario: US-35 AC5 (main)
+    Given the KB write stand-in answers an `add` with `gate` changed and a title in which a key was replaced by `[REDACTED:key]`
+    When I run `focus add "Store the key abc" --json`
+    Then the command exits 0
+    And the JSON carries `gate` changed and the title as the stand-in stored it
+    And `notices` holds one notice of kind `gateChanged`
+
+  @AC_US-35_AC6 @main @FOC-R34 @FOC-R86 @I5
+  Scenario: US-35 AC6 (main)
+    Given the KB write stand-in answers every request with exit 6
+    When I run `focus add "Store the key abc"`
+    Then the command exits 6
+    And the board file is unchanged
+    And the KB write stand-in received exactly one request
+
+  @AC_US-35_AC7 @corner @FOC-R34 @I5 @I2
+  Scenario: US-35 AC7 (corner)
+    Given the KB write stand-in answers with exit 2 for task X
+    When I run `focus edit <id of X> --title "New title"`
+    Then the command exits 2 with one line on stderr
+
+  @AC_US-35_AC8 @corner @FOC-R76 @D36
+  Scenario: US-35 AC8 (corner)
+    Given a test KB under git with one commit that holds the board "Errands" with 3 tasks
+    And the board file is then overwritten with an empty file
+    When the file is restored with `git checkout` of the last commit
+    Then `focus list --board Errands` lists the same 3 tasks with the same ids
+
+  @AC_US-35_AC9 @corner @FOC-R79 @AD-07 @D45 @C7
+  Scenario: US-35 AC9 (corner)
+    Given `kbWriteCommand` in `settings.json` points to a file that others may write
+    When I run `focus add "Buy milk"`
+    Then the command exits 5 with an error class that names the setting `kbWriteCommand`
+    And the file is not run
+
+  @AC_US-35_AC10 @corner @FOC-R79 @D45 @I2
+  Scenario: US-35 AC10 (corner)
+    Given a backend is set
+    When I read `focus --help` and the help of every command
+    Then no command or option sets `kbWriteCommand` or the Stint command
