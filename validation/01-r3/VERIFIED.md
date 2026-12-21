@@ -55,3 +55,7 @@ Stint's contract and the how. Any item that changes what Barry sees comes back a
 ## Approval
 
 Plain corrections K1 to K5 and K11 to K13, and the plain parts of K7 and K10, are carried as a group after the approver accepts the round.
+
+## Approval
+
+2026-12-21: Barry answered V29 to V33 and approved the plain corrections of this round as a group: "all as proposed".
