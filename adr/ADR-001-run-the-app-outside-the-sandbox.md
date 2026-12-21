@@ -68,6 +68,7 @@ It meets every capability with no extra process. Option B adds a process and a c
 
 - The app keeps the rule's intent by design: it reads the folder Barry picked and writes it only in the folder backend; it reads and writes its own state folder (with `handoff/`); it writes Warp's launch configuration file; it reads Stint's status folder. It starts only `focus`, `stint` and Warp (FOC-R79). The limit is kept by code and by a test that checks every file write of the app.
 - macOS asks for the Accessibility permission at the first handoff; with stable local signing (AD-45) it survives rebuilds.
+- Known limit (W2): a program running as Barry can redirect the Stint and KB write commands, by editing `settings.json` or the target file, and the app then runs it with its Calendar, Photos and Accessibility permissions. The path checks (absolute, a regular file owned by Barry, not writable by others, set from the app only, `focus` refuses to change them) catch mistakes, not such a program. On a one-user Mac it can already edit shell start files, launch agents and the files themselves. No Keychain or hash binding: it would cost a re-approval at each edit of Barry's own KB script and still not stop a same-user program. The decision stands.
 
 ### 6.4 Change to the baseline
 
@@ -87,3 +88,4 @@ Stint (D42): its CLI and status file are read by the app. The KB's own write too
 |---|---|---|
 | owner of the baseline entry | Barry: "all five as proposed" (answer to A1 to A5, 02-architecture/QUESTIONS.md) | 2026-12-21 |
 | architect | Barry: "all five as proposed"; he kept A1 after the challenge of the blind second opinion (inputs/second-opinion-step2-kimi.md) | 2026-12-21 |
+| architect | Barry: "yes on all three" (answer to W1 to W3; W2 records the known limit of 6.3) | 2026-12-21 |

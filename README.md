@@ -51,7 +51,7 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 |---|---|
 | Baseline (STANDARDS.md) | approved, 21 Dec 2026 |
 | 1 Requirements | approved 21 Dec 2026 after five review rounds (98 requirements, 12 user flows, 60 questions answered) |
-| 2 Architecture | in progress: drafted, validation round 1 carried 21 Dec 2026 (A1 to A5 and V1 to V5 answered, ADR-001 accepted) |
+| 2 Architecture | in progress: drafted, validation rounds 1 and 2 carried 21 Dec 2026 (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); a further round is due (D37) |
 | 3 Stories and criteria (with Gherkin) | not started |
 | 4 UX and UI | not started |
 | 5 to 7 Build | not started; no build until the specifications are complete |

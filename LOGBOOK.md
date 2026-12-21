@@ -48,6 +48,8 @@ The steps and their outcomes, in short. The detail is in [JOURNAL.md](JOURNAL.md
 
 **Round 1.** Seven lenses, 79 findings, 78 kept in 36 points (2 blockers). Five questions (V1 to V5), answered as proposed: the handoff marker proves Claude Code runs; Focus Board stops writing the KB boards before the migration (D46); where the app and `focus` live; time limits on KB writes; a quiet notification when a timer cannot start. The 31 plain corrections are carried.
 
+**Round 2.** Three lenses, 19 findings, 0 blockers, all kept in 15 points (4 major). Three questions (W1 to W3), yes on all three: a retry that finds its own change already stored succeeds; programs running as me can redirect the two command paths, a known limit; the handoff checks the Warp tab title if Warp exposes it. The 12 plain corrections are carried. Not yet at the stop rule: one more round.
+
 ## What the numbers mean (21 Dec 2026)
 
 - Rounds 1 and 2 were full rounds: eight reviewers over all requirements, 135 and 139 findings. That is where the hardening happened: 45 questions for me and about 60 plain corrections.

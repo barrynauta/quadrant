@@ -96,3 +96,16 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Not carried: nothing. New questions raised: none.
 - Checks: check_files 0 errors; check_ids only COV-REQ (98) and COV-BP (12 warnings), no story exists until step 3; check_criteria AC-NONE (no stories yet).
 - Counts after carrying (counts.py): 98 requirements, 12 process steps, 45 architecture decisions, 13 interfaces, 0 stories, 0 criteria; 01-requirements/QUESTIONS.md 60 answered, 0 open; 02-architecture/QUESTIONS.md 10 answered, 0 open.
+
+## Step 2: validation round 2 carried (2026-12-21)
+
+- Round 2: 19 findings (ARC 5, SEC 4, CON 10), 0 blockers, 19 kept in 15 clusters (validation/02-r2/VERIFIED.md).
+- Carried: W1 to W3 (Barry: "yes on all three", each proposed answer as written) and the 12 plain corrections K2, K3, K6 to K15, approved as a group. No stale decisions: D45 rewritten to what holds now (W1 to W3, step 2 V ids as 2-V1 to 2-V5), D1 and D22 point to the build order of 2.1, D36 and D46 use 2-V ids. No new D rows.
+- Step 2, 02-architecture/ARCHITECTURE.md: header, 2.1 phase 0, 3.2 (notice kinds), 4.2, 4.7, 5.1 (W1 compare, contract cases), 5.2 (`--expect` without `add`, base without `--expect`, best effort ids on read, calendar not determined, exit 3), 5.4, 5.5 (process group, retry), 5.7 (marker path as an argument, tab title check, template without State, LF only cleaning), 6.5, 6.9, 6.10, 6.12, AD-05, AD-07, AD-30, section 9 (W2 and W3 limits), 10 (FOC-R86), 13. No new AD or interface ids. 02-architecture/QUESTIONS.md: id letters line, "Updated" notes in the Question or Finding cells of A1, A5, V1, V3, V4, summary (Approver column unchanged). ADR-001: W2 known limit in 6.3, approval row; status stays Accepted.
+- Other files: DECISIONS.md (D1, D22, D36, D45, D46; Carried filled for D4, D15, D21, D25, D30 and D24 after checking the step text), STANDARDS.md (STD-11 app state), README.md, LOGBOOK.md. inputs/LANDSCAPE.md holds no step 2 V id, so it is unchanged.
+- Step 1: no text changed; FOC-R86 already says a retry never creates a second task, and W1 does not contradict it. Its approval stands.
+- Not carried: nothing. New questions raised: none.
+- Checks: check_files 0 errors; check_ids only COV-REQ (98) and COV-BP (12 warnings), no story exists until step 3; check_criteria AC-NONE (no stories yet); health: step 2 form pass. All were there before.
+- Counts after carrying (counts.py): 98 requirements, 12 process steps, 45 architecture decisions, 13 interfaces, 0 stories, 0 criteria; 01-requirements/QUESTIONS.md 60 answered, 0 open; 02-architecture/QUESTIONS.md 10 answered, 0 open (counts.py does not count the W rows; W1 to W3 are answered).
+- Stop condition (D37) not met: round 2 had 4 major findings; a further round is due.
+
