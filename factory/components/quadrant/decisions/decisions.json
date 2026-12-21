@@ -1,0 +1,384 @@
+[
+ {
+  "id": "FD1",
+  "topic": "Order of the CLI checks when several errors apply",
+  "closes": [
+   "F-001"
+  ],
+  "decision": "Every `focus` command runs its checks in this fixed order and stops at the first failure, with one error line and nothing written (OWT-A10): (1) help and version: `-h`, `--help` or `--version` anywhere print help or the version and exit 0, whatever else is on the line; (2) usage, exit 1: unknown command or option, a missing or extra argument, a value outside its grammar (`--id ABC`, `--duration 90x`, a bad `--within`, a bad date), `--within` on `day` or `completed`, `--description -` from a terminal; this needs no backend and reads no file; (3) backend not set, exit 8 `notConfigured`, for every command except those COMMANDS 0 lists as working without a backend; (4) reading what the command needs: settings, `boards.json`, the board and done files; a read failure here is exit 5 (`folderGone`, `unreadable`, `notDownloaded`, `boardsListUnreadable`, `newerVersion`); (5) resolving the targets, exit 2: first the task id (`notFound`, `ambiguousId`), then the board (`boardNotFound`, `ambiguousBoard`); (6) field and state rules, exit 4: `invalid` with its field (field limits of AD-19, title first, then the other fields in the order of 0.2), then `noShownBoard`, `notPlanned`, `restoreWindowPassed`, `boardGone`, `notKb`; (7) the write: `--expect` mismatch exit 3 `conflict` (after applying the change, W1), then write failures exit 5 (`commandMissing` for the KB write command, `busy`, `timedOut`, `writeFailed`), then exit 6 `quarantined`; (8) Stint, exit 7, only after the stored change succeeded where the command stores one. So `focus add \"Buy milk\" --id ABC` with no backend exits 1, `focus add <201 characters> --board Nosuch` exits 2, and `focus list --bogus` with no backend exits 1. The error output is the one of COMMANDS 0 and ARCHITECTURE I2 only: plain `focus: <message>` on stderr, or with `--json` one compact JSON error line with `schema` 1 and `error` holding `class`, `message`, `taskId` and the extra fields of 0.2; stdout empty (the `focus start` exception of 2.13 stays).",
+  "options": [
+   "usage first, then backend, then not found, then validation",
+   "backend first (exit 8), then usage, then the rest"
+  ],
+  "basis": "COMMANDS 0 and 0.1 and ARCHITECTURE I2 give one exit code per class but no order. Usage first is what swift-argument-parser does anyway (it parses before any `run`), needs no file access and keeps the usage criteria (US-52/AC9, US-38/AC13, US-16/AC8) independent of the backend; the backend check needs settings only, so it comes before any board read. Not found before validation follows the natural flow (find the thing, then check the change against it) and is simplest to build as one pipeline. Rules OWT-A10 (defined outcome, nothing half done) and OWT-A05 (validate input).",
+  "status": "provisional",
+  "owner_question": "Confirm the order: help, usage (1), backend (8), read failures (5), not found (2), field rules (4), conflict (3), write failures (5, 6), Stint (7).",
+  "affects": [
+   "api",
+   "tests"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD2",
+  "topic": "Medium widget: day entries of a hidden board",
+  "closes": [
+   "F-002"
+  ],
+  "decision": "The widget snapshot (`widget.json`) holds tasks of shown boards only, in every size. Its next day items leave out a scheduled task whose board is hidden (unticked), even when the CLI put it on the day; quick items and calendar events are listed as usual, and the next shown item takes the free place (up to 3, SURFACES W2). The app's day view still shows such an entry with its board name (US-13/AC10, FOC-R98); that exception is for the day view only. One core function builds the widget list as the day view list minus entries of hidden boards, so the two never drift apart in anything else.",
+  "options": [
+   "yes, same as the day view",
+   "no, the widget leaves out entries of hidden boards"
+  ],
+  "basis": "FOC-R55 says the widget 'lists only tasks of shown boards (FOC-R98)', SURFACES section W rules say 'shown boards only (AC8)' for every widget size, and FOC-R98 names the exception for the day view only. No criterion covers the medium widget with such an entry (US-23/AC3 only fixes that the snapshot's items are shown). The literal requirement text wins over the analogy with the day view (source hierarchy: requirements before design).",
+  "status": "provisional",
+  "owner_question": "Confirm that the medium widget leaves out a CLI-planned task of a hidden board, and say whether the small widget, while such a task's timer runs, shows the task title or only the timer.",
+  "affects": [
+   "ui",
+   "data",
+   "tests"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD3",
+  "topic": "Resize of a running slot when the focus end has passed",
+  "closes": [
+   "F-003"
+  ],
+  "decision": "Two situations, two outcomes, both as specified. A running timer (Quadrant started it, Stint shows it) whose slot is resized so that the new focus end (slot end minus break) is past but the slot end is not: one `retime` with `--until` now and `--break-until` the new slot end (US-31/AC8, ARCHITECTURE 3.4 move and resize table). A start with no timer running (late start at wake or launch, or `focus start`) when the focus end has passed: a break-only start until the slot end, no focus time (US-29/AC5, US-17/AC17, ARCHITECTURE 6.4). With contract v1 the late start asks nothing and the entry is missed (C4); the running resize uses stop and start as 5.6 says.",
+  "options": [
+   "break only, until the slot end (as US-29/AC5)",
+   "focus until now, break until the slot end (as US-31/AC8)"
+  ],
+  "basis": "The criteria do not contradict: US-31/AC8 retimes a running timer, US-29/AC5 and US-17/AC17 start one. ARCHITECTURE 3.4 has the row 'Running, new focus end already passed but slot end not: change the end times so focus ends now and the break runs to the slot end'; 6.4 and AD-23 cover the late start.",
+  "status": "follows the specs",
+  "owner_question": "None needed; optionally say in US-31/AC8 that the timer is running, to make the difference visible.",
+  "affects": [
+   "events",
+   "tests"
+  ],
+  "level": "l1",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD4",
+  "topic": "Grace before a running status counts as ended",
+  "closes": [
+   "F-004"
+  ],
+  "decision": "A Stint status `running` counts as ended only when the clock is more than 5 seconds past `ends`: at `ends` plus 5 s exactly it is still running, at `ends` plus 5.001 s and later it is ended. The 5 s is a constant of the Stint adapter, not a setting. The test writer may add a regression scenario at plus 5 s (still running) next to the specified ones at plus 6 s.",
+  "options": [
+   "3 s",
+   "5 s strictly more than (AD-24)"
+  ],
+  "basis": "ARCHITECTURE AD-24: '`running` with `ends` more than 5 s past counts as ended'. US-18/AC11 and US-30/AC8 test 6 s and stay as they are (D38).",
+  "status": "follows the specs",
+  "owner_question": "None needed; optionally add the 5 s boundary to US-18.",
+  "affects": [
+   "tests"
+  ],
+  "level": "story",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD5",
+  "topic": "Manual criterion US-20/AC9",
+  "closes": [
+   "F-005"
+  ],
+  "decision": "US-20/AC9 stays a manual check judged by the user (DoD item ux). The test writer keeps its scenario unchanged, tags it `@manual`, and the run reports it as manual, outside the automated pass count (3-V11); it does not count as an untested criterion.",
+  "options": [
+   "accept as manual",
+   "write an automated oracle"
+  ],
+  "basis": "US-20/AC9 itself states it is manual and outside the automated count (3-V11); D38 forbids dropping a specified scenario; D40 lists the UX item as confirmed by the user.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests"
+  ],
+  "level": "method",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD6",
+  "topic": "Unticked and hidden board are one state",
+  "closes": [
+   "F-006"
+  ],
+  "decision": "A board is either shown or hidden; this is one setting per backend (the hidden board set in `settings.json`). The app's words are ticked and unticked (settings), the CLI's words are `boards show`, `boards hide` and the marker and JSON field `hidden`. In code and tests use shown and hidden; a criterion that says unticked means hidden. Hiding from the CLI and unticking in the app have the same outcome (FOC-R98).",
+  "options": [
+   "one state, two UI words",
+   "two different states"
+  ],
+  "basis": "D43, FOC-R98 ('The CLI can list and change the choice ... with the same outcome as in settings'), ARCHITECTURE 3.1 'Shown board', COMMANDS 0 'Hidden boards can always be named'.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "ui",
+   "api",
+   "tests"
+  ],
+  "level": "glossary",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD7",
+  "topic": "Weather answer size limit",
+  "closes": [
+   "F-007"
+  ],
+  "decision": "An Open-Meteo answer whose body is larger than 256 KB (262,144 bytes) counts as unavailable; a body of exactly 262,144 bytes is read. The reader stops reading after the limit rather than loading the whole body. The same rule applies to the geocoding call. The Wikimedia limit is 10 MB (10,485,760 bytes) by the same rule.",
+  "options": [
+   "name the limit in the criterion",
+   "leave it to ARCHITECTURE 5.9"
+  ],
+  "basis": "ARCHITECTURE 5.9 (Open-Meteo row: 'over 256 KB ... unavailable'; Wikimedia: 'over 10 MB'), AD-44 size caps, NFR-04. US-02/AC15 stays as it is (300 KB).",
+  "status": "follows the specs",
+  "owner_question": "None needed; optionally name 256 KB in the Given of US-02/AC15.",
+  "affects": [
+   "tests"
+  ],
+  "level": "story",
+  "bp_effect": "none"
+ },
+ {
+  "id": "FD8",
+  "topic": "Contract changes made by these decisions",
+  "closes": [],
+  "decision": "The published contract of this component is the CLI (COMMANDS.md, ARCHITECTURE I2) and the files of I3 and I4; there is no OpenAPI or AsyncAPI. Places where the decisions add to it: (a) FD1 fixes the order of the checks, which the contract left open; no new exit code or class. (b) E1 adds test-only environment variables (`QUADRANT_STATE_DIR`, `QUADRANT_NOW`, `QUADRANT_CLOCK`, `QUADRANT_STINT_STATUS`, `QUADRANT_CALENDAR_FIXTURE`, `QUADRANT_PHOTO_FIXTURE`, `QUADRANT_WEATHER_FIXTURE`), read only in debug and test builds and ignored by a release build; no new option, field or text. (c) FD2 narrows the widget snapshot's next day items to shown boards. Nothing else is stricter or wider than the specs. Step 70 treats any other difference as a finding.",
+  "options": [],
+  "basis": "Brief step 30a item 8; COMMANDS 0 ('a build must not invent a text, a field or an exit code'); ARCHITECTURE 6.10 (test injection in debug and test builds only).",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "api",
+   "tests"
+  ],
+  "level": "contract",
+  "bp_effect": "none"
+ },
+ {
+  "id": "E1",
+  "topic": "Test seams: state folder, clock, Stint status, fixed sources",
+  "closes": [],
+  "decision": "Debug and test builds read these environment variables; a release build ignores them (ARCHITECTURE 6.10). `QUADRANT_STATE_DIR`: the state folder root of I4 instead of the App Group or Application Support folder; each scenario gets its own temporary folder with `settings.json` written by the test. `QUADRANT_NOW`: an ISO 8601 date-time with offset; the clock starts there. `QUADRANT_CLOCK`: `fixed` (default when `QUADRANT_NOW` is set; time stands still for the whole process, used by the CLI tests) or `running` (time runs on from `QUADRANT_NOW`, used by app UI tests). `TZ` sets the time zone; tests use `Europe/Brussels` unless a criterion names another. `QUADRANT_STINT_STATUS`: the path of Stint's status file. `QUADRANT_CALENDAR_FIXTURE`: a JSON file of events, or the words `refused` or `notDetermined`; `QUADRANT_PHOTO_FIXTURE`: a folder of images, or `refused` or `empty`; `QUADRANT_WEATHER_FIXTURE`: a file holding the answer body, or `timeout`. The Stint command and the KB write command are the stand-in executables, set by the test as absolute paths in `settings.json` (`stintCommand`, `kbWriteCommand`); the built stand-ins are owned by the user and not writable by others, so they pass the trust checks of 6.5. The CLI under test is `APP_CLI`, the app `APP_BUNDLE` (SAT build profile). No ports: nothing listens on the network.",
+  "options": [
+   "a `--data` option on every command",
+   "environment variables in test builds only"
+  ],
+  "basis": "ARCHITECTURE 6.10 names the injected values but not their names; COMMANDS 0 forbids new options, so environment variables in test builds are the least visible choice. STD-07 (fake clock).",
+  "status": "provisional",
+  "owner_question": "Confirm the variable names, or name others in the build profile.",
+  "affects": [
+   "tests"
+  ],
+  "level": "environment",
+  "bp_effect": "none"
+ },
+ {
+  "id": "E2",
+  "topic": "Stand-ins keep state",
+  "closes": [],
+  "decision": "Both stand-ins are executables of the package and keep state in files, so a criterion that reads again after a change can pass. Stint stand-in: reads its script (`stint-script.json`, a list of outcomes per request: accept, refuse active, refuse other, fail with an exit code, no answer, delay) from the folder `STANDIN_DIR`; appends every request as one JSON line (argv, time by the injected clock) to `stint-requests.jsonl`; on an accepted `start`, `retime` or `stop` it rewrites the status file at `QUADRANT_STINT_STATUS` (state, phase, ends, `ref` or `from` and `started`, contract version) as the real Stint would, so the next status read shows it; it plays contract v1 or v2 as the script says. KB write stand-in: implements I5 on the real board files of the test KB folder (atomic write, board lock with its wait, `--expect` compare, unknown lines kept, `add` with a stored id), applies a fake gate from `kb-script.json` (pass, change the text, quarantine, fail with an error class, delay), and appends each request to `kb-requests.jsonl`. Tests assert on the request logs for 'Stint receives one retime request' and on the files for 'status as read again'.",
+  "options": [
+   "stateless stand-ins with canned answers",
+   "stand-ins that keep state in files"
+  ],
+  "basis": "ARCHITECTURE AD-41, 6.10, 5.5, 5.6; brief item 5 (Off-boarding run 1: stateless stubs left read-again criteria untestable).",
+  "status": "provisional",
+  "owner_question": "Confirm the file names and that `STANDIN_DIR` is passed to the stand-ins through the environment.",
+  "affects": [
+   "tests"
+  ],
+  "level": "environment",
+  "bp_effect": "none"
+ },
+ {
+  "id": "E3",
+  "topic": "Short times for expiry tests",
+  "closes": [],
+  "decision": "Every expiry that the specs measure in clock time is tested with the injected clock, never waited out: the restore window (24 h), the horizon, the stale Stint status (10 min), the widget snapshot age (1 h) and local midnight, the 5 s grace of FD4, quick items after midnight, slot starts and ends, DST and time zone changes. Real waits that a fixed clock cannot shorten use the lowest value the settings allow, written by the test into `settings.json`: lock waits 0.5 s (board lock and `state.lock`), the KB write command limit 1 s, the app's call to `focus` 2 s, the handoff time limit 5 s and settle delay 0 s. The Stint no-answer limit (3 s, AD-24) is a constant and is tested with a stand-in delay of 4 s. The poll fallback (minimum 15 s) is tested in the core with the fake clock; black-box tests rely on file events.",
+  "options": [
+   "wait out real times",
+   "fake clock plus the lowest allowed settings"
+  ],
+  "basis": "STD-07, ARCHITECTURE 6.4, 6.12 ranges, AD-24; brief item 5.",
+  "status": "provisional",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests"
+  ],
+  "level": "environment",
+  "bp_effect": "none"
+ },
+ {
+  "id": "E4",
+  "topic": "Reuse of infrastructure",
+  "closes": [],
+  "decision": "The project names no reuse catalogue (project.yaml has no `reuse_catalogue`), so the products the specs already chose are reused and nothing listed here is built: the data store is the file system, through the KB boards with the KB write command (KB backend) or an iCloud Drive folder with NSFileCoordinator (folder backend); the timer is Stint (D42); the calendar is EventKit (D21); photos are PhotoKit and Wikimedia (D26); weather is Open-Meteo (D25); the handoff uses Warp and Claude Code (D9); argument parsing is swift-argument-parser (STD-11); the widget uses WidgetKit; quality tools are SwiftLint and Muter (AD-42). There is no identity provider, message broker, gateway or database: one user on one Mac, files only (REUSE-03 met by the OS and these products). Built inside the component, as the specs say: the markdown reader and writer, the merge by id and the scheduler on OS timers.",
+  "options": [],
+  "basis": "REUSE-03, REUSE-05; D9, D21, D25, D26, D42; ARCHITECTURE 2, AD-01 to AD-09, AD-42.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests",
+   "data"
+  ],
+  "level": "environment",
+  "bp_effect": "none"
+ },
+ {
+  "id": "E5",
+  "topic": "Fixtures and machine",
+  "closes": [],
+  "decision": "Test data is invented (STD-12, D15): board names and tasks never come from real boards. The full fixture is 10 boards of 500 tasks and one done file of 20,000 tasks (ARCHITECTURE 7); over-limit fixtures add an 11th board, a 501st task and a 20,001st done task. Timing targets are measured on the named Mac (Mac17,6, macOS 27.2) as the 95th percentile of 20 runs (AD-43); other machines report, they do not gate.",
+  "options": [],
+  "basis": "STD-12, D15, D44, ARCHITECTURE 7, AD-43.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests"
+  ],
+  "level": "environment",
+  "bp_effect": "none"
+ },
+ {
+  "id": "Q1",
+  "topic": "Performance efficiency: response time and throughput",
+  "closes": [],
+  "decision": "95th percentile of 20 runs on the named Mac with the full fixture: each CLI command start to exit under 500 ms on the success path (FOC-R73); hotkey to capture box under 1 s, Enter to saved under 2 s (FOC-R67); menu bar click to usable popover under 1 s (FOC-R68); launch to first row under 2 s (FOC-R72); open and sort a 500-task board under 200 ms (FOC-R69); an outside change shown within 2 s (FOC-R70). Throughput (provisional, not in the project NFRs): an agent running CLI commands one after another gets at least 2 commands per second; 5 CLI writers started at once on one board all end with exit 0 or exit 5 `busy` within 3 s each, and no task is lost.",
+  "options": [],
+  "basis": "D28, ARCHITECTURE 7 and AD-43; throughput decided here from the 500 ms target and the 2 s lock wait.",
+  "status": "provisional",
+  "owner_question": "Confirm the throughput target, which the project NFRs do not state.",
+  "affects": [
+   "tests"
+  ],
+  "level": "nfr",
+  "bp_effect": "none"
+ },
+ {
+  "id": "Q2",
+  "topic": "Limits",
+  "closes": [],
+  "decision": "Field limits of AD-19: title one line, 1 to 200 characters; description 4,000 characters; notes 50 of 1,000; links 20 of 2,048 (http or https); subtasks 50 of 200; quick items 50 per day, title 200; a task block at most 16 KB; over a limit: exit 4 `invalid` with the field. Capacity: 10 boards, 500 tasks per board, 20,000 tasks in a done file; beyond: a `capacity` notice, still readable. Inputs from outside: Open-Meteo answer 256 KB, Wikimedia 10 MB (FD7); Stint message 200 characters after cleaning; handoff text 8,000 characters; event log at most 2 MB; `--source` 1 to 32 characters; `--within` 1 to 3650 days; id prefix at least 4 characters. Every limit has a defined outcome, never a crash or a hang (NFR-04).",
+  "options": [],
+  "basis": "ARCHITECTURE AD-19, 5.2, 5.6, 5.7, 5.9, 5.10, 7 (FOC-R77); NFR-04.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests"
+  ],
+  "level": "nfr",
+  "bp_effect": "none"
+ },
+ {
+  "id": "Q3",
+  "topic": "Reliability: availability, recovery and backup",
+  "closes": [],
+  "decision": "No availability target: one user, a local app (D36). KB backend: recovery point at most 1 hour of data (the KB's hourly git commit), recovery time one working day, restore from the KB's git history and from Time Machine for a lost disk (FOC-R76). Folder backend: Time Machine with the folder kept downloaded. The restore is tested from a fixture git repository (step 40); the Time Machine restore is a manual check by the user.",
+  "options": [],
+  "basis": "D36, FOC-R76, ARCHITECTURE 7; NFR-06.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests"
+  ],
+  "level": "nfr",
+  "bp_effect": "none"
+ },
+ {
+  "id": "Q4",
+  "topic": "Reliability: data integrity",
+  "closes": [],
+  "decision": "No task lost through the core and the KB tools when a crash falls between the temporary write and the replace, two writers write at once, the disk is full, or a file changes between read and write (FOC-R75), proven by the contract suite with fault injection through the FileWriter seam; on the KB backend counted as proven only after the I5 conformance suite ran on the real KB write command.",
+  "options": [],
+  "basis": "FOC-R75, ARCHITECTURE 5.5, 6.1, 7; NAT-06, NAT-07.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests"
+  ],
+  "level": "nfr",
+  "bp_effect": "none"
+ },
+ {
+  "id": "Q5",
+  "topic": "Design load and scaling",
+  "closes": [],
+  "decision": "Designed for one user on one Mac: 10 boards of 500 tasks, 20,000 done tasks, a handful of programs (the app, the CLI, Claude Code, a nightly script) writing now and then. No scaling out: state lives only in files (board files, I4 state folder); the CLI holds no state between runs, the app keeps parsed boards in memory. Parsing is linear in lines (6.11).",
+  "options": [],
+  "basis": "D44, FOC-R77, ARCHITECTURE 6.11, 7; NFR-12.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests"
+  ],
+  "level": "nfr",
+  "bp_effect": "none"
+ },
+ {
+  "id": "Q6",
+  "topic": "Maintainability",
+  "closes": [],
+  "decision": "On the QuadrantCore target only: line coverage at least 80 %, mutation score at least 80 % (Muter; if the spike shows it does not work, reported as not measured with the reason, NFR-13), no HIGH SwiftLint findings, cyclomatic complexity at most 10 per function, strict concurrency checks pass (Swift 6 language mode). Every test names the criterion it proves.",
+  "options": [],
+  "basis": "D33, FOC-R80, AD-42; NFR-09.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests"
+  ],
+  "level": "nfr",
+  "bp_effect": "none"
+ },
+ {
+  "id": "Q7",
+  "topic": "Idle cost",
+  "closes": [],
+  "decision": "At rest, popover closed, watcher on, full fixture, over 10 minutes: CPU under 0.2 % of one core (1.2 s CPU time), physical footprint under 120 MB; while a timer runs: CPU under 0.5 % and under 2 wake-ups per second.",
+  "options": [],
+  "basis": "FOC-R74, D45 (A3), NAT-12.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests"
+  ],
+  "level": "nfr",
+  "bp_effect": "none"
+ },
+ {
+  "id": "Q8",
+  "topic": "Time correctness",
+  "closes": [],
+  "decision": "Shown time left within 1 s of Stint's `ends`; overdue by local calendar day; slots and timers right after sleep, wake, restart, a time zone change and DST, proven with the fake clock.",
+  "options": [],
+  "basis": "FOC-R71, D28, AD-22, NAT-09.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests"
+  ],
+  "level": "nfr",
+  "bp_effect": "none"
+ },
+ {
+  "id": "Q9",
+  "topic": "Offline, compatibility and privacy",
+  "closes": [],
+  "decision": "Every view and command works with the network off (weather and photo fall back as 5.9 says). Minimum macOS 27.0, local signing. Only the hosts of 5.9 are called, with a location rounded to one decimal; a test records every network call.",
+  "options": [],
+  "basis": "FOC-R78, FOC-R79, FOC-R81, D33, D36.",
+  "status": "follows the specs",
+  "owner_question": "None needed.",
+  "affects": [
+   "tests"
+  ],
+  "level": "nfr",
+  "bp_effect": "none"
+ }
+]

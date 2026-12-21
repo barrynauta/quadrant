@@ -11,7 +11,7 @@ Prepared 21 Dec 2026 (session 8be79675), from main after the step 4 approval (PR
 | Stories and criteria | 53 stories, 674 criteria (372 main, 302 corner), 53 feature files (after the full validation full-r1) |
 | Story markup | `gherkin.py --check` and `check_criteria.py`: 0 errors, 0 warnings |
 | Scripted checks (12a, 20a) | 0 extraction issues, 0 spec feedback findings |
-| Gate (step 30) | NOT passed: no decisions yet; AI risk confirmed (minimal, level 1, personal account exception) |
+| Gate (step 30) | PASSED on 21 Dec 2026: 22 decisions (16 follow the specs, 6 provisional), 0 blockers; waits for the operator's decision |
 
 ## What the operator decides next
 
