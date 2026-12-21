@@ -1,0 +1,26 @@
+{
+  "entries" : [
+    {
+      "arm" : "unarmed",
+      "armedAt" : null,
+      "boardId" : "Inbox",
+      "date" : "2026-12-22",
+      "done" : true,
+      "entryId" : "e1",
+      "kind" : "task",
+      "lengthMinutes" : 30,
+      "startMinute" : 1380,
+      "taskId" : "s1m2k3t4e5",
+      "timer" : null,
+      "title" : "Smoke test task"
+    }
+  ],
+  "failedLogAppends" : 0,
+  "firstSeen" : {
+
+  },
+  "moveJournal" : [
+
+  ],
+  "schema" : 1
+}

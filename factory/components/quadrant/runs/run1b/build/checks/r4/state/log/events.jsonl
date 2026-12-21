@@ -1,0 +1,4 @@
+{"t":"2026-12-21T10:00:00+01:00","event":"planned","source":"cli:cli","taskId":"c2d3e4f5g6","boardId":"Errands","hash":null,"error":null}
+{"t":"2026-12-21T10:00:00+01:00","event":"write","source":"cli:cli","taskId":"c2d3e4f5g6","boardId":"Errands","hash":"42fc197f786bbe91ba322162c09fb1fa3b1c1639f3ae0e876521fcf35d6057c9","error":null}
+{"t":"2026-12-21T10:00:00+01:00","event":"stintRequest","source":"cli:cli","taskId":null,"boardId":null,"hash":null,"error":"stop:accepted:156ms"}
+{"t":"2026-12-21T10:00:00+01:00","event":"writeFailed","source":"cli:cli","taskId":"7f3k9x2m4q","boardId":"Errands","hash":null,"error":"writeFailed"}
