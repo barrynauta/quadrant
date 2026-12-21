@@ -1,6 +1,6 @@
 # Second opinion on the step 1 requirements (DeepSeek V4 Pro, 21 Dec 2026)
 
-A blind review by a non-Claude model: it saw only `01-requirements/REQUIREMENTS.md`, no answers, decisions or verdicts. Model `deepseek-v4-pro` with reasoning, through Ollama Cloud, off-peak, about 0.03 USD. The text below is the model's answer, unedited (dashes in the original kept as the model wrote them in the table).
+A blind review by a non-Claude model: it saw only `01-requirements/REQUIREMENTS.md`, no answers, decisions or verdicts. Model `deepseek-v4-pro` with reasoning, through Ollama Cloud, off-peak, about 0.03 USD. The text below is the model's answer, unedited except that its dashes are replaced.
 
 | # | Requirement IDs | Finding | One-line fix |
 |---|---|---|---|

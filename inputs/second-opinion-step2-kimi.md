@@ -1,6 +1,6 @@
 # Second opinion on the step 2 architecture draft (Kimi K2.7 Code, 21 Dec 2026)
 
-A blind review by a non-Claude model: it saw only ARCHITECTURE.md, ADR-001 and REQUIREMENTS.md, no answers or verdicts. Model `kimi-k2.7-code` with reasoning, through Ollama Cloud, about 0.08 USD. The text below is the model's answer, unedited.
+A blind review by a non-Claude model: it saw only ARCHITECTURE.md, ADR-001 and REQUIREMENTS.md, no answers or verdicts. Model `kimi-k2.7-code` with reasoning, through Ollama Cloud, about 0.08 USD. The text below is the model's answer, unedited except that its dashes are replaced by commas.
 
 ## Top 10 findings, ranked by impact
 
@@ -46,4 +46,4 @@ A blind review by a non-Claude model: it saw only ARCHITECTURE.md, ADR-001 and R
 
 ## Overall verdict
 
-The document is a thoughtful and traceable design, but it cannot be coded as-is because its three highest-risk items—the unsandboxed-app decision, the Stint v2 contract assumption, and the Warp/Accessibility handoff—are all gated on unrun spikes. The storage core, line format, and CLI are solid enough to begin once the App Group/sandbox question is resolved; start with the KB backend and CLI, not the app or widget. Verdict: a builder should run the phase-0 spikes immediately, but should not commit to the app, timer, or widget integration until those spikes prove the chosen mechanisms actually work on macOS 27 with local signing.
+The document is a thoughtful and traceable design, but it cannot be coded as-is because its three highest-risk items, the unsandboxed-app decision, the Stint v2 contract assumption, and the Warp/Accessibility handoff, are all gated on unrun spikes. The storage core, line format, and CLI are solid enough to begin once the App Group/sandbox question is resolved; start with the KB backend and CLI, not the app or widget. Verdict: a builder should run the phase-0 spikes immediately, but should not commit to the app, timer, or widget integration until those spikes prove the chosen mechanisms actually work on macOS 27 with local signing.
