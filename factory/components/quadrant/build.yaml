@@ -14,6 +14,11 @@ scope:
   build: the shared core (domain model, rules, the arm state machine, the injectable clock), KBStore (the KB backend through the KB write command), the `focus` CLI with every command of I2, the Stint adapter (contract v2 with the v1 fallbacks of AD-29), the contract suite on the KB backend
   not_built: the macOS app, the folder backend (FolderStore, phase 3) and the widget (phase 4); their criteria have no scenario in run 1 and do not count against it
   stories: "the 27 [Core] and [CLI] stories: US-05, US-16, US-25, US-27, US-28, US-29, US-30, US-31, US-32, US-34, US-35, US-36, US-38, US-39, US-40, US-41, US-42, US-43, US-44, US-45, US-46, US-47, US-50, US-51, US-52, US-53, US-54; the 26 [macOS] stories wait for run 2"
+  left_out:                # Barry, 21 Dec 2026 ("yes, right now"): criteria of in-scope stories left out of run 1 (SAIL #54)
+    - {reason: "the iCloud folder backend is phase 3", criteria: [US-36/AC1, US-36/AC2, US-36/AC3, US-36/AC4, US-36/AC5, US-36/AC6, US-36/AC7, US-36/AC8, US-36/AC9, US-36/AC10, US-36/AC11, US-25/AC4, US-25/AC5, US-25/AC6, US-25/AC7, US-25/AC10, US-34/AC7, US-43/AC9, US-43/AC10, US-43/AC11, US-44/AC7]}
+    - {reason: "they need the app's scheduler or the app racing the CLI (phase 2)", criteria: [US-30/AC1, US-30/AC2, US-30/AC3, US-30/AC4, US-30/AC5, US-30/AC6, US-30/AC8, US-30/AC10, US-31/AC9, US-31/AC13, US-32/AC13]}
+    - {reason: "they need a test seam of the core that black-box tests do not have (phase 2)", criteria: [US-25/AC8, US-41/AC6, US-41/AC7, US-41/AC8, US-41/AC9, US-41/AC10, US-43/AC12, US-44/AC12]}
+    - {reason: "F1: I5 has no operation that gives a stored task a new id; a step 2 question", criteria: [US-38/AC7]}
   phase_0: the spike of ARCHITECTURE 2.1 phase 0 (App Group signing, Warp, the Swift mutation tool) is done by hand before run 2; run 1 needs none of it, so mutation score is "not measured" in run 1 (dod test_quality)
 stack:
   language: Swift 6.4 (Swift 6 language mode, complete concurrency checking, NAT-03), swift-argument-parser for the CLI
