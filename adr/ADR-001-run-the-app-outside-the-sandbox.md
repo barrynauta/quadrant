@@ -10,7 +10,7 @@
 | Title | Run the Quadrant app outside the App Sandbox, with the hardened runtime |
 | Author(s) | step 2 writer (AI), for the architect |
 | Date | 2026-12-21 |
-| Status | Proposed |
+| Status | Accepted (Barry, 21 Dec 2026, answer A1) |
 | Baseline entries affected | rule NAT-10 (deviate, for the app target only); STD-10 and STD-11 unchanged |
 | Scope | one process: Quadrant (Focus app v2) |
 | Related process steps and requirements | FLOW.02, FLOW.05, FLOW.07; FOC-R27, FOC-R34, FOC-R35, FOC-R79, FOC-R97 |
@@ -22,7 +22,7 @@ NAT-10 asks the app to run sandboxed. The approved requirements need the app to:
 
 ### 1.3 Scope and non-scope
 
-Covers the app target. Not the widget extension (WidgetKit requires a sandbox; it stays sandboxed) and not the CLI (a command line tool, never sandboxed). Does not change which programs the app may start (FOC-R79) or which folders it touches.
+Covers the app target. Not the widget extension (WidgetKit requires a sandbox; it stays sandboxed) and not the CLI (a command line tool, never sandboxed). Does not change which programs the app may start (FOC-R79). What the app touches is listed in 6.3.
 
 ## 2. Capability context
 
@@ -31,7 +31,7 @@ Covers the app target. Not the widget extension (WidgetKit requires a sandbox; i
 | KB write through the gate | the app hands each KB write to the CLI, which runs the KB's own write tools | FLOW.02, FLOW.03, FLOW.06 | critical | application, security |
 | Timer requests | the app asks Stint to start, stop and retime, and reads its status | FLOW.05 | high | application |
 | Handoff paste | the app pastes cleaned task text into a new Warp tab | FLOW.07 | high | application, security |
-| Folder access by choice | the app touches only the folder Barry picked | FLOW.01 | high | security |
+| Folder access by choice | the app touches only the folder Barry picked, its state folder, Warp's launch configuration file and Stint's status folder (6.3) | FLOW.01 | high | security |
 
 ## 3. Decision drivers
 
@@ -39,7 +39,7 @@ Covers the app target. Not the widget extension (WidgetKit requires a sandbox; i
 |---|---|---|
 | Functional coverage | all four capabilities | option A covers all; option B covers all with a second process; option C cannot paste |
 | Architectural fit | NAT-04 (one core), NAT-10 | A deviates from NAT-10 for one target; B keeps it with a helper and an XPC contract |
-| Security | what a compromised app could reach | A: the user's files, as any unsandboxed Mac app; mitigated by the hardened runtime, a fixed list of programs started by absolute path with argument arrays, no shell, input validation (NAT-18) and access only to the picked folder by design. B: the helper has the same reach, so the gain is small |
+| Security | what a compromised app could reach | A: the user's files, as any unsandboxed Mac app; mitigated by the hardened runtime, a fixed list of programs started by absolute path with argument arrays, no shell, input validation (NAT-18) and a fixed list of places it touches (6.3), kept by code and a test. B: the helper has the same reach, so the gain is small |
 | Maintainability | parts, contracts, tests | A: none added. B: a launch agent, its registration, an XPC protocol, its own tests and signing |
 | Risk | unknown platform behaviour | B depends on a sandboxed app registering an unsandboxed agent with local signing, not yet checked; A has no such unknown |
 | Cost | one person, personal app | A is the cheapest |
@@ -58,7 +58,7 @@ The architect (Barry) approves; the deviation affects one personal app on one Ma
 
 ### 6.1 Decision
 
-Proposed: option A.
+Accepted: option A.
 
 ### 6.2 Justification
 
@@ -66,17 +66,16 @@ It meets every capability with no extra process. Option B adds a process and a c
 
 ### 6.3 Consequences
 
-- The app keeps the rule's intent by design: it reads and writes only the folder Barry picked and its own state folder; it starts only `focus`, `stint` and Warp (FOC-R79).
+- The app keeps the rule's intent by design: it reads the folder Barry picked and writes it only in the folder backend; it reads and writes its own state folder (with `handoff/`); it writes Warp's launch configuration file; it reads Stint's status folder. It starts only `focus`, `stint` and Warp (FOC-R79). The limit is kept by code and by a test that checks every file write of the app.
 - macOS asks for the Accessibility permission at the first handoff; with stable local signing (AD-45) it survives rebuilds.
-- If Barry rejects this ADR, option B becomes the design and the spike (A4) also checks the helper registration.
 
 ### 6.4 Change to the baseline
 
 | Entry | Before | After |
 |---|---|---|
-| NAT-10 (rule) | the app runs sandboxed | the app target runs outside the sandbox with the hardened runtime; the widget stays sandboxed; folder access only to the picked folder, kept as a setting |
+| NAT-10 (rule) | the app runs sandboxed | the app target runs outside the sandbox with the hardened runtime; the widget stays sandboxed; the app touches only the places of 6.3, the picked folder kept as a setting |
 
-Carried as a decision in DECISIONS.md after approval; applies from step 2 on (AD-02).
+Carried as decision D45 in DECISIONS.md; applies from step 2 on (AD-02).
 
 ## 7. Related initiatives
 
@@ -86,5 +85,5 @@ Stint (D42): its CLI and status file are read by the app. The KB's own write too
 
 | Role | Decision | Date |
 |---|---|---|
-| owner of the baseline entry | | |
-| architect | | |
+| owner of the baseline entry | Barry: "all five as proposed" (answer to A1 to A5, 02-architecture/QUESTIONS.md) | 2026-12-21 |
+| architect | Barry: "all five as proposed"; he kept A1 after the challenge of the blind second opinion (inputs/second-opinion-step2-kimi.md) | 2026-12-21 |

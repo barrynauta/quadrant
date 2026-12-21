@@ -33,8 +33,10 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | What | Where |
 |---|---|
 | Requirements (98) and user flows (12) | [01-requirements/REQUIREMENTS.md](01-requirements/REQUIREMENTS.md) |
-| Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md) |
-| Decisions (D1 to D44) | [DECISIONS.md](DECISIONS.md) |
+| Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md), [02-architecture/QUESTIONS.md](02-architecture/QUESTIONS.md) |
+| Architecture | [02-architecture/ARCHITECTURE.md](02-architecture/ARCHITECTURE.md) |
+| Architecture decision records | [adr/](adr/) (ADR-001: the app runs outside the sandbox, accepted) |
+| Decisions (D1 to D46) | [DECISIONS.md](DECISIONS.md) |
 | Baseline standards (STD-01 to STD-15) | [STANDARDS.md](STANDARDS.md) |
 | Definition of Done (13 items) | `dod` in [lifecycle.yaml](lifecycle.yaml), summary below |
 | User stories and acceptance criteria | first draft (US-01 to US-28) in [inputs/dictation/](inputs/dictation/); the specified stories with Gherkin scenarios come in step 3 |
@@ -49,7 +51,7 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 |---|---|
 | Baseline (STANDARDS.md) | approved, 21 Dec 2026 |
 | 1 Requirements | approved 21 Dec 2026 after five review rounds (98 requirements, 12 user flows, 60 questions answered) |
-| 2 Architecture | in progress |
+| 2 Architecture | in progress: drafted, validation round 1 carried 21 Dec 2026 (A1 to A5 and V1 to V5 answered, ADR-001 accepted) |
 | 3 Stories and criteria (with Gherkin) | not started |
 | 4 UX and UI | not started |
 | 5 to 7 Build | not started; no build until the specifications are complete |

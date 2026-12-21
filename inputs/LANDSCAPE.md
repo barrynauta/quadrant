@@ -19,7 +19,7 @@ KB board format (today, before the migration of D4): the boards are listed in `b
 
 ## Reuse: what is already chosen
 
-- Apple frameworks first (STD-11, STD-13): SwiftUI and AppKit for the menu bar app, EventKit for the calendar, WeatherKit for the weather, PhotoKit for the photo, WidgetKit for the macOS widget, UserNotifications only where Stint does not cover it.
+- Apple frameworks first (STD-11, STD-13): SwiftUI and AppKit for the menu bar app, EventKit for the calendar, Open-Meteo for the weather (D25, D29), PhotoKit for the photo, WidgetKit for the macOS widget, UserNotifications only where Stint does not cover it.
 - Swift 6 with complete concurrency checking, macOS 27 minimum (STD-15).
 - Stint for the timer (D42). No third-party Swift packages are chosen yet; propose one only with a reason and an alternative.
-- Open at the start of step 2 (D36): check that the app, its macOS widget and the CLI can share one container (App Group) under the sandbox with Barry's local signing certificate. If not, say what the fallback is.
+- Open, checked in the phase 0 spike of the build (A4 of step 2, D36): check that the app, its macOS widget and the CLI can share one container (App Group) with Barry's local signing certificate. If not, say what the fallback is.

@@ -38,6 +38,16 @@ The steps and their outcomes, in short. The detail is in [JOURNAL.md](JOURNAL.md
 
 **Timer out** (D42): the focus and break timer becomes its own app, Stint, shared by Focus Board and Quadrant. The timer requirements are rewritten before step 1 is approved.
 
+## 21 Dec 2026: step 2, architecture
+
+**Draft.** The architecture of Quadrant: parts, domain and state model, sequences per user flow, 13 interfaces, 45 architecture decisions, the NFR targets, and one ADR: the app runs outside Apple's sandbox, the widget stays inside (ADR-001). D44: the iCloud Drive backend comes after the KB backend, 500 tasks per board, the widget stays conditional.
+
+**Second opinions.** A blind review of the requirements by DeepSeek and of the architecture draft by Kimi, both non-Claude models. Kimi challenged the sandbox decision; I kept it.
+
+**Answers.** A1 to A5, all five as proposed (D45): the sandbox exception, Stint contract v2, the idle limits, a short spike before the build, a ready marker for the Claude Code handoff.
+
+**Round 1.** Seven lenses, 79 findings, 78 kept in 36 points (2 blockers). Five questions (V1 to V5), answered as proposed: the handoff marker proves Claude Code runs; Focus Board stops writing the KB boards before the migration (D46); where the app and `focus` live; time limits on KB writes; a quiet notification when a timer cannot start. The 31 plain corrections are carried.
+
 ## What the numbers mean (21 Dec 2026)
 
 - Rounds 1 and 2 were full rounds: eight reviewers over all requirements, 135 and 139 findings. That is where the hardening happened: 45 questions for me and about 60 plain corrections.
