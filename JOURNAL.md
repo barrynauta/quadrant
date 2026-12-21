@@ -53,3 +53,29 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Not carried: the copy of the approver cells of V1 to V21 into validation/01-r1/VERIFIED.md (part of K14): a tool permission check blocked writing approver text into another file; the cells stay in QUESTIONS.md. New questions raised: none.
 - Checks: check_files 0 errors; check_ids only COV-REQ (97) and COV-BP (12 warnings), no story exists until step 3.
 - Counts after carrying (counts.py): 97 requirements, 12 process steps, 0 decisions in the spec sense, 0 stories, 0 criteria; QUESTIONS.md 52 answered, 0 open. Step 1 awaits the short round 3 on the timer requirements and Barry's approval.
+- 21 Dec 2026: D43, board visibility setting (all ticked by default), FOC-R98; Barry: "Configuration over code!" Round 3 started on the timer requirements and FOC-R98.
+
+- 21 Dec 2026 (correction to the round 2 entry above): the line "D42 lets Quadrant ask Stint to pause and resume; this supersedes no pause in v2 of V6" was wrong. D42 as decided says Stint can pause for other apps such as Focus Board, but Quadrant never asks it to; V6 holds. The Stint contract item "what a pause does to the slot end" is dropped; Quadrant only shows a paused timer (V32).
+
+## Step 1: round 3 carried (2026-12-21)
+
+- Carried: V29 to V33 ("all as proposed") and the plain corrections of validation round 3 (K1 to K5, K11 to K13 and the plain parts of K7 and K10), approved as a group (validation/01-r3/VERIFIED.md, Approval). Decision D43 (board setting, FOC-R98) was already in the rows. No stale decisions: README, STANDARDS.md, the DECISIONS.md intro and the intro lines of REQUIREMENTS.md were brought to D1 to D43.
+- Step 1, 01-requirements/REQUIREMENTS.md: rows changed FOC-R08, R26, R31, R45, R47 to R51, R55, R56, R58, R59, R63, R71, R81, R85, R91, R95 to R98; FLOW.05, FLOW.11; scope, intro, section 7 and section 8. No new ids. FOC-R98 rewritten: the board choice only decides what the app shows; the CLI, Claude Code and nightly-pass see every board (V29); unticking takes the board's tasks off the day, stops their timer, and with all boards unticked the views show one line (V30); "menu bar count" dropped, the widget named. FOC-R49, R85, R91: a timer Quadrant starts carries its task, other timers are left alone, Barry's stop stops whatever runs (V31). FOC-R47, R49, R71: a paused timer counts as running, is never resumed, the 1 second rule covers timers never paused (V32). FOC-R97, R45, R48, R59, R95: one rule for every failed request to Stint (V33); FOC-R97 lists start, stop and change the end, and names the D42 means. Stint-side sentences in FOC-R47, R50, R51, R71, R97 are marked as Stint's own specification.
+- Other files: README.md (98 requirements, D1 to D43, status row), STANDARDS.md and DECISIONS.md intro (D1 to D43), 01-requirements/QUESTIONS.md (the doubled "|" before the Approver cell of V29 to V33 removed, cell text unchanged), LOGBOOK.md.
+- Left for step 2 (kept in validation/01-r3/VERIFIED.md, "For step 2"): the Stint contract fields, the time limit and stale status, how fast an ended timer is noticed, where the board choice is stored and whether per backend, the Stint stand-in outcomes.
+- Not carried: nothing. New questions raised: none.
+- Checks: check_files 0 errors; check_ids only COV-REQ (98) and COV-BP (12 warnings), no story exists until step 3.
+- Counts after carrying (counts.py): 98 requirements, 12 process steps, 0 decisions in the spec sense, 0 stories, 0 criteria; QUESTIONS.md 57 answered, 0 open. Step 1 awaits Barry's approval.
+
+## Step 1: round 4 carried (2026-12-21)
+
+- Carried: V34 to V36 ("All three as proposed") and the plain corrections of validation round 4 (K3 part 2, K4, K5, K6), approved as a group (validation/01-r4/VERIFIED.md, Approval). No stale decisions: the D40 row was rewritten to its current state.
+- Step 1, 01-requirements/REQUIREMENTS.md: rows changed FOC-R31, R45, R47, R56, R59, R85, R95, R97, R98. No new ids. V34: the CLI may act on a task of any board; such a task on the day is shown in the day view with its board name and its timer works as for any other task; a change of the board choice through the CLI has the same outcome as in settings, applied at once (FOC-R98, R59, R31, R85). V35: a refusal because a timer already runs is a wait, not a failure (FOC-R47, R45, R97); "Stint not installed" counts as a failed request, so an armed start is missed with a notice and the CLI exits with an error, while the one line stays (FOC-R97, R59). V36: with every board unticked the capture box says so in one line with a link to the setting and saves nothing (FOC-R56, R98). Plain corrections: FOC-R31 stops a running timer; FOC-R95 a notice for a failed request to Stint stays until dismissed; FOC-R85 marks "a stop sends no end notification" as Stint's own specification.
+- Other files: 01-requirements/QUESTIONS.md (status line up to V36; the doubled "|" before the Approver cell of V34 to V36 removed, cell text unchanged), LOGBOOK.md (heading, round 4, agent count), README.md (status row and the last Definition of Done item, as in `lifecycle.yaml`), DECISIONS.md (D40 rewritten to its current wording, Approver cell unchanged).
+- Left for step 2: nothing new. New questions raised: none.
+- Checks: check_files 0 errors; check_ids only COV-REQ (98) and COV-BP (12 warnings), no story exists until step 3.
+- Counts after carrying (counts.py): 98 requirements, 12 process steps, 0 decisions in the spec sense, 0 stories, 0 criteria; QUESTIONS.md 60 answered, 0 open. Step 1 awaits a short round 5 and Barry's approval.
+
+## Step 1: round 5 (2026-12-21)
+
+- One lens (REQ) on the round 4 carry: 0 high or medium findings, 2 minor wording points (FOC-R59 exit status, FOC-R85 wording), carried as plain corrections. The stop condition of D37 is met for step 1. No new questions.
