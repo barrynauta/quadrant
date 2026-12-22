@@ -1,0 +1,7 @@
+memory with the popover open: Quadrant [85146]: 64-bit    Footprint: 146 MB (16384 bytes per page)
+measure               n   p50 ms   p95 ms
+launchToLoaded       21    112.5    123.7
+popoverToRow         21     24.7     28.8
+outsideChange        40     15.1     19.0
+captureReady         20     12.7     27.7
+captureSaved         20    295.5    302.5

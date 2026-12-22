@@ -1,0 +1,166 @@
+import AppKit
+import ImageIO
+import QuadrantCore
+
+/// Bookkeeping that no view shows.
+struct ExtrasState {
+    var watched: [URL] = []
+    var stateHashes: [String] = []
+    var clockText = ""
+    var downloads: [String: Date] = [:]
+    var lastSeen: [TaskRef: TaskItem] = [:]
+    var statusUnreadable = false
+    var pomodoroBusy = false
+    var syncRuns = false
+    var checkedMissing = ""
+    var weatherFailed = false
+    var weatherBusy = false
+    var weatherRetried = false
+    var photoBusy = false
+    var photoKey = ""
+    var photoRetried = ""
+
+    func network(_ seams: Seams) -> WebSources { WebSources(seams: seams) }
+    func photoLibrary(_ seams: Seams) -> PhotoLibrary { PhotoLibrary(seams: seams) }
+}
+
+/// Weather and the photo of the day: loaded after the rows, never in their way (P9).
+extension AppModel {
+    func startExtras() {
+        if let object = try? Data(contentsOf: weatherCache), let o = JSONRead.object(object) { weather = WeatherReport(cached: o) }
+        if weather?.place != settings.weatherPlace.name { weather = nil }
+        guard phase != .firstRun else { return }
+        refreshExtras()
+    }
+
+    func refreshExtras() {
+        refreshWeather()
+        refreshPhoto()
+    }
+
+    // MARK: weather (I9)
+
+    private var weatherCache: URL { seams.cacheFolder.appendingPathComponent("weather.json") }
+
+    /// The As-of line shows when the last answer is not of now (US-02 AC3, AC15).
+    var weatherIsOld: Bool { extras.weatherFailed || (weather.map { now.timeIntervalSince($0.fetchedAt) > 1860 } ?? false) }
+
+    func refreshWeather(force: Bool = false) {
+        guard phase != .firstRun, !extras.weatherBusy else { return }
+        if force { weather = nil }
+        if let last = weather, now.timeIntervalSince(last.fetchedAt) < 1800, last.fetchedAt <= now { return planWeather(at: last.fetchedAt.addingTimeInterval(1800)) }
+        extras.weatherBusy = true
+        let place = settings.weatherPlace, started = seams.clock.now
+        Task {
+            let body = try? await extras.network(seams).weather(place)
+            extras.weatherBusy = false
+            guard place == settings.weatherPlace else { return refreshWeather(force: true) }
+            if let body, let report = WeatherReport.parse(body, place: place.name, at: started) {
+                weather = report
+                extras.weatherFailed = false
+                extras.weatherRetried = false
+                store(JSONRead.data(report.json(zone: zone)), at: weatherCache)
+                planWeather(at: started.addingTimeInterval(1800))
+            } else {
+                extras.weatherFailed = true
+                let again = extras.weatherRetried ? 1800.0 : 30 // one retry after 30 s, then the next half hour
+                extras.weatherRetried.toggle()
+                planWeather(at: started.addingTimeInterval(again))
+            }
+        }
+    }
+
+    private func planWeather(at date: Date) {
+        pulse.set(.weather, at: date) { [weak self] in
+            self?.timePassed()
+            self?.refreshWeather()
+        }
+    }
+
+    private func store(_ data: Data?, at url: URL) {
+        try? FileManager.default.createDirectory(at: seams.cacheFolder, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        try? data?.write(to: url, options: .atomic)
+    }
+
+    // MARK: photo (I10)
+
+    private var wikimediaFile: URL { seams.cacheFolder.appendingPathComponent("wikimedia.image") }
+    private var albumFile: URL { seams.cacheFolder.appendingPathComponent("album.image") }
+    private var pickFile: URL { seams.cacheFolder.appendingPathComponent("photo.json") }
+
+    func refreshPhoto() {
+        guard phase != .firstRun else { return }
+        let key = "\(today)|\(settings.photoSource.rawValue)|\(settings.photoAlbum ?? "")"
+        guard key != extras.photoKey, !extras.photoBusy else { return }
+        extras.photoBusy = true
+        let date = today
+        Task {
+            let final: Bool
+            switch settings.photoSource {
+            case .photos:
+                await showAlbumPhoto(date)
+                final = true
+            case .wikimedia: final = await showWikimedia(date)
+            }
+            extras.photoBusy = false
+            if final || extras.photoRetried == key { extras.photoKey = key } else {
+                extras.photoRetried = key // one retry after 60 s, then the next day
+                retryPhoto()
+            }
+            if today != date { refreshPhoto() }
+        }
+    }
+
+    private func retryPhoto() {
+        pulse.set(.photo, at: seams.clock.now.addingTimeInterval(60)) { [weak self] in self?.refreshPhoto() }
+    }
+
+    private func kept(_ source: String, _ file: URL, date: LocalDate, album: String?) -> Data? {
+        guard let o = (try? Data(contentsOf: pickFile)).flatMap(JSONRead.object), JSONRead.string(o, "source") == source,
+              JSONRead.string(o, "date") == date.description, JSONRead.string(o, "album") == album else { return nil }
+        return try? Data(contentsOf: file)
+    }
+
+    private func keep(_ data: Data, source: String, file: URL, date: LocalDate, album: String?) {
+        store(data, at: file)
+        var o: [String: Any] = ["schema": 1, "source": source, "date": date.description]
+        o["album"] = album
+        store(JSONRead.data(o), at: pickFile)
+    }
+
+    private func showAlbumPhoto(_ date: LocalDate) async {
+        let library = extras.photoLibrary(seams)
+        guard let album = settings.photoAlbum, library.access == .granted else { return show(nil, credit: false) }
+        if let data = kept("photos", albumFile, date: date, album: album) { return show(data, credit: false) }
+        let data = await library.photo(on: date, album: album)
+        if let data { keep(data, source: "photos", file: albumFile, date: date, album: album) }
+        show(data, credit: false)
+    }
+
+    /// False when the picture of this day is still missing, so it is asked again.
+    private func showWikimedia(_ date: LocalDate) async -> Bool {
+        if let data = kept("wikimedia", wikimediaFile, date: date, album: nil) {
+            show(data, credit: true)
+            return true
+        }
+        if let data = try? await extras.network(seams).pictureOfDay(on: date), Self.thumbnail(data) != nil {
+            keep(data, source: "wikimedia", file: wikimediaFile, date: date, album: nil)
+            show(data, credit: true)
+            return true
+        }
+        if let old = try? Data(contentsOf: wikimediaFile) { show(old, credit: true) } else { await showAlbumPhoto(date) }
+        return false
+    }
+
+    private func show(_ data: Data?, credit: Bool) {
+        photo = data.flatMap(Self.thumbnail)
+        photoCredit = credit && photo != nil
+    }
+
+    /// A small decoded copy: the band never shows more pixels, and the app stays under its memory limit.
+    static func thumbnail(_ data: Data) -> NSImage? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+        let options: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: 1400]
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary).map { NSImage(cgImage: $0, size: .zero) }
+    }
+}

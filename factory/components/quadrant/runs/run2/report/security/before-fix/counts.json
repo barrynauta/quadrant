@@ -1,0 +1,116 @@
+{
+ "semgrep": {
+  "total": 5,
+  "by_severity": {
+   "MEDIUM": 1,
+   "WARNING": 3,
+   "ERROR": 1
+  },
+  "errors": 1,
+  "configs": [
+   "p/owasp-top-ten",
+   "p/java",
+   "p/typescript"
+  ]
+ },
+ "secrets": {
+  "total": 10
+ },
+ "opengrep": {
+  "total": 0,
+  "by_severity": {},
+  "errors": 0,
+  "configs": [
+   "~/src/opengrep-rules/java",
+   "~/src/opengrep-rules/typescript",
+   "~/src/opengrep-rules/javascript"
+  ]
+ },
+ "findings": {
+  "0f2892c998d8dc13": {
+   "tool": "semgrep",
+   "rule": "dependabot-missing-cooldown",
+   "severity": "MEDIUM",
+   "file": ".build/checkouts/swift-argument-parser/.github/dependabot.yml",
+   "line": 3
+  },
+  "3bd10ea256dc6959": {
+   "tool": "semgrep",
+   "rule": "github-actions-mutable-action-tag",
+   "severity": "WARNING",
+   "file": ".build/checkouts/swift-argument-parser/.github/workflows/pull_request.yml",
+   "line": 46
+  },
+  "4f68da223da54606": {
+   "tool": "semgrep",
+   "rule": "insecure-file-permissions",
+   "severity": "WARNING",
+   "file": "tools/perf.py",
+   "line": 37
+  },
+  "efb2265c0535d193": {
+   "tool": "semgrep",
+   "rule": "dangerous-subprocess-use-tainted-env-args",
+   "severity": "ERROR",
+   "file": "tools/perf_app.py",
+   "line": 31
+  },
+  "29ef47d518ca909e": {
+   "tool": "gitleaks",
+   "rule": "gitlab-feed-token",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateDoccReference-state.json",
+   "line": 71
+  },
+  "c4546c19a3f4d536": {
+   "tool": "gitleaks",
+   "rule": "gcp-api-key",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateDoccReference-state.json",
+   "line": 69
+  },
+  "3014880da36e81f6": {
+   "tool": "gitleaks",
+   "rule": "notion-api-token",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateDoccReference-state.json",
+   "line": 90
+  },
+  "30ac9151228804a9": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateDoccReference-state.json",
+   "line": 55
+  },
+  "69b3e1e5b4d02af3": {
+   "tool": "gitleaks",
+   "rule": "gitlab-feed-token",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateManual-state.json",
+   "line": 71
+  },
+  "5a74e8d0fa70768b": {
+   "tool": "gitleaks",
+   "rule": "gcp-api-key",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateManual-state.json",
+   "line": 69
+  },
+  "819e95d8cd0c9ccc": {
+   "tool": "gitleaks",
+   "rule": "notion-api-token",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateManual-state.json",
+   "line": 90
+  },
+  "c0db24e60b40a039": {
+   "tool": "gitleaks",
+   "rule": "generic-api-key",
+   "severity": "SECRET",
+   "file": ".build/plugins/cache/GenerateManual-state.json",
+   "line": 55
+  }
+ },
+ "observed": {}
+}

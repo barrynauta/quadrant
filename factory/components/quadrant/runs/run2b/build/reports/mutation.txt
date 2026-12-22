@@ -1,0 +1,182 @@
+Mutation score of QuadrantCore (Muter; relational operators, side effects, logical connectors, ternaries)
+Mutants: 896, killed: 741, score: 82.7 %
+
+Per file: mutants, score
+AppScheduler.swift   60                        78
+AppSettings.swift   9                         100
+ArmEngine.swift      122                       62
+Basics.swift         96                        94
+BoardEngine.swift    46                        86
+BoardFormat.swift   120                       89
+ChangeStream.swift   9                         88
+Clock.swift          4                         50
+DayPlanModel.swift   20                        70
+DayPlanner.swift     26                        92
+DayRules.swift       15                        100
+EventLog.swift       9                         88
+FieldRefusal.swift   21                        100
+FileWriter.swift    24                        83
+Handoff.swift        11                        63
+HomeExtras.swift     7                         100
+Model.swift          23                        100
+OrderedJSON.swift   30                        100
+Settings.swift      13                        69
+StateStore.swift     25                        68
+Store.swift         29                        89
+Timer.swift          20                        90
+Trust.swift         13                        92
+Validation.swift     27                        92
+Views.swift          23                        95
+Workspace.swift      94                        69
+
+Mutants that survived
+AppScheduler.swift:104   ChangeLogicalConnector          mutant survived
+AppScheduler.swift:104   RelationalOperatorReplacement   mutant survived
+AppScheduler.swift:104   RelationalOperatorReplacement   mutant survived
+AppScheduler.swift:105   RemoveSideEffects               mutant survived
+AppScheduler.swift:129   ChangeLogicalConnector          mutant survived
+AppScheduler.swift:138   ChangeLogicalConnector          mutant survived
+AppScheduler.swift:163   RelationalOperatorReplacement   mutant survived
+AppScheduler.swift:208   ChangeLogicalConnector          mutant survived
+AppScheduler.swift:208   ChangeLogicalConnector          mutant survived
+AppScheduler.swift:209   RelationalOperatorReplacement   mutant survived
+AppScheduler.swift:306   RelationalOperatorReplacement   mutant survived
+AppScheduler.swift:79    RemoveSideEffects               mutant survived
+AppScheduler.swift:97    RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:104     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:104     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:137     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:137     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:175     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:176     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:187     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:191     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:195     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:195     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:203     RemoveSideEffects               mutant survived
+ArmEngine.swift:210     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:230     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:232     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:232     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:232     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:232     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:232     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:232     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:232     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:232     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:232     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:232     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:232     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:247     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:247     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:247     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:249     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:249     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:249     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:268     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:279     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:279     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:279     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:326     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:326     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:383     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:384     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:389     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:508     RemoveSideEffects               mutant survived
+ArmEngine.swift:522     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:558     RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:558     SwapTernary                     mutant survived
+ArmEngine.swift:56      RelationalOperatorReplacement   mutant survived
+ArmEngine.swift:578     ChangeLogicalConnector          mutant survived
+ArmEngine.swift:587     RemoveSideEffects               mutant survived
+Basics.swift:115        RelationalOperatorReplacement   mutant survived
+Basics.swift:372        RelationalOperatorReplacement   mutant survived
+Basics.swift:47         SwapTernary                     mutant survived
+Basics.swift:57         SwapTernary                     mutant survived
+Basics.swift:63         SwapTernary                     mutant survived
+BoardEngine.swift:162    RelationalOperatorReplacement   mutant survived
+BoardEngine.swift:171    RelationalOperatorReplacement   mutant survived
+BoardEngine.swift:171    RelationalOperatorReplacement   mutant survived
+BoardEngine.swift:317    RelationalOperatorReplacement   mutant survived
+BoardEngine.swift:334    RemoveSideEffects               mutant survived
+BoardEngine.swift:54     RelationalOperatorReplacement   mutant survived
+BoardFormat.swift:147   RelationalOperatorReplacement   mutant survived
+BoardFormat.swift:174   RelationalOperatorReplacement   mutant survived
+BoardFormat.swift:206   RelationalOperatorReplacement   mutant survived
+BoardFormat.swift:223   RelationalOperatorReplacement   mutant survived
+BoardFormat.swift:229   RelationalOperatorReplacement   mutant survived
+BoardFormat.swift:40    ChangeLogicalConnector          mutant survived
+BoardFormat.swift:425   RelationalOperatorReplacement   mutant survived
+BoardFormat.swift:486   RelationalOperatorReplacement   mutant survived
+BoardFormat.swift:502   RelationalOperatorReplacement   mutant survived
+BoardFormat.swift:514   RelationalOperatorReplacement   mutant survived
+BoardFormat.swift:522   RelationalOperatorReplacement   mutant survived
+BoardFormat.swift:522   RelationalOperatorReplacement   mutant survived
+Clock.swift:37           SwapTernary                     mutant survived
+Clock.swift:54           RemoveSideEffects               mutant survived
+DayPlanModel.swift:112   RelationalOperatorReplacement   mutant survived
+DayPlanModel.swift:139   RelationalOperatorReplacement   mutant survived
+DayPlanModel.swift:140   RemoveSideEffects               mutant survived
+DayPlanModel.swift:149   RemoveSideEffects               mutant survived
+DayPlanModel.swift:179   RelationalOperatorReplacement   mutant survived
+DayPlanModel.swift:179   SwapTernary                     mutant survived
+DayPlanner.swift:130     ChangeLogicalConnector          mutant survived
+DayPlanner.swift:141     ChangeLogicalConnector          mutant survived
+EventLog.swift:39        ChangeLogicalConnector          mutant survived
+FileWriter.swift:111    RemoveSideEffects               mutant survived
+FileWriter.swift:122    RelationalOperatorReplacement   mutant survived
+FileWriter.swift:55     RelationalOperatorReplacement   mutant survived
+Handoff.swift:44         ChangeLogicalConnector          mutant survived
+Handoff.swift:46         SwapTernary                     mutant survived
+Handoff.swift:47         RemoveSideEffects               mutant survived
+Handoff.swift:49         RemoveSideEffects               mutant survived
+Settings.swift:160      RelationalOperatorReplacement   mutant survived
+Settings.swift:69       RelationalOperatorReplacement   mutant survived
+Settings.swift:91       RelationalOperatorReplacement   mutant survived
+Settings.swift:91       SwapTernary                     mutant survived
+StateStore.swift:103    RelationalOperatorReplacement   mutant survived
+StateStore.swift:103    SwapTernary                     mutant survived
+StateStore.swift:110    RelationalOperatorReplacement   mutant survived
+StateStore.swift:110    SwapTernary                     mutant survived
+StateStore.swift:125    RelationalOperatorReplacement   mutant survived
+StateStore.swift:146    RelationalOperatorReplacement   mutant survived
+StateStore.swift:146    SwapTernary                     mutant survived
+StateStore.swift:66     RelationalOperatorReplacement   mutant survived
+Store.swift:111         RelationalOperatorReplacement   mutant survived
+Store.swift:166         RemoveSideEffects               mutant survived
+Store.swift:197         RelationalOperatorReplacement   mutant survived
+Timer.swift:130          ChangeLogicalConnector          mutant survived
+Timer.swift:130          ChangeLogicalConnector          mutant survived
+Trust.swift:26          RelationalOperatorReplacement   mutant survived
+Validation.swift:58     RelationalOperatorReplacement   mutant survived
+Validation.swift:68     SwapTernary                     mutant survived
+Views.swift:142         ChangeLogicalConnector          mutant survived
+Workspace.swift:169      RelationalOperatorReplacement   mutant survived
+Workspace.swift:270      RelationalOperatorReplacement   mutant survived
+Workspace.swift:272      RelationalOperatorReplacement   mutant survived
+Workspace.swift:278      RelationalOperatorReplacement   mutant survived
+Workspace.swift:280      ChangeLogicalConnector          mutant survived
+Workspace.swift:280      RelationalOperatorReplacement   mutant survived
+Workspace.swift:283      SwapTernary                     mutant survived
+Workspace.swift:291      SwapTernary                     mutant survived
+Workspace.swift:300      RemoveSideEffects               mutant survived
+Workspace.swift:301      ChangeLogicalConnector          mutant survived
+Workspace.swift:301      RelationalOperatorReplacement   mutant survived
+Workspace.swift:301      RelationalOperatorReplacement   mutant survived
+Workspace.swift:305      RemoveSideEffects               mutant survived
+Workspace.swift:305      SwapTernary                     mutant survived
+Workspace.swift:308      SwapTernary                     mutant survived
+Workspace.swift:321      RelationalOperatorReplacement   mutant survived
+Workspace.swift:321      RemoveSideEffects               mutant survived
+Workspace.swift:349      RelationalOperatorReplacement   mutant survived
+Workspace.swift:353      RelationalOperatorReplacement   mutant survived
+Workspace.swift:363      RelationalOperatorReplacement   mutant survived
+Workspace.swift:383      RemoveSideEffects               mutant survived
+Workspace.swift:405      RelationalOperatorReplacement   mutant survived
+Workspace.swift:421      RelationalOperatorReplacement   mutant survived
+Workspace.swift:425      RelationalOperatorReplacement   mutant survived
+Workspace.swift:428      RemoveSideEffects               mutant survived
+Workspace.swift:456      RelationalOperatorReplacement   mutant survived
+Workspace.swift:510      RelationalOperatorReplacement   mutant survived
+Workspace.swift:511      RelationalOperatorReplacement   mutant survived
+Workspace.swift:520      RelationalOperatorReplacement   mutant survived

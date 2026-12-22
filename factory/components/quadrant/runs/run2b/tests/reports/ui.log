@@ -1,0 +1,71 @@
+USING RUNNER: behave.runner:Runner
+features/own/after_run1b.feature  SSSSSSSSSSSSSS
+features/own/after_run2.feature  S
+features/own/contract.feature  SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+features/own/integrity.feature  SSSSSSSSSSSSSSSSSSS
+features/own/limits.feature  SSSSSSSSSSSSSSSSSSSSSSSSSSSS
+features/own/patch_round.feature  SSSSSSSS
+features/own/ui_a11y.feature  .............S
+features/specified/US-01.feature  ....S...SS...
+features/specified/US-02.feature  SSS.SSS.SSS.SSSSS
+features/specified/US-03.feature  ....S...
+features/specified/US-04.feature  .......S....SSS
+features/specified/US-05.feature  SSSSSSSSS
+features/specified/US-06.feature  ..........
+features/specified/US-07.feature  .........
+features/specified/US-08.feature  ...........S
+features/specified/US-09.feature  .........................
+features/specified/US-10.feature  SSSSSSSS.SSSS.S
+features/specified/US-11.feature  .SSSF.S...S
+features/specified/US-12.feature  SS.S.SS.
+features/specified/US-13.feature  ..S.....S.....
+features/specified/US-14.feature  ......S.....
+features/specified/US-15.feature  ..............
+features/specified/US-16.feature  SSSSSSSSS
+features/specified/US-17.feature  .....SS.....S...S.S.S.S
+features/specified/US-18.feature  ........S..
+features/specified/US-19.feature  .SSS....SS..........S..
+features/specified/US-20.feature  SSSSSS.SSS.SSS
+features/specified/US-21.feature  .SS.SSSS..
+features/specified/US-22.feature  ......
+features/specified/US-23.feature  SSSSSSSSSSSSS
+features/specified/US-25.feature  SSSSSSSSSSSS
+features/specified/US-26.feature  ..............S..
+features/specified/US-27.feature  SSSSSSSSSSS
+features/specified/US-28.feature  SSSSSSSSSS
+features/specified/US-29.feature  SSSSSSSSS
+features/specified/US-30.feature  SSSSSSSSSS
+features/specified/US-31.feature  SSSSSSSSSSSSS
+features/specified/US-32.feature  SSSSSSSSSSSSS
+features/specified/US-33.feature  ........
+features/specified/US-34.feature  SSSSSSSSSS
+features/specified/US-35.feature  SSSSSSSSSSSS
+features/specified/US-36.feature  SSSSSSSSSSS
+features/specified/US-37.feature  .S.SSS.SSSSS..SS.
+features/specified/US-38.feature  SSSSSSSSSSSSS
+features/specified/US-39.feature  SSSSSSSSSSSSSS
+features/specified/US-40.feature  SSSSSSSSSSSSSSSS
+features/specified/US-41.feature  SSSSS.....SS
+features/specified/US-42.feature  SSSSSSSSSSSSSSSSSSS
+features/specified/US-43.feature  SSSSSSSSSSSS
+features/specified/US-44.feature  SSSSSSSSSS.S
+features/specified/US-45.feature  SSSSSSSSSSSSSS
+features/specified/US-46.feature  SSSSSSSSSSS
+features/specified/US-47.feature  SSSSSSSSS
+features/specified/US-48.feature  ........
+features/specified/US-49.feature  .S....SS.SSSSS.
+features/specified/US-50.feature  SSSSSSSSSSSSSSSSS
+features/specified/US-51.feature  SSSSSSSSS
+features/specified/US-52.feature  SSSSSSSSSSSSSS
+features/specified/US-53.feature  SSSSSSSSSSS
+features/specified/US-54.feature  SSSSSSSSSSSSSS
+
+
+Failing scenarios:
+  features/specified/US-11.feature:40  US-11 AC5 (main)
+
+27 features passed, 1 failed, 32 skipped
+252 scenarios passed, 1 failed, 549 skipped
+917 steps passed, 1 failed, 2294 skipped
+Took 20min 26.097s
+run.sh: 253 scenarios ran, report in reports/ui.json

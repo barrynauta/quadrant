@@ -1,0 +1,37 @@
+{
+ "status": "done",
+ "key": "quadrant-quadrant-run2b",
+ "at": "2026-12-22T21:24:54",
+ "measures": {
+  "bugs": "0",
+  "reliability_rating": "1.0",
+  "code_smells": "1",
+  "duplicated_lines_density": "0.0",
+  "security_rating": "1.0",
+  "ncloc": "143",
+  "vulnerabilities": "0",
+  "security_hotspots": "0",
+  "sqale_rating": "1.0"
+ },
+ "quality_gate": "OK",
+ "issues_total": 1,
+ "issues_by_type": {
+  "CODE_SMELL": {
+   "MAJOR": 1
+  }
+ },
+ "hotspots": 0,
+ "issues": [
+  {
+   "rule": "python:S8786",
+   "type": "CODE_SMELL",
+   "severity": "MAJOR",
+   "file": "tools/check_examples.py",
+   "line": 15,
+   "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking."
+  }
+ ],
+ "server": "local container",
+ "java_binaries": [],
+ "seconds": 21
+}

@@ -1,0 +1,3 @@
+at rest: CPU 0.73 s in 600 s, 0.122 %, wake-ups 0.00 per s, Footprint: 18 MB
+timer running: CPU 0.80 s in 600 s, 0.133 %, wake-ups 0.00 per s, Footprint: 71 MB
+ AXMenuBarItem sub='AXMenuExtra' id='menubar' title=' 15 min' label='Quadrant, Focus, 15 min left, 1 notices wait' help='Quadrant, Focus, 15 min left, 1 notices wait'
