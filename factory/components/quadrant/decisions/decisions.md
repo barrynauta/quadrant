@@ -102,3 +102,9 @@ The owner answered the run 1b questions (REPORT.md, the step 80 DOC-CHECK.md dif
 | FD21 | Repeated done | done.alreadyCompleted, exit 0, still stops the task's timer (FOC-R85) | R-012 | |
 
 Gate (30b, 22 Dec 2026): passed, 0 blockers open, 0 majors without a default.
+
+## After run 1c (22 Dec 2026)
+
+| Id | Topic | Decision | Closes | Refines |
+|---|---|---|---|---|
+| FD22 | FD18 on the KB backend | A retry after a crash and an outside edit may exit 0 when the edit is kept (KB write command, FOC-R30); exit 3 stays for the folder backend; nothing lost on either | R-014 | FD18 |

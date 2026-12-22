@@ -608,7 +608,11 @@
   "added": "after run 1b, 22 Dec 2026",
   "refines": [
    "Q4"
-  ]
+  ],
+  "refined_by": [
+   "FD22"
+  ],
+  "later_change": "FD22: on the KB backend exit 0 with the outside edit kept is fine; exit 3 stays for the folder backend."
  },
  {
   "id": "FD19",
@@ -668,5 +672,31 @@
   "level": "story",
   "bp_effect": "none",
   "added": "after run 1b, 22 Dec 2026"
+ },
+ {
+  "id": "FD22",
+  "topic": "FD18 on the KB backend",
+  "closes": [
+   "R-014"
+  ],
+  "decision": "On the KB backend a retry of move or done after a crashed attempt and an outside edit may exit 0 when the outside edit is kept: the KB write command decides and the outside change wins (FOC-R30). Exit 3 (FD18) stays the rule for the folder backend. Nothing is ever lost on either backend. The two FD18 scenarios of run 1c are rewritten for the next run: on the KB backend they accept exit 0 with the edit kept, and the exit 3 form moves to the folder backend run.",
+  "options": [
+   "exit 3 on both backends",
+   "exit 0 with the edit kept on the KB backend, exit 3 on the folder backend"
+  ],
+  "basis": "Barry, 22 Dec 2026, 02:45: 'yes' to Claude's proposal.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 1c, 22 Dec 2026",
+  "refines": [
+   "FD18"
+  ]
  }
 ]
