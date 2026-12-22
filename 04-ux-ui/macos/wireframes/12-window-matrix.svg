@@ -13,7 +13,7 @@
 <circle cx="869.0" cy="48.0" r="7.0" fill="#ddd" stroke="#888"><title>arrow.clockwise</title></circle>
 <circle cx="899.0" cy="48.0" r="7.0" fill="#ddd" stroke="#888"><title>ellipsis.circle</title></circle>
 <rect x="30" y="76" width="260" height="220" rx="8" fill="#f7f7f7" stroke="#bbb"/>
-<text x="40" y="94" font-size="12" fill="#222" font-weight="bold" text-anchor="start">Urgent, 2</text>
+<text x="40" y="94" font-size="12" fill="#222" font-weight="bold" text-anchor="start">Urgent and important, 2</text>
 <rect x="36" y="102" width="248" height="40" rx="6" fill="#fafafa" stroke="#ccc"/>
 <circle cx="51.0" cy="121.0" r="7.0" fill="#ddd" stroke="#888"><title>circle</title></circle>
 <text x="66" y="119" font-size="12" fill="#222" text-anchor="start">Task title</text>
@@ -43,7 +43,7 @@
 <text x="66" y="395" font-size="12" fill="#222" text-anchor="start">Another task</text>
 <text x="66" y="410" font-size="10" fill="#777" text-anchor="start">Club   No date</text>
 <rect x="300" y="306" width="260" height="220" rx="8" fill="#f7f7f7" stroke="#bbb"/>
-<text x="310" y="324" font-size="12" fill="#222" font-weight="bold" text-anchor="start">Low, 2</text>
+<text x="310" y="324" font-size="12" fill="#222" font-weight="bold" text-anchor="start">Later, 2</text>
 <rect x="306" y="332" width="248" height="40" rx="6" fill="#fafafa" stroke="#ccc"/>
 <circle cx="321.0" cy="351.0" r="7.0" fill="#ddd" stroke="#888"><title>circle</title></circle>
 <text x="336" y="349" font-size="12" fill="#222" text-anchor="start">Task title</text>

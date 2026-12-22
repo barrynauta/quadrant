@@ -9,7 +9,7 @@ Every example runs on the fixture of [README.md](README.md): clock 2026-12-21 10
 ```console
 $ focus list --board Errands --state open --limit 3
 7f3k9x2m4q  [ ]  Draft the trip budget  Errands  Important  due 2026-12-24  45m
-m4n5p6q7r8  [ ]  Pay the invoice  Errands  Urgent  due 2026-12-18  overdue 3d
+m4n5p6q7r8  [ ]  Pay the invoice  Errands  Urgent and important  due 2026-12-18  overdue 3d
 c2d3e4f5g6  [ ]  Call the plumber  Errands  Unsorted
 1 more not shown
 ```
