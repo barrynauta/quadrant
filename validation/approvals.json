@@ -1,26 +1,26 @@
 {
  "01": {
-  "by": "Barry (business owner), 22 Dec 2026: re-recorded after D48 (quadrant labels): \"Yes\" to D48 and merging PR #25 (22 Dec 2026)",
+  "by": "Barry (business owner), 22 Dec 2026: re-recorded after D50 (Eisenhower labels as default, renumbered from D48): \"Make Eisenhower labels the default please\" and \"yes\" to merging PR #27",
   "date": "2026-12-22",
-  "hash": "3e128be63f90",
+  "hash": "d26b0d54cc6f",
   "inputs": "e3b0c44298fc"
  },
  "02": {
-  "by": "Barry (business owner and architect), 22 Dec 2026: re-recorded after D48 (quadrant labels): \"Yes\" to D48 and merging PR #25 (22 Dec 2026)",
+  "by": "Barry (business owner and architect), 22 Dec 2026: re-recorded after D50 (Eisenhower labels as default, renumbered from D48): \"Make Eisenhower labels the default please\" and \"yes\" to merging PR #27",
   "date": "2026-12-22",
-  "hash": "155baf927d0c",
-  "inputs": "3e128be63f90"
+  "hash": "e8a2d486facb",
+  "inputs": "d26b0d54cc6f"
  },
  "03": {
-  "by": "Barry (product owner), 22 Dec 2026: re-recorded after D48 (quadrant labels): \"Yes\" to D48 and merging PR #25 (22 Dec 2026)",
+  "by": "Barry (product owner), 22 Dec 2026: re-recorded after D50 (Eisenhower labels as default, renumbered from D48): \"Make Eisenhower labels the default please\" and \"yes\" to merging PR #27",
   "date": "2026-12-22",
-  "hash": "0e3e990c641e",
-  "inputs": "a502ef336d99"
+  "hash": "8793126e6788",
+  "inputs": "1f2930823c47"
  },
  "04": {
-  "by": "Barry (designer), 22 Dec 2026: re-recorded after D48 (quadrant labels): \"Yes\" to D48 and merging PR #25 (22 Dec 2026)",
+  "by": "Barry (designer), 22 Dec 2026: re-recorded after D50 (Eisenhower labels as default, renumbered from D48): \"Make Eisenhower labels the default please\" and \"yes\" to merging PR #27",
   "date": "2026-12-22",
-  "hash": "24c577e35403",
-  "inputs": "cbd9f4c542b6"
+  "hash": "62b7347f54dc",
+  "inputs": "334de5b6182a"
  }
 }
