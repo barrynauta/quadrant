@@ -1,26 +1,26 @@
 {
  "01": {
-  "by": "Barry (business owner), 21 Dec 2026: re-recorded after the full validation full-r1 was carried: \"yes, approve and merge it\" (full validation full-r1: all 18 questions as proposed, 36 plain corrections as a group)",
-  "date": "2026-12-21",
-  "hash": "72a9c926bcf9",
+  "by": "Barry (business owner), 22 Dec 2026: re-recorded after D48 (quadrant labels): \"Yes\" to D48 and merging PR #25 (22 Dec 2026)",
+  "date": "2026-12-22",
+  "hash": "3e128be63f90",
   "inputs": "e3b0c44298fc"
  },
  "02": {
-  "by": "Barry (business owner and architect), 21 Dec 2026: re-recorded after the full validation full-r1 was carried: \"yes, approve and merge it\" (full validation full-r1: all 18 questions as proposed, 36 plain corrections as a group)",
-  "date": "2026-12-21",
-  "hash": "0942f3e480a1",
-  "inputs": "72a9c926bcf9"
+  "by": "Barry (business owner and architect), 22 Dec 2026: re-recorded after D48 (quadrant labels): \"Yes\" to D48 and merging PR #25 (22 Dec 2026)",
+  "date": "2026-12-22",
+  "hash": "155baf927d0c",
+  "inputs": "3e128be63f90"
  },
  "03": {
-  "by": "Barry (product owner), 21 Dec 2026: re-recorded after the full validation full-r1 was carried: \"yes, approve and merge it\" (full validation full-r1: all 18 questions as proposed, 36 plain corrections as a group)",
-  "date": "2026-12-21",
-  "hash": "3263602c95b1",
-  "inputs": "bc94e9e27868"
+  "by": "Barry (product owner), 22 Dec 2026: re-recorded after D48 (quadrant labels): \"Yes\" to D48 and merging PR #25 (22 Dec 2026)",
+  "date": "2026-12-22",
+  "hash": "0e3e990c641e",
+  "inputs": "a502ef336d99"
  },
  "04": {
-  "by": "Barry (designer), 21 Dec 2026: re-recorded after the full validation full-r1 was carried: \"yes, approve and merge it\" (full validation full-r1: all 18 questions as proposed, 36 plain corrections as a group)",
-  "date": "2026-12-21",
-  "hash": "77b3e3d1c4ff",
-  "inputs": "c954a5457730"
+  "by": "Barry (designer), 22 Dec 2026: re-recorded after D48 (quadrant labels): \"Yes\" to D48 and merging PR #25 (22 Dec 2026)",
+  "date": "2026-12-22",
+  "hash": "24c577e35403",
+  "inputs": "cbd9f4c542b6"
  }
 }

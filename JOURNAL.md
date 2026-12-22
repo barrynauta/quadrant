@@ -213,3 +213,4 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Steps 1 to 4 show as changed since approval until Barry approves this change.
 - The factory already took the steps (runs 1 to 1c; run 2 running on the earlier input): the component needs a new input set, and the built core carries the old default labels until a run picks D48 up.
 - Checks: gherkin, check_ids, check_criteria 0 errors; check_files 9 errors, all em dashes inside tool output (semgrep.json) of the exported runs 1 and 1b, already on main and not from this change.
+- Barry approved D48 ("Yes", 22 Dec 2026); PR #25 merged; steps 1 to 4 re-recorded.
