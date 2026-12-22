@@ -1,0 +1,87 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "serialNumber": "urn:uuid:f85aab28-7935-4d62-a3a4-df7ac6b16596",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-22T09:22:19+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "manufacturer": {
+            "name": "Aqua Security Software Ltd."
+          },
+          "group": "aquasecurity",
+          "name": "trivy",
+          "version": "0.76.2"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "b5651a3c-3c30-4016-9fb1-d26bf01564f5",
+      "type": "application",
+      "name": ".",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:SchemaVersion",
+          "value": "2"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "a54f3b3c-0623-4eea-a57a-48c1a380f50e",
+      "type": "application",
+      "name": "Package.resolved",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:Class",
+          "value": "lang-pkgs"
+        },
+        {
+          "name": "aquasecurity:trivy:Type",
+          "value": "swift"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:swift/github.com/apple/swift-argument-parser@1.8.2",
+      "type": "library",
+      "name": "github.com/apple/swift-argument-parser",
+      "version": "1.8.2",
+      "purl": "pkg:swift/github.com/apple/swift-argument-parser@1.8.2",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "github.com/apple/swift-argument-parser@1.8.2"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "swift"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "a54f3b3c-0623-4eea-a57a-48c1a380f50e",
+      "dependsOn": [
+        "pkg:swift/github.com/apple/swift-argument-parser@1.8.2"
+      ]
+    },
+    {
+      "ref": "b5651a3c-3c30-4016-9fb1-d26bf01564f5",
+      "dependsOn": [
+        "a54f3b3c-0623-4eea-a57a-48c1a380f50e"
+      ]
+    },
+    {
+      "ref": "pkg:swift/github.com/apple/swift-argument-parser@1.8.2",
+      "dependsOn": []
+    }
+  ],
+  "vulnerabilities": []
+}

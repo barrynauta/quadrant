@@ -1,0 +1,3 @@
+import QuadrantAppKit
+
+QuadrantMain.run()
