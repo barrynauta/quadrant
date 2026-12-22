@@ -216,3 +216,4 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Barry approved D50 (then D48) ("Yes", 22 Dec 2026); PR #25 merged; steps 1 to 4 re-recorded.
 - Renumbered D48 to D50 on 22 Dec 2026: D48 was already ADR-003 (phase 0, PR #20) and D49 is the CLI freeze (PR #21, open). check_ids did not catch the duplicate decision id. Ids only, no content change.
 - 22 Dec 2026, later: Barry changed D50 to the Eisenhower labels ("Make Eisenhower labels the default please, but this is really minimal, no need to rerun the tests for this"): Do first (`#urgent`), Schedule (`#important`), Delegate (`#followup`), Eliminate (`#low`). Keys unchanged. Carried to the same places as before; no review round and no factory test rerun, by Barry's instruction.
+- Barry approved D50 ("yes", 22 Dec 2026); PR #27 merged (b454206); steps 1 to 4 re-recorded.
