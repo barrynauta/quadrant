@@ -10,7 +10,7 @@
 | Title | Move the macOS widget out of v2; the app and the CLI share their state in `~/Library/Application Support/Quadrant/` |
 | Author(s) | Claude, from the phase 0 spike, for the architect |
 | Date | 2026-12-22 |
-| Status | Proposed |
+| Status | Accepted (Barry, 22 Dec 2026: "yes"; D48) |
 | Baseline entries affected | D44 (the widget was conditional on the App Group check, O1); D1 phasing (phase 3, macOS widget); ARCHITECTURE 2.1 phase 4; ADR-001 (the widget extension was to stay sandboxed) |
 | Scope | Quadrant (Focus app v2): the app, the `focus` CLI and the widget extension |
 | Evidence | `02-architecture/SPIKE.md` check S9 |
@@ -44,7 +44,7 @@ Covers where the shared state lives and whether the widget is built in v2. Does 
 | Parts and contracts | fewer (no extension, no snapshot file) | as designed | as designed plus an exception |
 | Value lost | the widget only; the menu bar popover covers the day view | none | none |
 
-## 4. Decision (proposed)
+## 4. Decision
 
 Option A. The widget leaves v2. The app and the `focus` CLI share their state in `~/Library/Application Support/Quadrant/`. The widget stories ([Widget] tagged) and their criteria move to a later version and do not count against v2. Option C can be tried later in its own spike if Barry still wants a widget; option B only if the build ever needs an Apple team for another reason.
 
@@ -58,4 +58,4 @@ Option A. The widget leaves v2. The app and the `focus` CLI share their state in
 
 ## 6. Approval
 
-Proposed 22 Dec 2026. Barry (architect) accepts, changes or rejects it.
+Proposed and accepted 22 Dec 2026 by Barry (architect): "yes" to option A. Recorded as D48.
