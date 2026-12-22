@@ -415,7 +415,7 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-40 AC15 (corner) | `focus edit <id of X> --add-note "Bring the receipt"` | exit 0; stored as I3 or I4 (checked in the files); main line as 2.8 |
 | US-40 AC16 (corner) | `focus edit <id of X> --untick-subtask 1 --add-link https://example.org/a --add-subtask "Three"` | exit 0; stored as I3 or I4 (checked in the files); main line as 2.8 |
 | US-41 AC1 (main) | `focus boards --json` | exit 0; `boards` holds exactly Kitchen, Bikes and Choir, in that order (2.2) |
-| US-41 AC2 (main) | `focus matrix Kitchen` | headings with the default labels Urgent and important, Important, Follow-up and Later (U55, D48), then `label.unsorted`, each with its task (2.4) |
+| US-41 AC2 (main) | `focus matrix Kitchen` | headings with the default labels Urgent and important, Important, Follow-up and Later (U55, D50), then `label.unsorted`, each with its task (2.4) |
 | US-41 AC3 (main) | `focus matrix Kitchen` | the plain lines of 2.4 |
 | US-41 AC4 (corner) | `focus edit <id of T> --title "Fix the tap"` | exit 0; stored as I3 or I4 (checked in the files); main line as 2.8 |
 | US-41 AC5 (main) | `focus matrix Kitchen` | label from settings as the quadrant heading (2.4) |
