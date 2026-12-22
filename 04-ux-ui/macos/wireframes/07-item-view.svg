@@ -35,7 +35,7 @@
 <text x="30" y="360" font-size="11" fill="#555" text-anchor="start">Board</text>
 <text x="140" y="360" font-size="11" fill="#222" text-anchor="start">Errands  v</text>
 <text x="30" y="384" font-size="11" fill="#555" text-anchor="start">Quadrant</text>
-<text x="140" y="384" font-size="11" fill="#222" text-anchor="start">Urgent and important  v</text>
+<text x="140" y="384" font-size="11" fill="#222" text-anchor="start">Do first  v</text>
 <text x="30" y="408" font-size="11" fill="#555" text-anchor="start">Duration</text>
 <text x="140" y="408" font-size="11" fill="#222" text-anchor="start">45 min  v</text>
 <text x="30" y="432" font-size="11" fill="#555" text-anchor="start">Subtasks</text>

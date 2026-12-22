@@ -10,17 +10,17 @@ Without a board, `focus matrix` shows the first shown board, here Errands. In a 
 $ focus matrix Errands
 Errands
 
-Urgent and important
+Do first
   m4n5p6q7r8  [ ]  Pay the invoice  due 2026-12-18  overdue 3d
   a1b2c3d4e5  [~]  Write the release note
 
-Important
+Schedule
   7f3k9x2m4q  [ ]  Draft the trip budget  due 2026-12-24  45m
 
-Follow-up
+Delegate
   (no tasks)
 
-Later
+Eliminate
   p3q4r5s6t7  [ ]  Renew the passport  due 2027-06-01
 
 Unsorted
@@ -44,7 +44,7 @@ $ focus matrix Errands --json
   "quadrants": [
     {
       "key": "#urgent",
-      "label": "Urgent and important",
+      "label": "Do first",
       "tasks": [
         {
           "id": "m4n5p6q7r8",
@@ -82,7 +82,7 @@ $ focus matrix Errands --json
     },
     {
       "key": "#important",
-      "label": "Important",
+      "label": "Schedule",
       "tasks": [
         {
           "id": "7f3k9x2m4q",
@@ -119,12 +119,12 @@ $ focus matrix Errands --json
     },
     {
       "key": "#followup",
-      "label": "Follow-up",
+      "label": "Delegate",
       "tasks": []
     },
     {
       "key": "#low",
-      "label": "Later",
+      "label": "Eliminate",
       "tasks": [
         {
           "id": "p3q4r5s6t7",
@@ -175,17 +175,17 @@ Exit code: 0
 $ focus matrix Errands --within month
 Errands
 
-Urgent and important
+Do first
   m4n5p6q7r8  [ ]  Pay the invoice  due 2026-12-18  overdue 3d
   a1b2c3d4e5  [~]  Write the release note
 
-Important
+Schedule
   7f3k9x2m4q  [ ]  Draft the trip budget  due 2026-12-24  45m
 
-Follow-up
+Delegate
   (no tasks)
 
-Later
+Eliminate
   (no tasks)
 
 Unsorted
@@ -211,7 +211,7 @@ $ focus matrix Errands --within month --json
   "quadrants": [
     {
       "key": "#urgent",
-      "label": "Urgent and important",
+      "label": "Do first",
       "tasks": [
         {
           "id": "m4n5p6q7r8",
@@ -249,7 +249,7 @@ $ focus matrix Errands --within month --json
     },
     {
       "key": "#important",
-      "label": "Important",
+      "label": "Schedule",
       "tasks": [
         {
           "id": "7f3k9x2m4q",
@@ -286,12 +286,12 @@ $ focus matrix Errands --within month --json
     },
     {
       "key": "#followup",
-      "label": "Follow-up",
+      "label": "Delegate",
       "tasks": []
     },
     {
       "key": "#low",
-      "label": "Later",
+      "label": "Eliminate",
       "tasks": []
     }
   ],
