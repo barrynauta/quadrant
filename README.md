@@ -1,5 +1,7 @@
 # Quadrant
 
+<img src="media/quadrant-logo.png" width="640" alt="Quadrant: day planner and Eisenhower matrix">
+
 Quadrant is a macOS menu bar app to work through the day one task at a time: an Eisenhower matrix of your tasks, a day view with focus slots, and quick capture. Tasks stay in plain markdown files on your own Mac.
 
 This repository does not hold the app yet. It holds **the specifications, written before a single line of code**, and the record of how they were made.
