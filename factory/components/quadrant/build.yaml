@@ -1,7 +1,7 @@
 # Build profile of quadrant, run 2. Drafted 22 Dec 2026 after phase 0 (02-architecture/SPIKE.md), ADR-003 (D48,
 # widget out of v2) and D49 (the CLI frozen at run 1c). Run 2 extends run 1c (`./factory extend quadrant run1c run2`,
 # SAIL PR #58). The run 1 profile is kept in the run 1c export (factory/components/quadrant/runs/run1c) and in git.
-# Scope below: PROPOSED, waiting for Barry's confirmation.
+# Scope below: confirmed by Barry with the merge of PR #22 (22 Dec 2026).
 component: quadrant
 start: bash stack.sh up
 agents:
@@ -45,6 +45,12 @@ places:
 tests:
   harness: Python 3, behave, black-box (sats/pna); the CLI scenarios of run 1c run unchanged; the app scenarios drive Quadrant.app through the macOS accessibility interface (SAIL macax driver)
   ui_driver: macos-ax
+  ui_isolation:                   # pna SAT: the UI suite runs in a throwaway VM (SAIL docs/ui-vm.md)
+    target: vm
+    image: quadrant-ui
+    user: admin
+    ssh_key: ~/.ssh/quadrant_ui_vm
+    python_bin: ~/suite-venv/bin
   environment:                    # decision E1; each scenario sets its own folders
     APP_CLI: ../../build/work/build/focus
     APP_BUNDLE: ../../build/work/build/Quadrant.app
