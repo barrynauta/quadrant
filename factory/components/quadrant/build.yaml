@@ -1,5 +1,7 @@
-# Build profile of quadrant, run 1. Drafted 21 Dec 2026 at the handover (05-code/HANDOVER.md, step 6);
-# the scope of run 1 (below) was confirmed by Barry on 21 Dec 2026 ("Yes").
+# Build profile of quadrant, run 2. Drafted 22 Dec 2026 after phase 0 (02-architecture/SPIKE.md), ADR-003 (D48,
+# widget out of v2) and D49 (the CLI frozen at run 1c). Run 2 extends run 1c (`./factory extend quadrant run1c run2`,
+# SAIL PR #58). The run 1 profile is kept in the run 1c export (factory/components/quadrant/runs/run1c) and in git.
+# Scope below: PROPOSED, waiting for Barry's confirmation.
 component: quadrant
 start: bash stack.sh up
 agents:
@@ -8,44 +10,57 @@ agents:
     review_45a: sonnet
     design_70c: sonnet
     report_70b: sonnet
-  max_budget_usd: 40      # per agent call
+  max_budget_usd: 60      # per agent call; the app writer does more than run 1's CLI writer
 scope:
-  run: run 1 = phase 1 of ARCHITECTURE 2.1 (D22, D44)
-  build: the shared core (domain model, rules, the arm state machine, the injectable clock), KBStore (the KB backend through the KB write command), the `focus` CLI with every command of I2, the Stint adapter (contract v2 with the v1 fallbacks of AD-29), the contract suite on the KB backend
-  not_built: the macOS app, the folder backend (FolderStore, phase 3) and the widget (phase 4); their criteria have no scenario in run 1 and do not count against it
-  stories: "the 27 [Core] and [CLI] stories: US-05, US-16, US-25, US-27, US-28, US-29, US-30, US-31, US-32, US-34, US-35, US-36, US-38, US-39, US-40, US-41, US-42, US-43, US-44, US-45, US-46, US-47, US-50, US-51, US-52, US-53, US-54; the 26 [macOS] stories wait for run 2"
-  left_out:                # Barry, 21 Dec 2026 ("yes, right now"): criteria of in-scope stories left out of run 1 (SAIL #54)
-    - {reason: "the iCloud folder backend is phase 3", criteria: [US-36/AC1, US-36/AC2, US-36/AC3, US-36/AC4, US-36/AC5, US-36/AC6, US-36/AC7, US-36/AC8, US-36/AC9, US-36/AC10, US-36/AC11, US-25/AC4, US-25/AC5, US-25/AC6, US-25/AC7, US-25/AC10, US-34/AC7, US-43/AC9, US-43/AC10, US-43/AC11, US-44/AC7]}
-    - {reason: "they need the app's scheduler or the app racing the CLI (phase 2)", criteria: [US-30/AC1, US-30/AC2, US-30/AC3, US-30/AC4, US-30/AC5, US-30/AC6, US-30/AC8, US-30/AC10, US-31/AC9, US-31/AC13, US-32/AC13]}
-    - {reason: "they need a test seam of the core that black-box tests do not have (phase 2)", criteria: [US-25/AC8, US-41/AC6, US-41/AC7, US-41/AC8, US-41/AC9, US-41/AC10, US-43/AC12, US-44/AC12]}
-    - {reason: "F1: I5 has no operation that gives a stored task a new id; a step 2 question", criteria: [US-38/AC7]}
-  phase_0: the spike of ARCHITECTURE 2.1 phase 0 (App Group signing, Warp, the Swift mutation tool) is done by hand before run 2; run 1 needs none of it, so mutation score is "not measured" in run 1 (dod test_quality)
+  run: run 2 = phase 2 of ARCHITECTURE 2.1 (D22, D44), as an extension of run 1c (GOOD ENOUGH, 283 of 285)
+  build: the macOS app (menu bar item and popover, the detachable window, the views, quick capture with its global hotkey, the handoff to Claude Code in Warp, settings, first run) and the OS timers that drive the core's arm state machine; on top of run 1c's core, KBStore, CLI and Stint adapter
+  frozen:                 # D49: change only where an app story needs it, list each change in EXTEND-NOTES.md
+    - the `focus` CLI (commands, options, output and exit codes of run 1c)
+    - the core's behaviour as run 1c's suite tests it; moving domain logic from the CLI layer into the core so the app can use it (run 1c design review, NAT-04) is allowed, the CLI's behaviour stays
+  not_built: the folder backend (FolderStore, phase 3) and the macOS widget (out of v2, ADR-003, D48); their criteria do not count against run 2
+  stories: [US-01, US-02, US-03, US-04, US-05, US-06, US-07, US-08, US-09, US-10, US-11, US-12, US-13, US-14, US-15, US-16, US-17, US-18, US-19, US-20, US-21, US-22, US-25, US-26, US-27, US-28, US-29, US-30, US-31, US-32, US-33, US-34, US-35, US-36, US-37, US-38, US-39, US-40, US-41, US-42, US-43, US-44, US-45, US-46, US-47, US-48, US-49, US-50, US-51, US-52, US-53, US-54]   # the 25 [macOS] stories and the 27 [Core] and [CLI] stories of run 1c, whose scenarios run again; US-23 (widget) is out (D48)
+  back_in:                # left out of run 1 because they needed the app (phase 2); in scope now
+    - {reason: "the app's scheduler or the app racing the CLI", criteria: [US-30/AC1, US-30/AC2, US-30/AC3, US-30/AC4, US-30/AC5, US-30/AC6, US-30/AC8, US-30/AC10, US-31/AC9, US-31/AC13, US-32/AC13]}
+    - {reason: "a test seam of the core that the app run provides", criteria: [US-25/AC8, US-41/AC6, US-41/AC7, US-41/AC8, US-41/AC9, US-41/AC10, US-43/AC12, US-44/AC12]}
+    - {reason: "FD20: the requested entry that blocks other entries, tested with the app's scheduler", criteria: []}
+  left_out:
+    - {reason: "the iCloud folder backend is phase 3 (run 1 list, unchanged)", criteria: [US-36/AC1, US-36/AC2, US-36/AC3, US-36/AC4, US-36/AC5, US-36/AC6, US-36/AC7, US-36/AC8, US-36/AC9, US-36/AC10, US-36/AC11, US-25/AC4, US-25/AC5, US-25/AC6, US-25/AC7, US-25/AC10, US-34/AC7, US-43/AC9, US-43/AC10, US-43/AC11, US-44/AC7]}
+    - {reason: "app criteria that need the folder backend (phase 3)", criteria: [US-04/AC13, US-19/AC9, US-37/AC2, US-37/AC4, US-37/AC5, US-37/AC9, US-37/AC15, US-49/AC2, US-49/AC8, US-49/AC11]}
+    - {reason: "FD14: no operation gives a stored task a new id on the KB backend", criteria: [US-38/AC7]}
+  notes:
+    - US-20/AC13 (design tokens in the UI code) covers the app only; the widget part has no code in v2 (D48)
+    - the shared state of the app and the CLI is ~/Library/Application Support/Quadrant/, not an App Group container (ADR-003, spike S9)
+  phase_0: "done 22 Dec 2026 (SPIKE.md S1 to S14); open for later runs: iCloud conflict copy names (P7, phase 3), UI timing by signposts (P9, measured in this run)"
 stack:
-  language: Swift 6.4 (Swift 6 language mode, complete concurrency checking, NAT-03), swift-argument-parser for the CLI
+  language: Swift 6.4 (Swift 6 language mode, complete concurrency checking, NAT-03); SwiftUI with AppKit where SwiftUI has no API (status item, global hotkey, posting the paste to Warp)
   toolchain: Xcode 27.3, Swift 6.4.4, on macOS 27.2 (Apple M5 Max, Mac17,6), minimum macOS 27 (STD-15)
-  build_system: Swift Package Manager; `swift build -c release`
-  app: none in run 1 (scope above); `stack.sh up` builds the CLI only and prints that the app is not in scope
-  signing: none needed for the CLI in run 1 (local signing and the App Group come with the app, phase 0 spike)
-  stand_ins: the Stint stand-in and the KB write command stand-in as executables of the package, keeping state in files (decision E2)
+  build_system: Swift Package Manager for the core, the CLI and the app executable; `stack.sh up` assembles Quadrant.app (Info.plist with LSUIElement, the CLI inside Contents/Helpers), no Xcode project needed
+  app: Quadrant.app, a menu bar app with a detachable window, outside the App Sandbox with the hardened runtime (ADR-001)
+  signing: the local certificate "Barry Local Code Signing" (D36, STD-10), so the Accessibility and Calendar permissions survive rebuilds; no App Group entitlement (ADR-003)
+  stand_ins: "run 1's Stint and KB write command stand-ins (decision E2); the calendar through a test seam with fixed events (no real Calendar access in the suite); Warp is not driven by the suite: the handoff's text and its target are checked through a test seam, the real paste is a @manual scenario"
   settings: through the test environment variables of decision E1; a release build ignores them
 places:
-  APP_CLI: build/focus            # relative to work/; stack.sh up puts the release CLI here
-  APP_BUNDLE: none                # no app in run 1
+  APP_CLI: build/focus            # relative to work/; as in run 1
+  APP_BUNDLE: build/Quadrant.app  # relative to work/; stack.sh up builds, signs and puts it here
 tests:
-  harness: Python 3, behave, through the CLI on its own data folder per scenario (sats/pna black-box tests); the 53 feature files of step 3 run unchanged (D38), scenarios of [macOS] stories are tagged and skipped in run 1
+  harness: Python 3, behave, black-box (sats/pna); the CLI scenarios of run 1c run unchanged; the app scenarios drive Quadrant.app through the macOS accessibility interface (SAIL macax driver)
+  ui_driver: macos-ax
   environment:                    # decision E1; each scenario sets its own folders
-    APP_CLI: ../../build/work/build/focus   # relative to tests/work, where run.sh runs (fixed 21 Dec 2026 after run 1 stopped at suite)
+    APP_CLI: ../../build/work/build/focus
+    APP_BUNDLE: ../../build/work/build/Quadrant.app
     QUADRANT_STATE_DIR: per scenario, a temporary folder
     QUADRANT_CLOCK: "per scenario, a fixed time (decision E3: expiries use the injected clock, never real waiting)"
     STINT_COMMAND: the Stint stand-in of decision E2
     KB_WRITE_COMMAND: the KB write stand-in of decision E2
-  ui: none in run 1 ('run.sh ui' exits 0 with an empty report that says the app is not in scope of run 1)
-  reset: every scenario has its own state folder and test KB; nothing is shared
-  timing: no scenario waits in real time for more than 5 s (decision E3)
-  load: the full fixture of ARCHITECTURE 7 (10 boards of 500 tasks, a done file of 20,000 tasks, invented test data, STD-12); the CLI targets of decision Q1 (each command under 500 ms, 95th percentile of 20 runs)
+  ui: "'run.sh ui' starts one Quadrant.app per scenario with its own state folder and quits it after; the terminal running the suite needs Accessibility permission (Warp has it, 22 Dec 2026)"
+  reset: every scenario has its own state folder, test KB and app process; nothing is shared
+  timing: no scenario waits in real time for more than 5 s (decision E3); UI timing targets FOC-R67, R68, R72 measured by signposts on the full fixture (P9)
+  load: the full fixture of ARCHITECTURE 7 (10 boards of 500 tasks, a done file per board, invented test data, STD-12); the CLI targets of decision Q1 and the app targets of D28
 finish_line:
-  - the start command succeeds from a clean state and places the CLI at APP_CLI
-  - smoke.sh: on a fresh test KB, add a task, list it, move it to a quadrant, put it on today, complete it, restore it; one rejected command with its exit code
+  - the start command succeeds from a clean state and places the CLI at APP_CLI and the signed app at APP_BUNDLE (`codesign --verify` passes)
+  - "smoke.sh: run 1's CLI smoke, plus: start the app on a fresh test KB, the menu bar item shows, the popover lists a task added through the CLI within 2 s, quit"
   - swift test green with code coverage on, the report kept; line coverage of the core at least 80 % (FOC-R80, dod test_quality)
-  - the contract suite passes on the KB backend
-  - Trivy scan of work/ (Package.resolved); HIGH and CRITICAL fixed or listed with a reason in SECURITY-SCAN.md (Trivy is at /opt/homebrew/bin/trivy)
+  - the whole suite (run 1c's scenarios and the app's) passes on the KB backend; a run 1c scenario that fails is a regression
+  - every change to a frozen part is listed in EXTEND-NOTES.md with the story that needs it
+  - Trivy scan of work/ (Package.resolved); HIGH and CRITICAL fixed or listed with a reason in SECURITY-SCAN.md
+  - mutation score of the core measured with Muter (built from source, SPIKE.md S5; the stand-ins' main.swift files excluded)
