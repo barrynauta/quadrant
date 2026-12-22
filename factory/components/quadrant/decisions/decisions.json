@@ -698,5 +698,227 @@
   "refines": [
    "FD18"
   ]
+ },
+ {
+  "id": "E6",
+  "topic": "Test seam: moving the running clock",
+  "closes": [
+   "R-015"
+  ],
+  "decision": "Test builds only (as E1). `QUADRANT_CLOCK_FILE`: the path of a JSON file `{\"now\": \"<ISO 8601 with offset>\", \"tz\": \"<IANA zone>\"}`, both optional. When the file is written (file event), the app's injected clock jumps to `now` and, with `QUADRANT_CLOCK=running`, runs on from there; a changed `tz` is handled exactly as a system time zone change. Sleep and wake: the test posts the distributed notifications `be.nauta.quadrant.test.willSleep` and `be.nauta.quadrant.test.didWake`; the app handles them as the NSWorkspace sleep and wake notifications. A release build ignores all of it.",
+  "options": [
+   "leave the criteria manual",
+   "the seam as proposed"
+  ],
+  "basis": "Barry, 22 Dec 2026, 16:12: 'Yes' to Claude's proposals 1 to 9.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 2, 22 Dec 2026",
+  "refines": [
+   "E1"
+  ]
+ },
+ {
+  "id": "E7",
+  "topic": "Test seam: weather, photo and network fixtures, request record",
+  "closes": [
+   "R-016"
+  ],
+  "decision": "Test builds only. `QUADRANT_WEATHER_FIXTURE` (E1) holds the Open-Meteo answer body as the real service sends it, or `timeout`. `QUADRANT_PHOTO_FIXTURE` (E1) is a folder of images; each image may have a sidecar `<name>.json` with the fields the app shows (title, author, licence, source URL), standing in for the Wikimedia answer. `QUADRANT_NETWORK`: `online` (default) or `offline` (every outside request fails as with no network). `QUADRANT_NETWORK_LOG`: when set, no request leaves the Mac; each request the app would send is appended as one JSON line `{\"time\", \"service\", \"method\", \"url\"}` (time by the injected clock).",
+  "options": [
+   "leave the criteria manual",
+   "the seam as proposed"
+  ],
+  "basis": "Barry, 22 Dec 2026, 16:12: 'Yes' to Claude's proposals 1 to 9.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 2, 22 Dec 2026",
+  "refines": [
+   "E1"
+  ]
+ },
+ {
+  "id": "E8",
+  "topic": "Test seam: handoff record instead of Warp",
+  "closes": [
+   "R-017"
+  ],
+  "decision": "Test builds only. `QUADRANT_HANDOFF_RECORD`: when set, the app does not write a Warp launch configuration, open Warp, touch the pasteboard or paste; it appends each step it would take as one JSON line `{\"time\", \"step\": \"launchConfig\"|\"open\"|\"marker\"|\"pasteboard\"|\"paste\", ...}` with the content it would use (the configuration text, the URL, the text). `QUADRANT_HANDOFF_MARKER`: `ready` (default: the ready marker appears at once), `never` (to test the time limit of E3) or a delay in seconds.",
+  "options": [
+   "leave the criteria manual",
+   "the seam as proposed"
+  ],
+  "basis": "Barry, 22 Dec 2026, 16:12: 'Yes' to Claude's proposals 1 to 9.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 2, 22 Dec 2026"
+ },
+ {
+  "id": "E9",
+  "topic": "Test seam: calendar fixture format",
+  "closes": [
+   "R-018"
+  ],
+  "decision": "Test builds only. `QUADRANT_CALENDAR_FIXTURE` (E1) is a JSON file `{\"calendars\": [{\"id\", \"name\", \"colour\"}], \"events\": [{\"calendar\", \"title\", \"start\", \"end\", \"allDay\"}]}`, times ISO 8601 with offset; or the words `refused` or `notDetermined`. Which calendars are selected stays the app's own setting, written by the test in `settings.json`. When the file is rewritten (file event), the app handles it as a calendar store change, so 'an event added later' is a rewrite with one more event.",
+  "options": [
+   "leave the criteria manual",
+   "the seam as proposed"
+  ],
+  "basis": "Barry, 22 Dec 2026, 16:12: 'Yes' to Claude's proposals 1 to 9.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 2, 22 Dec 2026",
+  "refines": [
+   "E1"
+  ]
+ },
+ {
+  "id": "E10",
+  "topic": "Test seam: notification record",
+  "closes": [
+   "R-019"
+  ],
+  "decision": "Test builds only. `QUADRANT_NOTIFICATION_LOG`: each notification the app posts is also appended as one JSON line `{\"time\", \"id\", \"title\", \"body\", \"sound\"}`. Posting to Notification Center goes on as usual.",
+  "options": [
+   "leave the criteria manual",
+   "the seam as proposed"
+  ],
+  "basis": "Barry, 22 Dec 2026, 16:12: 'Yes' to Claude's proposals 1 to 9.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 2, 22 Dec 2026"
+ },
+ {
+  "id": "E11",
+  "topic": "Test seam: file watcher off or failing",
+  "closes": [
+   "R-020"
+  ],
+  "decision": "Test builds only. `QUADRANT_WATCH`: `on` (default), `off` (no file events: the app relies on the poll fallback, whose interval the test sets in `settings.json` as E3 allows) or `fail` (starting the watcher fails as if the system refused it, so the app shows what the specs say for a failed watcher).",
+  "options": [
+   "leave the criteria manual",
+   "the seam as proposed"
+  ],
+  "basis": "Barry, 22 Dec 2026, 16:12: 'Yes' to Claude's proposals 1 to 9.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 2, 22 Dec 2026"
+ },
+ {
+  "id": "FD23",
+  "topic": "Hour rows of the day view carry a label",
+  "closes": [
+   "R-021"
+  ],
+  "decision": "Each hour row of the day view has an accessibility label with its hour in 24 hour form (`09:00`), on the element that takes a drop. It helps VoiceOver users as well, and gives the UI suite a drop target that does not depend on pixel positions.",
+  "options": [
+   "leave the criteria manual",
+   "the seam as proposed"
+  ],
+  "basis": "Barry, 22 Dec 2026, 16:12: 'Yes' to Claude's proposals 1 to 9.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "ui",
+   "tests"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 2, 22 Dec 2026"
+ },
+ {
+  "id": "E12",
+  "topic": "Timing targets stay manual in v2",
+  "closes": [
+   "R-022"
+  ],
+  "decision": "The percentile timing criteria (US-04 AC8, US-11 AC4, US-21 AC2,3,7,8) stay `@manual` in v2: timing through the accessibility tree distorts what is measured. They are measured by hand on the named Mac as E5 says. No signpost names are added now.",
+  "options": [
+   "name signposts now",
+   "keep the timing criteria manual in v2"
+  ],
+  "basis": "Barry, 22 Dec 2026, 16:12: 'Yes' to Claude's proposals 1 to 9.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 2, 22 Dec 2026",
+  "refines": [
+   "E5"
+  ]
+ },
+ {
+  "id": "E13",
+  "topic": "Test seam: places and albums; hotkey recorder manual",
+  "closes": [
+   "R-023"
+  ],
+  "decision": "Test builds only. `QUADRANT_PLACES_FIXTURE`: a JSON list of places `[{\"name\", \"latitude\", \"longitude\"}]` standing in for the place search. Albums: each subfolder of `QUADRANT_PHOTO_FIXTURE` (E7) is an album with its folder name. The hotkey recorder stays `@manual` in v2.",
+  "options": [
+   "leave the criteria manual",
+   "the seam as proposed"
+  ],
+  "basis": "Barry, 22 Dec 2026, 16:12: 'Yes' to Claude's proposals 1 to 9.",
+  "status": "follows the owner",
+  "approved_by": "Barry Nauta, 22 Dec 2026",
+  "owner_question": "None: decided by the owner.",
+  "affects": [
+   "tests",
+   "code"
+  ],
+  "level": "nfr",
+  "bp_effect": "none",
+  "added": "after run 2, 22 Dec 2026",
+  "refines": [
+   "E1",
+   "E7"
+  ]
  }
 ]

@@ -108,3 +108,19 @@ Gate (30b, 22 Dec 2026): passed, 0 blockers open, 0 majors without a default.
 | Id | Topic | Decision | Closes | Refines |
 |---|---|---|---|---|
 | FD22 | FD18 on the KB backend | A retry after a crash and an outside edit may exit 0 when the edit is kept (KB write command, FOC-R30); exit 3 stays for the folder backend; nothing lost on either | R-014 | FD18 |
+
+## After run 2 (22 Dec 2026)
+
+The UI writer of run 2 left 90 screen criteria `@manual`, 65 of them for want of a test seam or fixture format (tests/work COVERAGE.md, nine questions). Claude proposed an answer to each; Barry approved all nine (16:12: "Yes"). The questions are run findings R-015 to R-023. The seams are for test builds only, as E1; a release build ignores them.
+
+| Id | Topic | Decision | Closes | Refines |
+|---|---|---|---|---|
+| E6 | Test seam: moving the running clock | `QUADRANT_CLOCK_FILE` (`now`, `tz`) moves the running clock; distributed notifications `...test.willSleep` and `...test.didWake` fake sleep and wake | R-015 | E1 |
+| E7 | Test seam: weather, photo and network fixtures, request record | Weather fixture = the Open-Meteo answer body or `timeout`; photo folder with sidecar JSON; `QUADRANT_NETWORK` online/offline; `QUADRANT_NETWORK_LOG` records requests, none leave the Mac | R-016 | E1 |
+| E8 | Test seam: handoff record instead of Warp | `QUADRANT_HANDOFF_RECORD` logs launchConfig, open, marker, pasteboard and paste instead of doing them; `QUADRANT_HANDOFF_MARKER` ready, never or a delay | R-017 |  |
+| E9 | Test seam: calendar fixture format | Calendar fixture JSON with calendars and events; selection in `settings.json`; a rewrite of the file = a calendar store change | R-018 | E1 |
+| E10 | Test seam: notification record | `QUADRANT_NOTIFICATION_LOG` records every posted notification as a JSON line | R-019 |  |
+| E11 | Test seam: file watcher off or failing | `QUADRANT_WATCH` on, off (poll fallback only) or fail | R-020 |  |
+| FD23 | Hour rows of the day view carry a label | Each hour row of the day view has the accessibility label `HH:00` on the element that takes a drop | R-021 |  |
+| E12 | Timing targets stay manual in v2 | The percentile timing criteria stay manual in v2, measured by hand on the named Mac (E5) | R-022 | E5 |
+| E13 | Test seam: places and albums; hotkey recorder manual | `QUADRANT_PLACES_FIXTURE` JSON list of places; subfolders of the photo fixture are albums; the hotkey recorder stays manual | R-023 | E1, E7 |

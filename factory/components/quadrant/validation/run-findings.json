@@ -124,5 +124,86 @@
   "finding": "Run 1c: the retry exits 0 and keeps the outside edit (the KB write command keeps the outside change, FOC-R30); the FD18 scenarios expected exit 3.",
   "question": "Must the retry also refuse with exit 3 on the KB backend?",
   "evidence": "quadrant-quadrant-run1c, report/REPORT.md failures 1 and 2"
+ },
+ {
+  "id": "R-015",
+  "target": "a running clock, sleep, wake and a time zone change in the app",
+  "rule": "RUN-60",
+  "severity": "major",
+  "finding": "Run 2: No seam moves a running clock or fakes sleep, wake or a time zone change: 10 criteria stay manual (US-01 AC9,10, US-11 AC11, US-13 AC9, US-17 AC6,7,17,21,23, US-18 AC9).",
+  "question": "Which seam moves a running clock, and fakes sleep, wake and a time zone change?",
+  "evidence": "quadrant-quadrant-run2, tests/work/COVERAGE.md, 'Missing decisions (questions)' item 1"
+ },
+ {
+  "id": "R-016",
+  "target": "weather, photo and network fixtures and the request record",
+  "rule": "RUN-60",
+  "severity": "major",
+  "finding": "Run 2: E1 names the weather and photo fixture variables but not their format, and no record of outside requests exists: 15 criteria stay manual (US-01 AC5, US-02 AC1,2,3,5,6,7,9,10,11,13,14,15,16,17).",
+  "question": "What is the format of the weather, photo and network fixtures, and where are requests recorded?",
+  "evidence": "quadrant-quadrant-run2, tests/work/COVERAGE.md, 'Missing decisions (questions)' item 2"
+ },
+ {
+  "id": "R-017",
+  "target": "the Warp handoff seams",
+  "rule": "RUN-60",
+  "severity": "major",
+  "finding": "Run 2: The Warp, marker, pasteboard and paste seams have no names; without them a press drives the real Warp: 12 criteria stay manual (US-10 AC1 to 8, 10 to 13, 15).",
+  "question": "What are the names of the Warp, marker, pasteboard and paste seams of the handoff?",
+  "evidence": "quadrant-quadrant-run2, tests/work/COVERAGE.md, 'Missing decisions (questions)' item 3"
+ },
+ {
+  "id": "R-018",
+  "target": "the calendar fixture format",
+  "rule": "RUN-60",
+  "severity": "major",
+  "finding": "Run 2: E1 names `QUADRANT_CALENDAR_FIXTURE` but not its format: calendar names, the selection and an event added later cannot be set up; 5 criteria stay manual (US-12 AC1,2,4,6,7) and some of US-37.",
+  "question": "What is the calendar fixture format, with calendar names, the selection and an event added later?",
+  "evidence": "quadrant-quadrant-run2, tests/work/COVERAGE.md, 'Missing decisions (questions)' item 4"
+ },
+ {
+  "id": "R-019",
+  "target": "a record of system notifications",
+  "rule": "RUN-60",
+  "severity": "major",
+  "finding": "Run 2: A system notification cannot be read through the app's accessibility tree and no record is named: 4 criteria stay manual (US-03 AC5, US-17 AC13,19, US-49 AC10).",
+  "question": "Where are system notifications recorded?",
+  "evidence": "quadrant-quadrant-run2, tests/work/COVERAGE.md, 'Missing decisions (questions)' item 5"
+ },
+ {
+  "id": "R-020",
+  "target": "switching the file watcher off or making it fail",
+  "rule": "RUN-60",
+  "severity": "major",
+  "finding": "Run 2: No decision says how the watch seam is switched off or made to fail: 3 criteria stay manual (US-11 AC2,3,7).",
+  "question": "How is the watch seam switched off or made to fail?",
+  "evidence": "quadrant-quadrant-run2, tests/work/COVERAGE.md, 'Missing decisions (questions)' item 6"
+ },
+ {
+  "id": "R-021",
+  "target": "a time of day as drop target in the day view",
+  "rule": "RUN-60",
+  "severity": "major",
+  "finding": "Run 2: The day view grid shows no readable hour labels, so a drop point for a drag from the matrix would come from this build: 1 criterion stays manual (US-13 AC3).",
+  "question": "Which label or element gives the time of day on the day view, as a drop target for a drag from the matrix?",
+  "evidence": "quadrant-quadrant-run2, tests/work/COVERAGE.md, 'Missing decisions (questions)' item 7"
+ },
+ {
+  "id": "R-022",
+  "target": "signposts for the timing percentiles",
+  "rule": "RUN-60",
+  "severity": "major",
+  "finding": "Run 2: No signpost names are given and reading through accessibility distorts timing: 6 criteria stay manual (US-04 AC8, US-11 AC4, US-21 AC2,3,7,8).",
+  "question": "Which signposts time the app, for the percentile targets?",
+  "evidence": "quadrant-quadrant-run2, tests/work/COVERAGE.md, 'Missing decisions (questions)' item 8"
+ },
+ {
+  "id": "R-023",
+  "target": "fixtures for places and albums, the hotkey recorder",
+  "rule": "RUN-60",
+  "severity": "major",
+  "finding": "Run 2: No fixture format for places or albums and no described hotkey recorder interaction: US-19 AC3,4 stay manual.",
+  "question": "What fixtures give places and albums, and how does the hotkey recorder take a new hotkey?",
+  "evidence": "quadrant-quadrant-run2, tests/work/COVERAGE.md, 'Missing decisions (questions)' item 9"
  }
 ]
