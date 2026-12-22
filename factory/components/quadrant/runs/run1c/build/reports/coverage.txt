@@ -1,0 +1,56 @@
+Coverage of QuadrantCore (all test targets)
+Filename                      Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ArmEngine.swift                   422                97    77.01%         144                34    76.39%         662                88    86.71%           0                 0         -
+Basics.swift                      244                65    73.36%          78                12    84.62%         352                41    88.35%           0                 0         -
+BoardEngine.swift                 247                65    73.68%          47                 8    82.98%         481                40    91.68%           0                 0         -
+BoardFormat.swift                 419                81    80.67%         131                29    77.86%         559                78    86.05%           0                 0         -
+Clock.swift                        24                 8    66.67%          20                 7    65.00%          37                 8    78.38%           0                 0         -
+DayPlanModel.swift                113                40    64.60%          64                17    73.44%         226                34    84.96%           0                 0         -
+DayRules.swift                     40                 4    90.00%          16                 2    87.50%          66                 5    92.42%           0                 0         -
+EventLog.swift                     48                 4    91.67%          19                 0   100.00%          77                 0   100.00%           0                 0         -
+FileWriter.swift                   74                11    85.14%          23                 3    86.96%          93                11    88.17%           0                 0         -
+Model.swift                        55                 1    98.18%          39                 1    97.44%         137                 1    99.27%           0                 0         -
+OrderedJSON.swift                  77                29    62.34%          10                 2    80.00%          83                12    85.54%           0                 0         -
+Settings.swift                     89                16    82.02%          43                 5    88.37%         132                12    90.91%           0                 0         -
+StateStore.swift                   94                23    75.53%          32                 6    81.25%         162                19    88.27%           0                 0         -
+Store.swift                       147                47    68.03%          51                15    70.59%         242                39    83.88%           0                 0         -
+Timer.swift                        55                10    81.82%          20                 2    90.00%          78                 5    93.59%           0                 0         -
+Trust.swift                        28                 6    78.57%           4                 2    50.00%          25                 2    92.00%           0                 0         -
+Validation.swift                   83                 7    91.57%          20                 0   100.00%          95                 2    97.89%           0                 0         -
+Views.swift                        94                14    85.11%          30                 6    80.00%         137                10    92.70%           0                 0         -
+Workspace.swift                   341                79    76.83%         109                27    75.23%         494                57    88.46%           0                 0         -
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                            2694               607    77.47%         900               178    80.22%        4138               464    88.79%           0                 0         -
+
+Coverage of the whole package
+Filename                               Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+FocusCLIKit/Commands.swift                  36                 0   100.00%          36                 0   100.00%          36                 0   100.00%           0                 0         -
+FocusCLIKit/Output.swift                   123                28    77.24%          39                 8    79.49%         169                24    85.80%           0                 0         -
+FocusCLIKit/Runner.swift                  1047               201    80.80%         314                71    77.39%        1514               138    90.89%           0                 0         -
+QuadrantCore/ArmEngine.swift               422                97    77.01%         144                34    76.39%         662                88    86.71%           0                 0         -
+QuadrantCore/Basics.swift                  244                65    73.36%          78                12    84.62%         352                41    88.35%           0                 0         -
+QuadrantCore/BoardEngine.swift             247                65    73.68%          47                 8    82.98%         481                40    91.68%           0                 0         -
+QuadrantCore/BoardFormat.swift             419                81    80.67%         131                29    77.86%         559                78    86.05%           0                 0         -
+QuadrantCore/Clock.swift                    24                 8    66.67%          20                 7    65.00%          37                 8    78.38%           0                 0         -
+QuadrantCore/DayPlanModel.swift            113                40    64.60%          64                17    73.44%         226                34    84.96%           0                 0         -
+QuadrantCore/DayRules.swift                 40                 4    90.00%          16                 2    87.50%          66                 5    92.42%           0                 0         -
+QuadrantCore/EventLog.swift                 48                 4    91.67%          19                 0   100.00%          77                 0   100.00%           0                 0         -
+QuadrantCore/FileWriter.swift               74                11    85.14%          23                 3    86.96%          93                11    88.17%           0                 0         -
+QuadrantCore/Model.swift                    55                 1    98.18%          39                 1    97.44%         137                 1    99.27%           0                 0         -
+QuadrantCore/OrderedJSON.swift              77                29    62.34%          10                 2    80.00%          83                12    85.54%           0                 0         -
+QuadrantCore/Settings.swift                 89                16    82.02%          43                 5    88.37%         132                12    90.91%           0                 0         -
+QuadrantCore/StateStore.swift               94                23    75.53%          32                 6    81.25%         162                19    88.27%           0                 0         -
+QuadrantCore/Store.swift                   147                47    68.03%          51                15    70.59%         242                39    83.88%           0                 0         -
+QuadrantCore/Timer.swift                    55                10    81.82%          20                 2    90.00%          78                 5    93.59%           0                 0         -
+QuadrantCore/Trust.swift                    28                 6    78.57%           4                 2    50.00%          25                 2    92.00%           0                 0         -
+QuadrantCore/Validation.swift               83                 7    91.57%          20                 0   100.00%          95                 2    97.89%           0                 0         -
+QuadrantCore/Views.swift                    94                14    85.11%          30                 6    80.00%         137                10    92.70%           0                 0         -
+QuadrantCore/Workspace.swift               341                79    76.83%         109                27    75.23%         494                57    88.46%           0                 0         -
+QuadrantSystem/Adapters.swift              193                80    58.55%          53                22    58.49%         245                63    74.29%           0                 0         -
+QuadrantSystem/ProcessRunner.swift          46                 6    86.96%           7                 0   100.00%         101                 7    93.07%           0                 0         -
+kb-write-standin/main.swift                 71                71     0.00%          15                15     0.00%          81                81     0.00%           0                 0         -
+stint-standin/main.swift                    94                94     0.00%          33                33     0.00%         126               126     0.00%           0                 0         -
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                                     4304              1087    74.74%        1397               327    76.59%        6410               903    85.91%           0                 0         -

@@ -115,5 +115,14 @@
   "finding": "Run 1b: AD-06, FOC-R30 and FOC-R75 point different ways; the design review found the edit can be lost (BoardEngine.swift:191, :275) with exit 0.",
   "question": "Conflict exit 3, or outside wins with a notice?",
   "evidence": "quadrant-quadrant-run1b, tests/work/COVERAGE.md gap 6; report/design-review.md finding 2"
+ },
+ {
+  "id": "R-014",
+  "target": "retry of move or done after a crash and an outside edit, KB backend",
+  "rule": "RUN-70",
+  "severity": "major",
+  "finding": "Run 1c: the retry exits 0 and keeps the outside edit (the KB write command keeps the outside change, FOC-R30); the FD18 scenarios expected exit 3.",
+  "question": "Must the retry also refuse with exit 3 on the KB backend?",
+  "evidence": "quadrant-quadrant-run1c, report/REPORT.md failures 1 and 2"
  }
 ]

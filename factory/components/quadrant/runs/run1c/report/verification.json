@@ -1,0 +1,2149 @@
+{
+ "summary": {
+  "component": "quadrant",
+  "run": "quadrant-quadrant-run1c",
+  "result_files": [
+   "~/src/spec-factory-runs/quadrant-quadrant-run1c/tests/work/reports/api.json",
+   "~/src/spec-factory-runs/quadrant-quadrant-run1c/tests/work/reports/load-timings.json",
+   "~/src/spec-factory-runs/quadrant-quadrant-run1c/tests/work/reports/load.json",
+   "~/src/spec-factory-runs/quadrant-quadrant-run1c/tests/work/reports/ui.json"
+  ],
+  "scenarios": 780,
+  "passed": 387,
+  "failed": 4,
+  "skipped": 389,
+  "criteria_live": 285,
+  "criteria_retired_by_decision": 0,
+  "criteria_out_of_scope": 389,
+  "criteria_with_a_scenario": 285,
+  "criteria_all_passing": 283,
+  "decisions": 35,
+  "decisions_with_a_scenario": 5,
+  "decisions_all_passing": 4,
+  "rules_tested": 10,
+  "tags_naming_unknown_criteria": [
+   "US-01/AC1",
+   "US-01/AC10",
+   "US-01/AC11",
+   "US-01/AC12",
+   "US-01/AC13",
+   "US-01/AC2",
+   "US-01/AC3",
+   "US-01/AC4",
+   "US-01/AC5",
+   "US-01/AC6",
+   "US-01/AC7",
+   "US-01/AC8",
+   "US-01/AC9",
+   "US-02/AC1",
+   "US-02/AC10",
+   "US-02/AC11",
+   "US-02/AC12",
+   "US-02/AC13",
+   "US-02/AC14",
+   "US-02/AC15",
+   "US-02/AC16",
+   "US-02/AC17",
+   "US-02/AC2",
+   "US-02/AC3",
+   "US-02/AC4",
+   "US-02/AC5",
+   "US-02/AC6",
+   "US-02/AC7",
+   "US-02/AC8",
+   "US-02/AC9",
+   "US-03/AC1",
+   "US-03/AC2",
+   "US-03/AC3",
+   "US-03/AC4",
+   "US-03/AC5",
+   "US-03/AC6",
+   "US-03/AC7",
+   "US-03/AC8",
+   "US-04/AC1",
+   "US-04/AC10",
+   "US-04/AC11",
+   "US-04/AC12",
+   "US-04/AC13",
+   "US-04/AC14",
+   "US-04/AC15",
+   "US-04/AC2",
+   "US-04/AC3",
+   "US-04/AC4",
+   "US-04/AC5",
+   "US-04/AC6",
+   "US-04/AC7",
+   "US-04/AC8",
+   "US-04/AC9",
+   "US-06/AC1",
+   "US-06/AC10",
+   "US-06/AC2",
+   "US-06/AC3",
+   "US-06/AC4",
+   "US-06/AC5",
+   "US-06/AC6",
+   "US-06/AC7",
+   "US-06/AC8",
+   "US-06/AC9",
+   "US-07/AC1",
+   "US-07/AC2",
+   "US-07/AC3",
+   "US-07/AC4",
+   "US-07/AC5",
+   "US-07/AC6",
+   "US-07/AC7",
+   "US-07/AC8",
+   "US-07/AC9",
+   "US-08/AC1",
+   "US-08/AC10",
+   "US-08/AC11",
+   "US-08/AC12",
+   "US-08/AC2",
+   "US-08/AC3",
+   "US-08/AC4",
+   "US-08/AC5",
+   "US-08/AC6",
+   "US-08/AC7",
+   "US-08/AC8",
+   "US-08/AC9",
+   "US-09/AC1",
+   "US-09/AC10",
+   "US-09/AC11",
+   "US-09/AC12",
+   "US-09/AC13",
+   "US-09/AC14",
+   "US-09/AC15",
+   "US-09/AC16",
+   "US-09/AC17",
+   "US-09/AC18",
+   "US-09/AC19",
+   "US-09/AC2",
+   "US-09/AC20",
+   "US-09/AC21",
+   "US-09/AC22",
+   "US-09/AC23",
+   "US-09/AC24",
+   "US-09/AC25",
+   "US-09/AC3",
+   "US-09/AC4",
+   "US-09/AC5",
+   "US-09/AC6",
+   "US-09/AC7",
+   "US-09/AC8",
+   "US-09/AC9",
+   "US-10/AC1",
+   "US-10/AC10",
+   "US-10/AC11",
+   "US-10/AC12",
+   "US-10/AC13",
+   "US-10/AC14",
+   "US-10/AC15",
+   "US-10/AC2",
+   "US-10/AC3",
+   "US-10/AC4",
+   "US-10/AC5",
+   "US-10/AC6",
+   "US-10/AC7",
+   "US-10/AC8",
+   "US-10/AC9",
+   "US-11/AC1",
+   "US-11/AC10",
+   "US-11/AC11",
+   "US-11/AC2",
+   "US-11/AC3",
+   "US-11/AC4",
+   "US-11/AC5",
+   "US-11/AC6",
+   "US-11/AC7",
+   "US-11/AC8",
+   "US-11/AC9",
+   "US-12/AC1",
+   "US-12/AC2",
+   "US-12/AC3",
+   "US-12/AC4",
+   "US-12/AC5",
+   "US-12/AC6",
+   "US-12/AC7",
+   "US-12/AC8",
+   "US-13/AC1",
+   "US-13/AC10",
+   "US-13/AC11",
+   "US-13/AC12",
+   "US-13/AC13",
+   "US-13/AC14",
+   "US-13/AC2",
+   "US-13/AC3",
+   "US-13/AC4",
+   "US-13/AC5",
+   "US-13/AC6",
+   "US-13/AC7",
+   "US-13/AC8",
+   "US-13/AC9",
+   "US-14/AC1",
+   "US-14/AC10",
+   "US-14/AC11",
+   "US-14/AC12",
+   "US-14/AC2",
+   "US-14/AC3",
+   "US-14/AC4",
+   "US-14/AC5",
+   "US-14/AC6",
+   "US-14/AC7",
+   "US-14/AC8",
+   "US-14/AC9",
+   "US-15/AC1",
+   "US-15/AC10",
+   "US-15/AC11",
+   "US-15/AC12",
+   "US-15/AC13",
+   "US-15/AC14",
+   "US-15/AC2",
+   "US-15/AC3",
+   "US-15/AC4",
+   "US-15/AC5",
+   "US-15/AC6",
+   "US-15/AC7",
+   "US-15/AC8",
+   "US-15/AC9",
+   "US-17/AC1",
+   "US-17/AC10",
+   "US-17/AC11",
+   "US-17/AC12",
+   "US-17/AC13",
+   "US-17/AC14",
+   "US-17/AC15",
+   "US-17/AC16",
+   "US-17/AC17",
+   "US-17/AC18",
+   "US-17/AC19",
+   "US-17/AC2",
+   "US-17/AC20",
+   "US-17/AC21",
+   "US-17/AC22",
+   "US-17/AC23",
+   "US-17/AC3",
+   "US-17/AC4",
+   "US-17/AC5",
+   "US-17/AC6",
+   "US-17/AC7",
+   "US-17/AC8",
+   "US-17/AC9",
+   "US-18/AC1",
+   "US-18/AC10",
+   "US-18/AC11",
+   "US-18/AC2",
+   "US-18/AC3",
+   "US-18/AC4",
+   "US-18/AC5",
+   "US-18/AC6",
+   "US-18/AC7",
+   "US-18/AC8",
+   "US-18/AC9",
+   "US-19/AC1",
+   "US-19/AC10",
+   "US-19/AC11",
+   "US-19/AC12",
+   "US-19/AC13",
+   "US-19/AC14",
+   "US-19/AC15",
+   "US-19/AC16",
+   "US-19/AC17",
+   "US-19/AC18",
+   "US-19/AC19",
+   "US-19/AC2",
+   "US-19/AC20",
+   "US-19/AC21",
+   "US-19/AC22",
+   "US-19/AC23",
+   "US-19/AC3",
+   "US-19/AC4",
+   "US-19/AC5",
+   "US-19/AC6",
+   "US-19/AC7",
+   "US-19/AC8",
+   "US-19/AC9",
+   "US-20/AC1",
+   "US-20/AC10",
+   "US-20/AC11",
+   "US-20/AC12",
+   "US-20/AC13",
+   "US-20/AC14",
+   "US-20/AC2",
+   "US-20/AC3",
+   "US-20/AC4",
+   "US-20/AC5",
+   "US-20/AC6",
+   "US-20/AC7",
+   "US-20/AC8",
+   "US-20/AC9",
+   "US-21/AC1",
+   "US-21/AC10",
+   "US-21/AC2",
+   "US-21/AC3",
+   "US-21/AC4",
+   "US-21/AC5",
+   "US-21/AC6",
+   "US-21/AC7",
+   "US-21/AC8",
+   "US-21/AC9",
+   "US-22/AC1",
+   "US-22/AC2",
+   "US-22/AC3",
+   "US-22/AC4",
+   "US-22/AC5",
+   "US-22/AC6",
+   "US-23/AC1",
+   "US-23/AC10",
+   "US-23/AC11",
+   "US-23/AC12",
+   "US-23/AC13",
+   "US-23/AC2",
+   "US-23/AC3",
+   "US-23/AC4",
+   "US-23/AC5",
+   "US-23/AC6",
+   "US-23/AC7",
+   "US-23/AC8",
+   "US-23/AC9",
+   "US-25/AC10",
+   "US-25/AC4",
+   "US-25/AC5",
+   "US-25/AC6",
+   "US-25/AC7",
+   "US-25/AC8",
+   "US-26/AC1",
+   "US-26/AC10",
+   "US-26/AC11",
+   "US-26/AC12",
+   "US-26/AC13",
+   "US-26/AC14",
+   "US-26/AC15",
+   "US-26/AC16",
+   "US-26/AC17",
+   "US-26/AC2",
+   "US-26/AC3",
+   "US-26/AC4",
+   "US-26/AC5",
+   "US-26/AC6",
+   "US-26/AC7",
+   "US-26/AC8",
+   "US-26/AC9",
+   "US-30/AC1",
+   "US-30/AC10",
+   "US-30/AC2",
+   "US-30/AC3",
+   "US-30/AC4",
+   "US-30/AC5",
+   "US-30/AC6",
+   "US-30/AC8",
+   "US-31/AC13",
+   "US-31/AC9",
+   "US-32/AC13",
+   "US-33/AC1",
+   "US-33/AC2",
+   "US-33/AC3",
+   "US-33/AC4",
+   "US-33/AC5",
+   "US-33/AC6",
+   "US-33/AC7",
+   "US-33/AC8",
+   "US-34/AC7",
+   "US-36/AC1",
+   "US-36/AC10",
+   "US-36/AC11",
+   "US-36/AC2",
+   "US-36/AC3",
+   "US-36/AC4",
+   "US-36/AC5",
+   "US-36/AC6",
+   "US-36/AC7",
+   "US-36/AC8",
+   "US-36/AC9",
+   "US-37/AC1",
+   "US-37/AC10",
+   "US-37/AC11",
+   "US-37/AC12",
+   "US-37/AC13",
+   "US-37/AC14",
+   "US-37/AC15",
+   "US-37/AC16",
+   "US-37/AC17",
+   "US-37/AC2",
+   "US-37/AC3",
+   "US-37/AC4",
+   "US-37/AC5",
+   "US-37/AC6",
+   "US-37/AC7",
+   "US-37/AC8",
+   "US-37/AC9",
+   "US-38/AC7",
+   "US-41/AC10",
+   "US-41/AC6",
+   "US-41/AC7",
+   "US-41/AC8",
+   "US-41/AC9",
+   "US-43/AC10",
+   "US-43/AC11",
+   "US-43/AC12",
+   "US-43/AC9",
+   "US-44/AC12",
+   "US-44/AC7",
+   "US-48/AC1",
+   "US-48/AC2",
+   "US-48/AC3",
+   "US-48/AC4",
+   "US-48/AC5",
+   "US-48/AC6",
+   "US-48/AC7",
+   "US-48/AC8",
+   "US-49/AC1",
+   "US-49/AC10",
+   "US-49/AC11",
+   "US-49/AC12",
+   "US-49/AC13",
+   "US-49/AC14",
+   "US-49/AC15",
+   "US-49/AC2",
+   "US-49/AC3",
+   "US-49/AC4",
+   "US-49/AC5",
+   "US-49/AC6",
+   "US-49/AC7",
+   "US-49/AC8",
+   "US-49/AC9"
+  ],
+  "regressions": 0,
+  "regression_scenarios": 0,
+  "regression_scenarios_passed": 0,
+  "regressions_failed": [],
+  "regressions_without_a_scenario": [],
+  "regressions_retired": {},
+  "regressions_retired_without_a_valid_decision": {},
+  "regressions_ok": true,
+  "rerun": true,
+  "unstable_scenarios": [
+   "US-52 [CLI] Rely on the terminal commands from scripts and agents: US-52 AC8 (corner) (failed, then passed)"
+  ]
+ },
+ "criteria": {
+  "US-05/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-05/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-05/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-05/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-05/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-05/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-05/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-05/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-05/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-16/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-16/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-16/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-16/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-16/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-16/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-16/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-16/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-16/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-25/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-25/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-25/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-25/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-25/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-25/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-27/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-27/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-27/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-27/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-27/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-27/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-27/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-27/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-27/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-27/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-27/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-28/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-28/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-28/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-28/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-28/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-28/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-28/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-28/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-28/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-28/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-29/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-29/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-29/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-29/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-29/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-29/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-29/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-29/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-29/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-30/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-30/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-31/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-31/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-31/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-31/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-31/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-31/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-31/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-31/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-31/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-31/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-31/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-32/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-34/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-34/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-34/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-34/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-34/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-34/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-34/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-34/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-34/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-35/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-38/AC13": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC13": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-39/AC14": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC13": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC14": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC15": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-40/AC16": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-41/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-41/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-41/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-41/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-41/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-41/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-41/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC13": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC14": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC15": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC16": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC17": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC18": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-42/AC19": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-43/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-43/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-43/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-43/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-43/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-43/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-43/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-43/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-44/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-44/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-44/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-44/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-44/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-44/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-44/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-44/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-44/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-44/AC11": {
+   "scenarios": 1,
+   "passed": 0,
+   "failed": 0
+  },
+  "US-45/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC13": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-45/AC14": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-46/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-46/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-46/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-46/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-46/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-46/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-46/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-46/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-46/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-46/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-46/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-47/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-47/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-47/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-47/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-47/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-47/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-47/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-47/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-47/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC13": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC14": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC15": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC16": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-50/AC17": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-51/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-51/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-51/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-51/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-51/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-51/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-51/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-51/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-51/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC8": {
+   "scenarios": 1,
+   "passed": 0,
+   "failed": 1
+  },
+  "US-52/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC13": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-52/AC14": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-53/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-53/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-53/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-53/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-53/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-53/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-53/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-53/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-53/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-53/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-53/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC2": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC3": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC4": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC5": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC6": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC7": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC8": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC10": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC11": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC12": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC13": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "US-54/AC14": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  }
+ },
+ "decisions": {
+  "FD1": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD2": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD3": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD4": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD5": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD6": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD7": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD8": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "E1": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "E2": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "E3": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "E4": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "E5": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "Q1": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "Q2": {
+   "scenarios": 24,
+   "passed": 24,
+   "failed": 0
+  },
+  "Q3": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "Q4": {
+   "scenarios": 12,
+   "passed": 10,
+   "failed": 2
+  },
+  "Q5": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "Q6": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "Q7": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "Q8": {
+   "scenarios": 5,
+   "passed": 5,
+   "failed": 0
+  },
+  "Q9": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "FD9": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD10": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD11": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD12": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD13": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD14": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD15": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD16": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD17": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD18": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD19": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD20": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  },
+  "FD21": {
+   "scenarios": 0,
+   "passed": 0,
+   "failed": 0
+  }
+ },
+ "rules": {
+  "NAT-06": {
+   "scenarios": 20,
+   "passed": 16,
+   "failed": 0
+  },
+  "NAT-07": {
+   "scenarios": 11,
+   "passed": 9,
+   "failed": 0
+  },
+  "NAT-08": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  },
+  "NAT-09": {
+   "scenarios": 109,
+   "passed": 96,
+   "failed": 0
+  },
+  "NAT-15": {
+   "scenarios": 331,
+   "passed": 303,
+   "failed": 2
+  },
+  "NAT-16": {
+   "scenarios": 8,
+   "passed": 8,
+   "failed": 0
+  },
+  "NAT-18": {
+   "scenarios": 40,
+   "passed": 40,
+   "failed": 0
+  },
+  "NAT-19": {
+   "scenarios": 1,
+   "passed": 0,
+   "failed": 0
+  },
+  "NAT-20": {
+   "scenarios": 1,
+   "passed": 0,
+   "failed": 0
+  },
+  "OWT-A09": {
+   "scenarios": 1,
+   "passed": 1,
+   "failed": 0
+  }
+ },
+ "failed": [
+  {
+   "feature": "Owner decisions after run 1b (own scenarios, patch round 2)",
+   "name": "move after an outside edit between its two writes is a conflict and loses nothing",
+   "tags": [
+    "FD18",
+    "Q4",
+    "FOC-R75",
+    "FOC-R30",
+    "AD-06",
+    "negative"
+   ],
+   "status": "failed",
+   "file": "features/own/after_run1b.feature:66",
+   "key": "features/own/after_run1b.feature|move after an outside edit between its two writes is a conflict and loses nothing|0"
+  },
+  {
+   "feature": "Owner decisions after run 1b (own scenarios, patch round 2)",
+   "name": "done after an outside edit between its two writes is a conflict and loses nothing",
+   "tags": [
+    "FD18",
+    "Q4",
+    "FOC-R75",
+    "FOC-R30",
+    "AD-06",
+    "negative"
+   ],
+   "status": "failed",
+   "file": "features/own/after_run1b.feature:74",
+   "key": "features/own/after_run1b.feature|done after an outside edit between its two writes is a conflict and loses nothing|0"
+  },
+  {
+   "feature": "US-38 [Core] Give every task a stable id",
+   "name": "US-38 AC7 (main)",
+   "tags": [
+    "US-38",
+    "P1",
+    "NAT-15",
+    "AC_US-38_AC7",
+    "main",
+    "FOC-R02",
+    "AD-06"
+   ],
+   "status": "failed",
+   "file": "features/specified/US-38.feature:58",
+   "key": "features/specified/US-38.feature|US-38 AC7 (main)|0"
+  },
+  {
+   "feature": "US-52 [CLI] Rely on the terminal commands from scripts and agents",
+   "name": "US-52 AC8 (corner)",
+   "tags": [
+    "US-52",
+    "P1",
+    "NAT-15",
+    "AC_US-52_AC8",
+    "corner",
+    "FOC-R83",
+    "I2"
+   ],
+   "status": "failed",
+   "file": "features/specified/US-52.feature:60",
+   "key": "features/specified/US-52.feature|US-52 AC8 (corner)|0",
+   "flaky": true
+  }
+ ]
+}

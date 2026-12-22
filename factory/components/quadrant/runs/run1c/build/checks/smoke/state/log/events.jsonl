@@ -1,0 +1,8 @@
+{"t":"2026-12-22T02:34:52+01:00","event":"backendSwitched","source":"cli:smoke","taskId":null,"boardId":null,"hash":null,"error":"kb"}
+{"t":"2026-12-22T02:34:52+01:00","event":"commandPathSet","source":"cli:smoke","taskId":null,"boardId":null,"hash":null,"error":"kbWriteCommand"}
+{"t":"2026-12-22T02:34:52+01:00","event":"write","source":"cli:smoke","taskId":"s1m2k3t4e5","boardId":"Inbox","hash":"9b3c7488ebeaf782d7b5fc34c20ec73876547012dafc8ab648b16389435c9d33","error":null}
+{"t":"2026-12-22T02:34:52+01:00","event":"write","source":"cli:smoke","taskId":"s1m2k3t4e5","boardId":"Inbox","hash":"c299f27ece4ed1e082dd73e6abf6aee582f9e89a19a94d7f4424f74ff7f816b4","error":null}
+{"t":"2026-12-22T02:34:52+01:00","event":"planned","source":"cli:smoke","taskId":"s1m2k3t4e5","boardId":"Inbox","hash":null,"error":null}
+{"t":"2026-12-22T02:34:52+01:00","event":"permissionRefused","source":"cli:smoke","taskId":null,"boardId":null,"hash":null,"error":"calendar"}
+{"t":"2026-12-22T02:34:52+01:00","event":"write","source":"cli:smoke","taskId":"s1m2k3t4e5","boardId":"Inbox","hash":"0f73619adf9629270b4b65792ca30d73de201d6be1b4e07d7ab97470433f725c","error":null}
+{"t":"2026-12-22T02:34:52+01:00","event":"write","source":"cli:smoke","taskId":"s1m2k3t4e5","boardId":"Inbox","hash":"c299f27ece4ed1e082dd73e6abf6aee582f9e89a19a94d7f4424f74ff7f816b4","error":null}

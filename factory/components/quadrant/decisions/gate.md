@@ -4,9 +4,9 @@
 
 | Check | Result |
 |---|---|
-| Decisions | 35 (follows the owner 13, follows the specs 16, provisional 6) |
+| Decisions | 36 (follows the owner 14, follows the specs 16, provisional 6) |
 | Blockers closed | 0 of 0 (0 only as accepted risk) |
-| Majors with a default | 16 of 16 |
+| Majors with a default | 17 of 17 |
 | Glossary terms decided | 0 of 0 |
 | Decisions citing unknown finding ids | 0 |
 | AI risk (tier, data level, providers) | passed: minimal, level 1, anthropic-api |
@@ -42,7 +42,7 @@ Each decision lands at the lowest level that can hold it. A business process cha
 | L1: rules, states, validations, messages | 5 | FD1, FD2, FD3, FD16, FD19 |
 | Story criteria: concrete examples, labels and texts | 8 | FD4, FD7, FD9, FD10, FD11, FD14, FD17, FD21 |
 | OpenAPI: fields, status codes, limits, error format | 3 | FD8, FD12, FD15 |
-| Non-functional requirements: quality targets | 11 | Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, FD13, FD18 |
+| Non-functional requirements: quality targets | 12 | Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, FD13, FD18, FD22 |
 | Outer layer, project-wide: API, coding and security guidelines and the technology stack (libraries, versions, repository layout) | 0 |  |
 | Technical design: security, resilience, logging, integration mechanics | 0 |  |
 | Glossary: terms and names | 1 | FD6 |

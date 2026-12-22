@@ -1,0 +1,14 @@
+command                              p50 ms   p95 ms
+boards                                 42.9    209.0
+matrix                                 12.9     16.0
+home                                   46.8     48.1
+list                                   52.6     56.0
+list --json                            75.2     82.3
+show 0700000000                        42.3     47.7
+completed                             177.6    199.3
+day                                     7.6      8.5
+status                                  7.7     15.7
+log                                     7.0     14.2
+edit 0700000000 --add-note timing      56.4    206.3
+move 0700000000 --quadrant low         55.8     57.4
+plan 0700000000 --at 15:00             43.2     44.2
