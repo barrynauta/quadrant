@@ -206,11 +206,13 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 
 - Steps 1 to 4 re-recorded as approved after the carry (Barry: "yes, approve and merge it"); validation/approvals.json.
 
-## D48: quadrant labels (2026-12-22)
+## D50: quadrant labels (first numbered D48) (2026-12-22)
 
-- Barry renamed his own task cells on 22 Dec 2026 ("Urgent = urgent and important"; "important should be linked to important") and asked for the same in Quadrant. Recorded as D48: the default labels are "Urgent and important" (`#urgent`), "Important" (`#important`), "Follow-up" (`#followup`) and "Later" (`#low`). The stored keys do not change. Carried by hand by the orchestrator (session 8be79675), labels only.
+- Barry renamed his own task cells on 22 Dec 2026 ("Urgent = urgent and important"; "important should be linked to important") and asked for the same in Quadrant. Recorded as D50: the default labels are "Urgent and important" (`#urgent`), "Important" (`#important`), "Follow-up" (`#followup`) and "Later" (`#low`). The stored keys do not change. Carried by hand by the orchestrator (session 8be79675), labels only.
 - Step 1: FOC-R06. Step 2: ARCHITECTURE 6.12 quadrants row. Step 3: US-27 AC2, US-41 AC2, feature files regenerated. Step 4: SURFACES SF3 E12, COMMANDS section 5 (US-41 AC2 row), CLI examples (completed, home, list, matrix), wireframes 05, 07, 12, 14. No new ids, no criteria added or removed.
 - Steps 1 to 4 show as changed since approval until Barry approves this change.
 - The factory already took the steps (runs 1 to 1c; run 2 running on the earlier input): the component needs a new input set, and the built core carries the old default labels until a run picks D48 up.
 - Checks: gherkin, check_ids, check_criteria 0 errors; check_files 9 errors, all em dashes inside tool output (semgrep.json) of the exported runs 1 and 1b, already on main and not from this change.
-- Barry approved D48 ("Yes", 22 Dec 2026); PR #25 merged; steps 1 to 4 re-recorded.
+- Barry approved D50 (then D48) ("Yes", 22 Dec 2026); PR #25 merged; steps 1 to 4 re-recorded.
+- Renumbered D48 to D50 on 22 Dec 2026: D48 was already ADR-003 (phase 0, PR #20) and D49 is the CLI freeze (PR #21, open). check_ids did not catch the duplicate decision id. Ids only, no content change.
+- 22 Dec 2026, later: Barry changed D50 to the Eisenhower labels ("Make Eisenhower labels the default please, but this is really minimal, no need to rerun the tests for this"): Do first (`#urgent`), Schedule (`#important`), Delegate (`#followup`), Eliminate (`#low`). Keys unchanged. Carried to the same places as before; no review round and no factory test rerun, by Barry's instruction.

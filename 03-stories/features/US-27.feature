@@ -15,7 +15,7 @@ Feature: US-27 [CLI] Read my boards and tasks in the terminal
 
   @AC_US-27_AC2 @main @FOC-R58 @I2 @I1 @read
   Scenario: US-27 AC2 (main)
-    Given the configured quadrants are the defaults: the keys `#urgent`, `#important`, `#followup` and `#low` with the labels Urgent and important, Important, Follow-up and Later
+    Given the configured quadrants are the defaults: the keys `#urgent`, `#important`, `#followup` and `#low` with the labels Do first, Schedule, Delegate and Eliminate
     And the board "Errands" holds tasks with each of these keys and one task without a key
     When I run `focus matrix Errands`
     Then the output shows each quadrant by its label with its tasks, and an unsorted part with the task without a key
