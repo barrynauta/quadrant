@@ -10,7 +10,7 @@ Without a board, `focus matrix` shows the first shown board, here Errands. In a 
 $ focus matrix Errands
 Errands
 
-Urgent
+Urgent and important
   m4n5p6q7r8  [ ]  Pay the invoice  due 2026-12-18  overdue 3d
   a1b2c3d4e5  [~]  Write the release note
 
@@ -20,7 +20,7 @@ Important
 Follow-up
   (no tasks)
 
-Low
+Later
   p3q4r5s6t7  [ ]  Renew the passport  due 2027-06-01
 
 Unsorted
@@ -44,7 +44,7 @@ $ focus matrix Errands --json
   "quadrants": [
     {
       "key": "#urgent",
-      "label": "Urgent",
+      "label": "Urgent and important",
       "tasks": [
         {
           "id": "m4n5p6q7r8",
@@ -124,7 +124,7 @@ $ focus matrix Errands --json
     },
     {
       "key": "#low",
-      "label": "Low",
+      "label": "Later",
       "tasks": [
         {
           "id": "p3q4r5s6t7",
@@ -175,7 +175,7 @@ Exit code: 0
 $ focus matrix Errands --within month
 Errands
 
-Urgent
+Urgent and important
   m4n5p6q7r8  [ ]  Pay the invoice  due 2026-12-18  overdue 3d
   a1b2c3d4e5  [~]  Write the release note
 
@@ -185,7 +185,7 @@ Important
 Follow-up
   (no tasks)
 
-Low
+Later
   (no tasks)
 
 Unsorted
@@ -211,7 +211,7 @@ $ focus matrix Errands --within month --json
   "quadrants": [
     {
       "key": "#urgent",
-      "label": "Urgent",
+      "label": "Urgent and important",
       "tasks": [
         {
           "id": "m4n5p6q7r8",
@@ -291,7 +291,7 @@ $ focus matrix Errands --within month --json
     },
     {
       "key": "#low",
-      "label": "Low",
+      "label": "Later",
       "tasks": []
     }
   ],

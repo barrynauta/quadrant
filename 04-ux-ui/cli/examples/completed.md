@@ -8,7 +8,7 @@ Newest completion first. `hiddenCount` is always 0: the Done list is never filte
 
 ```console
 $ focus completed
-q9w8e7r6t5  [x]  Renew the library card  Errands  Low  done 2026-12-21 09:12
+q9w8e7r6t5  [x]  Renew the library card  Errands  Later  done 2026-12-21 09:12
 ```
 
 Exit code: 0

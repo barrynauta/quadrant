@@ -2,13 +2,13 @@
 
 Every example runs on the fixture of [README.md](README.md): clock 2026-12-21 10:00, time zone Europe/Brussels, KB backend, boards Errands, Garden and Books (hidden).
 
-Only the home quadrants (Urgent and Important by default) of the shown boards; Read the docs on the hidden board Books is not listed. Within a quadrant: by due date, then board order, then file order.
+Only the home quadrants (Urgent and important, and Important, by default) of the shown boards; Read the docs on the hidden board Books is not listed. Within a quadrant: by due date, then board order, then file order.
 
 ## The home list
 
 ```console
 $ focus home
-Urgent
+Urgent and important
   m4n5p6q7r8  [ ]  Pay the invoice  Errands  due 2026-12-18  overdue 3d
   r5s6t7v8w9  [ ]  Prune the roses  Garden  due 2026-12-23
   a1b2c3d4e5  [~]  Write the release note  Errands
@@ -28,7 +28,7 @@ $ focus home --json
   "quadrants": [
     {
       "key": "#urgent",
-      "label": "Urgent",
+      "label": "Urgent and important",
       "tasks": [
         {
           "id": "m4n5p6q7r8",

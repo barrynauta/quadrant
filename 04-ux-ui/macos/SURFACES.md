@@ -294,7 +294,7 @@ Purpose: every setting of FOC-R63 and ARCHITECTURE 6.12 (US-19). A settings wind
 | Boards | E9 KB write command | `settings.kbCommand`, `settings.folder.choose` | path text and button (KB only) |
 | Boards | E10 Stint command | `settings.stintCommand`, `settings.folder.choose` | path text and button |
 | Boards | E11 shown boards | `settings.boards.shown` | check box per board, all ticked |
-| Quadrants | E12 quadrant table | `settings.quadrants.label`, `settings.quadrants.key`, `settings.quadrants.onHome` | label field (1 to 30), key read only, on-Home check box; defaults Urgent (`#urgent`), Important (`#important`), Follow-up (`#followup`), Low (`#low`), the first two on Home (U55); the Eisenhower preset, set by editing `settings.json`, is Do first (`#do`), Schedule (`#schedule`), Delegate (`#delegate`), Eliminate (`#eliminate`), all on Home |
+| Quadrants | E12 quadrant table | `settings.quadrants.label`, `settings.quadrants.key`, `settings.quadrants.onHome` | label field (1 to 30), key read only, on-Home check box; defaults Urgent and important (`#urgent`), Important (`#important`), Follow-up (`#followup`), Later (`#low`), the first two on Home (U55, D48); the Eisenhower preset, set by editing `settings.json`, is Do first (`#do`), Schedule (`#schedule`), Delegate (`#delegate`), Eliminate (`#eliminate`), all on Home |
 | Quadrants | E13 add and remove | `settings.quadrants.add`, `settings.quadrants.remove` | buttons, 1 to 6 quadrants |
 | Quadrants | E30 matrix columns in the window (D47) | `settings.quadrants.columns` | pop-up: 1, 2, 3; default 2 |
 | Home | E14 weather place | `settings.weatherPlace` | text field, checked on Return |
