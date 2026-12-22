@@ -1,0 +1,4 @@
+{"schema": 1, "entries": [
+ {"entryId": "e1", "kind": "task", "taskId": "m4n5p6q7r8", "boardId": "Errands", "title": "Pay the invoice", "date": "2026-12-21", "start": "10:30", "end": "11:00", "arm": "armed"},
+ {"entryId": "e2", "kind": "quick", "title": "Lunch", "date": "2026-12-21", "start": "12:00", "end": "12:30", "arm": "unarmed"}
+]}

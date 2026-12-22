@@ -1,0 +1,3 @@
+{"t":"2026-12-21T10:00:00+01:00","args":["--version"],"answer":"version"}
+{"t":"2026-12-21T10:00:00+01:00","args":["start","--until","2026-12-21T10:25+01:00","--break-until","2026-12-21T10:30+01:00","--from","quadrant","--ref","c2d3e4f5g6","--","Call the plumber"],"answer":"accept"}
+{"t":"2026-12-21T10:00:00+01:00","args":["stop"],"answer":"accept"}
