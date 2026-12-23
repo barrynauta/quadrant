@@ -94,6 +94,28 @@ public enum Geocoding {
 }
 
 /// The photo of the day (I10, AD-33).
+/// Operator patch CR-14: NASA's Astronomy Picture of the Day. api.nasa.gov/planetary/apod was retired in
+/// December 2026; NASA's science site serves it now, without a key, one day by YYMMDD. A video day comes with
+/// a still frame in hdurl, so every day has an image. Only images on assets.science.nasa.gov are shown.
+public enum NasaPicture {
+    public static let imageHost = "assets.science.nasa.gov"
+
+    public static func feedURL(on date: LocalDate) -> URL {
+        URL(string: String(format: "https://science.nasa.gov/wp-json/wp/v2/apod-basic/%02d%02d%02d", date.year % 100, date.month, date.day))!
+    }
+
+    public static func imageURL(feed body: Data) -> URL? {
+        guard body.count <= PhotoOfDay.maxBytes, let any = JSONRead.any(body) else { return nil }
+        guard let o = (any as? [String: Any]) ?? (any as? [[String: Any]])?.first else { return nil }
+        for key in ["hdurl", "url"] {
+            if let text = JSONRead.string(o, key), let url = URL(string: text), allowed(url) { return url }
+        }
+        return nil
+    }
+
+    public static func allowed(_ url: URL) -> Bool { url.scheme == "https" && url.host == imageHost }
+}
+
 public enum PhotoOfDay {
     public static let maxBytes = 10 * 1024 * 1024
     public static let imageHost = "upload.wikimedia.org"

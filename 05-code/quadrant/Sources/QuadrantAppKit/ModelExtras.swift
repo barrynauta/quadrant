@@ -91,6 +91,7 @@ extension AppModel {
 
     private var wikimediaFile: URL { seams.cacheFolder.appendingPathComponent("wikimedia.image") }
     private var albumFile: URL { seams.cacheFolder.appendingPathComponent("album.image") }
+    private var nasaFile: URL { seams.cacheFolder.appendingPathComponent("nasa.image") }
     private var pickFile: URL { seams.cacheFolder.appendingPathComponent("photo.json") }
 
     func refreshPhoto() {
@@ -106,6 +107,10 @@ extension AppModel {
                 await showAlbumPhoto(date)
                 final = true
             case .wikimedia: final = await showWikimedia(date)
+            case .nasa: final = await showNasa(date)
+            case .off:
+                show(nil, credit: nil)
+                final = true
             }
             extras.photoBusy = false
             if final || extras.photoRetried == key { extras.photoKey = key } else {
@@ -135,31 +140,58 @@ extension AppModel {
 
     private func showAlbumPhoto(_ date: LocalDate) async {
         let library = extras.photoLibrary(seams)
-        guard let album = settings.photoAlbum, library.access == .granted else { return show(nil, credit: false) }
-        if let data = kept("photos", albumFile, date: date, album: album) { return show(data, credit: false) }
+        guard let album = settings.photoAlbum, library.access == .granted else { return show(nil, credit: nil) }
+        if let data = kept("photos", albumFile, date: date, album: album) { return show(data, credit: nil) }
         let data = await library.photo(on: date, album: album)
         if let data { keep(data, source: "photos", file: albumFile, date: date, album: album) }
-        show(data, credit: false)
+        show(data, credit: nil)
     }
 
     /// False when the picture of this day is still missing, so it is asked again.
     private func showWikimedia(_ date: LocalDate) async -> Bool {
+        let credit = TX("home.photo.wikimedia")
         if let data = kept("wikimedia", wikimediaFile, date: date, album: nil) {
-            show(data, credit: true)
+            show(data, credit: credit)
             return true
         }
         if let data = try? await extras.network(seams).pictureOfDay(on: date), Self.thumbnail(data) != nil {
             keep(data, source: "wikimedia", file: wikimediaFile, date: date, album: nil)
-            show(data, credit: true)
+            show(data, credit: credit)
             return true
         }
-        if let old = try? Data(contentsOf: wikimediaFile) { show(old, credit: true) } else { await showAlbumPhoto(date) }
+        if let old = try? Data(contentsOf: wikimediaFile) { show(old, credit: credit) } else { await showAlbumPhoto(date) }
         return false
     }
 
-    private func show(_ data: Data?, credit: Bool) {
+    /// CR-14: NASA publishes on US Eastern time, so early in a European morning today's picture is not there
+    /// yet: then yesterday's is shown, and today's is asked again. A video day keeps the last picture.
+    private func showNasa(_ date: LocalDate) async -> Bool {
+        let credit = TX("home.photo.nasa")
+        if let data = kept("nasa", nasaFile, date: date, album: nil) {
+            show(data, credit: credit)
+            return true
+        }
+        let web = extras.network(seams)
+        if let data = try? await web.nasaPicture(on: date), Self.thumbnail(data) != nil {
+            keep(data, source: "nasa", file: nasaFile, date: date, album: nil)
+            show(data, credit: credit)
+            return true
+        }
+        if let data = try? await web.nasaPicture(on: date.adding(days: -1)), Self.thumbnail(data) != nil {
+            store(data, at: nasaFile)
+            show(data, credit: credit)
+        } else if let old = try? Data(contentsOf: nasaFile) {
+            show(old, credit: credit)
+        } else {
+            show(nil, credit: nil)
+        }
+        return false
+    }
+
+    private func show(_ data: Data?, credit: String?) {
         photo = data.flatMap(Self.thumbnail)
-        photoCredit = credit && photo != nil
+        photoCredit = credit != nil && photo != nil
+        photoCreditText = photoCredit ? (credit ?? "") : ""
     }
 
     /// A small decoded copy: the band never shows more pixels, and the app stays under its memory limit.

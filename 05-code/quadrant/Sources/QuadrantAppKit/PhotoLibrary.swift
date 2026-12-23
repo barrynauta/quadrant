@@ -92,7 +92,7 @@ struct PhotoLibrary: Sendable {
 
 /// The two web sources, or their fixtures (E7, E13). In test mode, and while requests are recorded, nothing leaves the Mac.
 struct WebSources: Sendable {
-    enum Service: String { case weather, geocoding, wikimedia }
+    enum Service: String { case weather, geocoding, wikimedia, nasa }
     let seams: Seams
 
     private var isFixed: Bool { seams.isTest || seams.value("QUADRANT_NETWORK_LOG") != nil }
@@ -131,6 +131,16 @@ struct WebSources: Sendable {
     private var photoFolder: URL? { seams.value("QUADRANT_PHOTO_FIXTURE").map { URL(fileURLWithPath: $0, isDirectory: true) } }
 
     /// The picture of the day. The image comes from one host only (US-02 AC16).
+    /// CR-14: NASA's picture of the day; in test mode the answer of QUADRANT_NASA_FIXTURE (with nasa.jpg next to it).
+    func nasaPicture(on date: LocalDate) async throws -> Data {
+        let feedFile = seams.value("QUADRANT_NASA_FIXTURE").map { URL(fileURLWithPath: $0) }
+        let feed = try await get(.nasa, NasaPicture.feedURL(on: date), maxBytes: PhotoOfDay.maxBytes, timeout: 10) { feedFile.flatMap { try? Data(contentsOf: $0) } }
+        guard let url = NasaPicture.imageURL(feed: feed) else { throw HTTPFetcher.Problem.unavailable }
+        return try await get(.nasa, url, maxBytes: PhotoOfDay.maxBytes, timeout: 10) {
+            feedFile.flatMap { try? Data(contentsOf: $0.deletingLastPathComponent().appendingPathComponent("nasa.jpg")) }
+        }
+    }
+
     func pictureOfDay(on date: LocalDate) async throws -> Data {
         let picture = isFixed ? fixedPicture(on: date) : nil
         let feed = try await get(.wikimedia, PhotoOfDay.feedURL(on: date), maxBytes: PhotoOfDay.maxBytes, timeout: 10) { picture?.feed }

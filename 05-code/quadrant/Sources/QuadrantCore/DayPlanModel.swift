@@ -52,10 +52,12 @@ public struct DayEntry: Equatable, Sendable {
     public var done: Bool
     /// Operator patch CR-09: free text details of a quick item.
     public var notes: String?
+    /// Operator patch CR-13 (23 Dec 2026): a notification when the item starts and when it ends.
+    public var bell: Bool
 
     public init(entryId: String, kind: Kind, taskId: String?, boardId: String?, title: String?, date: LocalDate,
                 startMinute: Int, lengthMinutes: Int, arm: ArmState = .unarmed, armedAt: Date? = nil,
-                timer: TimerLink? = nil, done: Bool = false, notes: String? = nil) {
+                timer: TimerLink? = nil, done: Bool = false, notes: String? = nil, bell: Bool = false) {
         self.entryId = entryId
         self.kind = kind
         self.taskId = taskId
@@ -69,6 +71,7 @@ public struct DayEntry: Equatable, Sendable {
         self.timer = timer
         self.done = done
         self.notes = notes
+        self.bell = bell
     }
 
     public var endMinute: Int { startMinute + lengthMinutes }
@@ -198,7 +201,8 @@ public struct DayPlan: @unchecked Sendable {
                         boardId: JSONRead.string(item, "boardId", "board"), title: JSONRead.string(item, "title"),
                         date: date, startMinute: startMinute, lengthMinutes: lengthMinutes, arm: arm,
                         armedAt: JSONRead.string(item, "armedAt").flatMap { TimeMath.parseISO($0)?.date },
-                        timer: timer, done: JSONRead.bool(item, "done") ?? false, notes: JSONRead.string(item, "notes"))
+                        timer: timer, done: JSONRead.bool(item, "done") ?? false, notes: JSONRead.string(item, "notes"),
+                        bell: JSONRead.bool(item, "bell") ?? false)
     }
 
     public func serialized(zone: TimeZone) -> [String: Any] {
@@ -213,6 +217,7 @@ public struct DayPlan: @unchecked Sendable {
             o["boardId"] = e.boardId ?? NSNull()
             o["title"] = e.title ?? NSNull()
             if let n = e.notes, !n.isEmpty { o["notes"] = n }
+            if e.bell { o["bell"] = true }
             o["armedAt"] = e.armedAt.map { TimeMath.iso($0, in: zone) } ?? NSNull()
             if let t = e.timer {
                 var link: [String: Any] = ["from": t.from]

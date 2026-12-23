@@ -131,6 +131,8 @@ enum Token {
 
     enum icon {
         static let menubar = "square.grid.2x2"
+        static let bell = "bell" // CR-13
+        static let bellOn = "bell.fill"
         static let menubarTimer = "timer"
         static let refresh = "arrow.clockwise"
         static let more = "ellipsis.circle"

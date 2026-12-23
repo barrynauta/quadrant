@@ -1,7 +1,8 @@
 import Foundation
 
 public enum ThemeChoice: String, Sendable, CaseIterable { case system, light, dark }
-public enum PhotoSource: String, Sendable, CaseIterable { case photos, wikimedia }
+/// Operator patch CR-14 (23 Dec 2026): NASA's Astronomy Picture of the Day, and off (no photo).
+public enum PhotoSource: String, Sendable, CaseIterable { case photos, wikimedia, nasa, off }
 
 /// The weather place as it is stored: the name and its coordinates with one decimal (AD-32).
 public struct WeatherPlace: Equatable, Sendable {

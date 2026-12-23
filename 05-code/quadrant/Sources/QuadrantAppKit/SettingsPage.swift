@@ -220,6 +220,7 @@ struct HomeTab: View {
         }
         .pickerStyle(.radioGroup)
         RowState(model: model, row: "photoSource")
+        if s.photoSource == .photos { // CR-14: the album only matters for Photos
         Picker(TX("settings.album"), selection: Binding(get: { s.photoAlbum ?? "" }, set: { name in if !name.isEmpty { Task { await model.setAlbum(name) } } })) {
             if s.photoAlbum == nil { Text(TX("duration.none")).tag("") }
             ForEach(model.albums, id: \.self) { Text($0).tag($0) }
@@ -227,6 +228,7 @@ struct HomeTab: View {
         }
         .task { await model.loadAlbums() }
         RowState(model: model, row: "photoAlbum")
+        }
     }
 }
 

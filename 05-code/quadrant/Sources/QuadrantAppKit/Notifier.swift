@@ -15,9 +15,9 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate, @unchecked Sen
 
     private var posts: Bool { !seams.isTest || seams.value("QUADRANT_NOTIFICATION_LOG") != nil }
 
-    func send(title: String, body: String, key: String) {
-        seams.record("notifications.jsonl", ["kind": "notification", "title": title, "body": body, "sound": false, "key": key])
-        seams.record(in: "QUADRANT_NOTIFICATION_LOG", ["id": key, "title": title, "body": body, "sound": false])
+    func send(title: String, body: String, key: String, sound: Bool = false) {
+        seams.record("notifications.jsonl", ["kind": "notification", "title": title, "body": body, "sound": sound, "key": key])
+        seams.record(in: "QUADRANT_NOTIFICATION_LOG", ["id": key, "title": title, "body": body, "sound": sound])
         guard posts, Bundle.main.bundleIdentifier != nil else { return }
         Task {
             let center = UNUserNotificationCenter.current()
@@ -25,7 +25,7 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate, @unchecked Sen
             let content = UNMutableNotificationContent()
             content.title = title
             content.body = body
-            content.sound = nil
+            content.sound = sound ? .default : nil
             try? await center.add(UNNotificationRequest(identifier: key, content: content, trigger: nil))
         }
     }

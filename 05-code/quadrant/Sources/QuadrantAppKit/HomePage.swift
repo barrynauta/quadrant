@@ -51,7 +51,7 @@ struct HomeBand: View {
                 if let weather = model.weather { WeatherTile(model: model, weather: weather) } // its own card (Barry's design sheet, 23 Dec 2026)
                 Spacer(minLength: Token.space.none)
                 VStack(alignment: .trailing, spacing: Token.space.s) {
-                    if model.photoCredit { tile { Text(TX("home.photo.wikimedia")).font(Token.type.caption2).foregroundStyle(Token.color.textPrimary) } }
+                    if model.photoCredit { tile { Text(model.photoCreditText).font(Token.type.caption2).foregroundStyle(Token.color.textPrimary) } }
                     pomodoro
                 }
             }
