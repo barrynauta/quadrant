@@ -178,4 +178,28 @@ func settings(_ raw: [String: Any]) -> Settings {
         #expect(PhotoOfDay.imageURL(feed: feed("https://upload.wikimedia.org.evil.example/a.jpg")) == nil)
         #expect(PhotoOfDay.imageURL(feed: Data("{}".utf8)) == nil)
     }
+
+}
+
+// Operator patch CR-14: NASA's answers as science.nasa.gov gives them (an image day and a video day).
+@Suite("NASA picture of the day") struct NasaPictureTests {
+    @Test func theFeedIsAskedByDay() {
+        #expect(NasaPicture.feedURL(on: LocalDate("2027-01-05")!).absoluteString == "https://science.nasa.gov/wp-json/wp/v2/apod-basic/270105")
+    }
+
+    @Test func anImageDayAndAVideoDayBothGiveTheImage() {
+        let image = #"{"date":"2026-12-23","media_type":"image","url":"https://science.nasa.gov/image-article/apod-2026-december-23/","hdurl":"https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/SNR_G1562_57.png"}"#
+        let video = #"[{"date":"2026-12-22","media_type":"video","url":"https://science.nasa.gov/image-article/apod-2026-december-22/","hdurl":"https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/gaia-frame.png"}]"#
+        #expect(NasaPicture.imageURL(feed: Data(image.utf8))?.lastPathComponent == "SNR_G1562_57.png")
+        #expect(NasaPicture.imageURL(feed: Data(video.utf8))?.lastPathComponent == "gaia-frame.png")
+    }
+
+    @Test func anotherHostOrPlainHTTPIsRefused() {
+        #expect(NasaPicture.imageURL(feed: Data(#"{"hdurl":"https://example.org/x.png","url":"https://science.nasa.gov/page/"}"#.utf8)) == nil)
+        #expect(NasaPicture.imageURL(feed: Data(#"{"hdurl":"http://assets.science.nasa.gov/x.png"}"#.utf8)) == nil)
+    }
+
+    @Test func offAndNasaAreSettings() {
+        #expect(PhotoSource(rawValue: "nasa") == .nasa && PhotoSource(rawValue: "off") == .off)
+    }
 }

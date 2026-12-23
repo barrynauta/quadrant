@@ -94,6 +94,42 @@ extension AppModel {
         }
         if answer.newer { noticeNewer(file: "day.json") }
         plan(next: pass)
+        ringBells()
+    }
+
+    /// Operator patch CR-13: ring the bell of an item at its start and its end. A boundary passed
+    /// more than two minutes ago (the Mac slept, Quadrant was closed) is not rung late.
+    func ringBells() {
+        let now = self.now
+        var next: Date?
+        for e in plan.entries where e.bell && !e.done {
+            let span = e.interval(in: zone)
+            let name = title(of: e)
+            let times = ["title": name, "start": formats.time(minute: e.startMinute), "end": formats.time(minute: e.endMinute % 1440)]
+            for (edge, at) in [("start", span.start), ("end", span.end)] {
+                if at > now { next = min(next ?? at, at); continue }
+                guard now.timeIntervalSince(at) < 120 else { continue }
+                notify(key: "bell:\(edge):\(e.entryId):\(e.date):\(e.startMinute):\(e.lengthMinutes)",
+                       title: TX("notif.bell.\(edge).title", times), body: TX("notif.bell.\(edge).body", times), sound: true)
+            }
+        }
+        if let next {
+            pulse.set(.bell, at: next) { [weak self] in self?.ringBells() }
+        } else {
+            pulse.cancel(.bell)
+        }
+    }
+
+    func toggleBell(_ entry: DayEntry) {
+        let id = entry.entryId
+        Task {
+            _ = await stateWorker.run { [seams] in
+                try? DayTools(seams).state.updateDay(wait: 2) { (day: inout DayPlan) -> Void in
+                    if let i = day.entries.firstIndex(where: { $0.entryId == id }) { day.entries[i].bell.toggle() }
+                }
+            }
+            await refreshDay()
+        }
     }
 
     func notice(_ event: AppScheduler.Event) {

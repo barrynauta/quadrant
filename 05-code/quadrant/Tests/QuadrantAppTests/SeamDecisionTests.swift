@@ -138,6 +138,21 @@ import Testing
         #expect(hosts == (shown ? ["api.wikimedia.org", "upload.wikimedia.org"] : ["api.wikimedia.org"]))
     }
 
+    // Operator patch CR-14: NASA's picture of the day from science.nasa.gov, credited; "off" shows none.
+    @Test func nasaShowsItsPictureWithItsCredit() async throws {
+        try image("nasa.jpg")
+        try write("apod.json", #"{"date": "2026-12-21", "media_type": "image", "title": "A nebula", "url": "https://science.nasa.gov/image-article/apod-x/", "hdurl": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/x.png"}"#)
+        let w = try await AppWorld.started(["QUADRANT_NETWORK_LOG": path("net.jsonl"), "QUADRANT_NASA_FIXTURE": path("apod.json")], settings: ["photoSource": "nasa"])
+        #expect(await w.until { w.model.photoCredit })
+        #expect(w.model.photoCreditText == "NASA Astronomy Picture of the Day")
+        // only NASA's two hosts are asked (the feed address itself is checked in NasaPictureTests)
+        let hosts = Set(lines("net.jsonl").filter { $0["service"] as? String == "nasa" }.compactMap { ($0["url"] as? String).flatMap(URL.init)?.host })
+        #expect(hosts.contains("assets.science.nasa.gov") && hosts.isSubset(of: ["science.nasa.gov", "assets.science.nasa.gov"]))
+        await w.model.choosePhotoSource(.off)
+        #expect(await w.until { w.model.photo == nil && !w.model.photoCredit })
+        #expect(w.model.settings.photoSource == .off)
+    }
+
     @Test("E13: the place search answers from the list, and an unknown place is refused") func places() async throws {
         try write("places.json", #"[{"name": "Ghent", "latitude": 51.05, "longitude": 3.72}]"#)
         let w = try await AppWorld.started(["QUADRANT_PLACES_FIXTURE": path("places.json")])

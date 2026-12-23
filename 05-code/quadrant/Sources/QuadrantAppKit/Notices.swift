@@ -181,9 +181,9 @@ extension AppModel {
     }
 
     /// One quiet system notification per cause (D36, US-49 AC10).
-    func notify(key: String, title: String, body: String) {
+    func notify(key: String, title: String, body: String, sound: Bool = false) {
         guard !notified.contains(key) else { return }
         notified.insert(key)
-        notifier.send(title: title, body: body, key: key)
+        notifier.send(title: title, body: body, key: key, sound: sound)
     }
 }

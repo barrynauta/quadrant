@@ -364,7 +364,10 @@ struct DayBlock: View {
             .contextMenu { if let entry { menu(entry) } } // on the button too, so "show menu" of assistive tools works on it
             .accessibilityLabel(label)
             .accessibilityIdentifier("day.open")
-            if let entry, !entry.done { ArmControl(model: model, entry: entry, title: title, compact: short, reason: reason) }
+            if let entry, !entry.done {
+                BellControl(model: model, entry: entry, title: title)
+                ArmControl(model: model, entry: entry, title: title, compact: short, reason: reason)
+            }
         }
     }
 
@@ -446,6 +449,25 @@ struct DayBlock: View {
 }
 
 /// E10: the tomato. One icon and one word per arm state; the icon alone on a short block.
+/// Operator patch CR-13: a notification at the item's start and end, ticked like arming.
+struct BellControl: View {
+    let model: AppModel
+    let entry: DayEntry
+    let title: String
+
+    var body: some View {
+        Button { model.toggleBell(entry) } label: {
+            Image(systemName: entry.bell ? Token.icon.bellOn : Token.icon.bell)
+                .foregroundStyle(entry.bell ? Token.color.armArmed : Token.color.armUnarmed)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help(TX("bell.help"))
+        .accessibilityLabel(TX(entry.bell ? "bell.on.aria" : "bell.off.aria", ["title": title]))
+        .accessibilityIdentifier("bell")
+    }
+}
+
 struct ArmControl: View {
     let model: AppModel
     let entry: DayEntry

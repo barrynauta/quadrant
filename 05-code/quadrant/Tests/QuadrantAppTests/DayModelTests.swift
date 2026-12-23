@@ -66,6 +66,32 @@ import Testing
         #expect(await w.until { m.timer.active == nil && w.entry("e1")?.arm != .running })
     }
 
+    // Operator patch CR-13: the bell rings once at the start and once at the end, with a sound, never late.
+    @Test func theBellRingsAtStartAndEnd() async throws {
+        let w = try await AppWorld.started()
+        let m = w.model
+        m.toggleBell(w.entry("e1")!)
+        #expect(await w.until { w.entry("e1")?.bell == true && w.text("state/day.json").contains("\"bell\"") })
+        try w.setNow("2026-12-21T10:30:20+01:00")
+        #expect(await w.until { w.text("standin/notifications.jsonl").contains("Pay the invoice starts") })
+        try w.setNow("2026-12-21T11:00:10+01:00")
+        #expect(await w.until { w.text("standin/notifications.jsonl").contains("Pay the invoice ends") })
+        let lines = w.text("standin/notifications.jsonl").components(separatedBy: "\n").filter { $0.contains("bell:") }
+        #expect(lines.count == 2)
+        #expect(lines.allSatisfy { $0.contains("\"sound\":true") })
+        m.toggleBell(w.entry("e1")!)
+        #expect(await w.until { w.entry("e1")?.bell == false && !w.text("state/day.json").contains("\"bell\"") })
+    }
+
+    @Test func aBellIsNotRungLate() async throws {
+        let w = try await AppWorld.started()
+        w.model.toggleBell(w.entry("e1")!)
+        #expect(await w.until { w.entry("e1")?.bell == true })
+        try w.setNow("2026-12-21T12:00:00+01:00")
+        try? await Task.sleep(for: .milliseconds(800))
+        #expect(!w.text("standin/notifications.jsonl").contains("bell:"))
+    }
+
     @Test func aMissedSlotLeavesOneNoticeThatSurvivesARestart() async throws {
         let w = try await AppWorld.started()
         try w.setNow("2026-12-21T11:30:00+01:00")
