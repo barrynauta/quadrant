@@ -198,11 +198,11 @@ Purpose: today's day with calendar events, scheduled tasks and quick items (US-1
 | E7 time grid, 00:00 to 24:00, `size.hour`, scrolled to now; now line on today | hour labels in the locale format | none (container); VoiceOver order: E2 or E3, E4 or E5, E6, then the blocks by start time, then E13 |
 | E8 event block, read only (`color.event`) | title, `day.event.calendar`, `day.entry.time` | `day.event.aria` |
 | E9 task block (`color.task.block`): title, board name, time, done marker | `day.entry.board`, `day.entry.time`, `day.entry.done` | title, board, time and state |
-| E10 tomato control in E9 with its state text beside it; on a block under 30 minutes the compact form: the tomato icon only, the state word in the label and the tooltip (V1) | `arm.unarmed`, `arm.armed`, `arm.requested`, `arm.waiting`, `arm.running`, `arm.missed`, `arm.ended` | the `arm.*.aria` keys (US-20 AC11) |
+| E10 tomato control in E9 and E12 with its state text beside it; on a block under 30 minutes the compact form: the tomato icon only, the state word in the label and the tooltip (V1) | `arm.unarmed`, `arm.armed`, `arm.requested`, `arm.waiting`, `arm.running`, `arm.missed`, `arm.ended` | the `arm.*.aria` keys (US-20 AC11) |
 | E11 overlap marker on E8, E9 or E12 (`icon.overlap`, `color.overlap` edge, text) | `day.overlap` | `day.overlap.aria`, part of the block label (US-15 AC9) |
-| E12 quick item block (`color.quick.block`): title and time, no tomato | `day.entry.time` | `day.quick.aria` |
+| E12 quick item block (`color.quick.block`): title and time, with E10 | `day.entry.time` | `day.quick.aria`, then the arm state |
 | E13 Add quick item button (`icon.addQuick`) | `day.addQuick` | label = text |
-| E14 block context menu: Open task, Arm focus, Disarm or Arm again (as the arm state allows, V1), Move to…, Change length…, Take off my day (tasks); Move to…, Change length…, Rename…, Remove (quick items) | `dayMenu.*` | label = text |
+| E14 block context menu: Open task, Arm focus, Disarm or Arm again (as the arm state allows, V1), Move to…, Change length…, Take off my day (tasks); Arm focus, Disarm or Arm again, Move to…, Change length…, Rename…, Remove (quick items) | `dayMenu.*` | label = text |
 | E15 drag to move (whole block) and drag the bottom edge to resize | none | the menu equivalents of E14 (US-20 AC7) |
 
 States:
@@ -653,7 +653,7 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-13 AC14 | V4 Day: E9 task block with E11 overlap marker |
 | US-14 AC1 | V4 Day: E13 Add quick item, SF7 editor; E12 quick item block |
 | US-14 AC2 | V4 Day: E12 gone after midnight |
-| US-14 AC3 | V4 Day: E12 quick item block has no E10 tomato |
+| US-14 AC3 | V4 Day: E12 quick item block with E10 tomato, armed |
 | US-14 AC4 | SF7 E5 refusal line refuse.quick.limit |
 | US-14 AC5 | V4 Day: E12 quick item block on 22 Dec |
 | US-14 AC6 | V4 Day: E12 quick item block |
@@ -679,7 +679,7 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-15 AC14 | V4 Day: E11 on E9 and on E8 event block |
 | US-17 AC1 | V4 Day: E10 tomato control (compact on a block under 30 minutes) or E14 Arm focus, armed state |
 | US-17 AC2 | V4 Day: E10 running state; no visible element for the request |
-| US-17 AC3 | V4 Day: E10 only on E9 task blocks |
+| US-17 AC3 | V4 Day: E10 on E9 task blocks and E12 quick item blocks, not on E8 events |
 | US-17 AC4 | V4 Day: E10 running; request form not visible |
 | US-17 AC5 | V4 Day: E10 running; request form not visible |
 | US-17 AC6 | V4 Day: E10 running after wake |
