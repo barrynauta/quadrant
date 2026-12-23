@@ -15,7 +15,12 @@ This repository holds **the specifications, written before a single line of code
 
 Get `Quadrant-<version>.zip` from the [newest release](https://github.com/barrynauta/quadrant/releases), unzip it and move `Quadrant.app` to Applications. It needs **macOS 27 on a Mac with Apple silicon**.
 
-- The app is **not notarized**: at the first start, right click it and choose Open (or allow it in System Settings, Privacy and Security).
+- The app is **not notarized**, so macOS blocks the first start. Since macOS 15 a right click and Open no longer gets past this. Do it like this:
+  1. Open Quadrant once; macOS says it cannot check it. Click Done.
+  2. Go to System Settings, Privacy and Security, scroll down to Security and click **Open Anyway** next to Quadrant.
+  3. Open Quadrant again and confirm with Open. macOS asks only this once.
+
+  Or in Terminal, after moving it to Applications: `xattr -dr com.apple.quarantine /Applications/Quadrant.app`
 - For the bell to ring, notifications must be on for Quadrant and Quadrant must be in the Allowed Apps of your Focus: see [For the bell to ring](#build-and-install).
 - Nothing else is needed: Quadrant makes a Work and a Personal board at the first start.
 
@@ -113,7 +118,7 @@ cp -R build/release/Quadrant.app /Applications/
 swift test                # the unit, contract and app model tests
 ```
 
-**The app is not notarized.** `stack.sh` signs with the identity in `QUADRANT_SIGN_IDENTITY`, else ad hoc. macOS warns at the first start: open it with a right click and Open, or allow it in System Settings, Privacy and Security. With an ad hoc signature macOS asks again for permissions (calendars, accessibility) after every rebuild; a self-made code signing certificate in `QUADRANT_SIGN_IDENTITY` avoids that.
+**The app is not notarized.** `stack.sh` signs with the identity in `QUADRANT_SIGN_IDENTITY`, else ad hoc. macOS blocks the first start of a downloaded copy: allow it with Open Anyway in System Settings, Privacy and Security (see [Download](#download)). A copy you build yourself is not quarantined and opens directly. With an ad hoc signature macOS asks again for permissions (calendars, accessibility) after every rebuild; a self-made code signing certificate in `QUADRANT_SIGN_IDENTITY` avoids that.
 
 **What it needs.** Nothing to start: at the first start Quadrant makes a folder `Boards` with the boards Work and Personal in `~/Library/Application Support/Quadrant/`. Optional:
 
