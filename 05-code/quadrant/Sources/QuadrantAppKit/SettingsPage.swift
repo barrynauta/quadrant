@@ -137,6 +137,7 @@ struct BoardsTab: View {
         path("settings.folder", s.folder ?? "", "folder") { await model.chooseFolder(for: s.backend ?? .kb) }
         if s.backend == .kb { path("settings.kbCommand", s.kbWriteCommand ?? "", "kbWriteCommand") { await model.chooseCommand("kbWriteCommand") } }
         path("settings.stintCommand", s.stintCommand, "stintCommand") { await model.chooseCommand("stintCommand") }
+        path("settings.handoffFolder", s.handoffStart, "handoffFolder") { await model.chooseHandoffFolder() } // operator patch, 23 Dec 2026
         Section(TX("settings.boards.shown")) {
             ForEach(model.boards, id: \.id) { board in
                 Toggle(board.title, isOn: Binding(get: { !model.isHidden(board) }, set: { model.setShown(board, $0) })).toggleStyle(.checkbox)
