@@ -99,6 +99,16 @@ extension AppModel {
 
     /// Operator patch CR-13: ring the bell of an item at its start and its end. A boundary passed
     /// more than two minutes ago (the Mac slept, Quadrant was closed) is not rung late.
+    /// A bell is no use when macOS drops Quadrant's notifications: say so once, with the way to fix it.
+    func checkNotificationsAllowed() {
+        Task { if await !notifier.allowed() { noticeNotificationsOff() } }
+    }
+
+    func noticeNotificationsOff() {
+        guard !notices.contains(where: { $0.key == "notificationsOff" }) else { return }
+        raise(NoticeItem(key: "notificationsOff", kind: "notificationsOff", text: TX("notice.notificationsOff"), level: .warning, life: .sticky))
+    }
+
     func ringBells() {
         let now = self.now
         var next: Date?
@@ -113,6 +123,7 @@ extension AppModel {
                        title: TX("notif.bell.\(edge).title", times), body: TX("notif.bell.\(edge).body", times), sound: true)
             }
         }
+        if next != nil, !extras.bellChecked { extras.bellChecked = true; checkNotificationsAllowed() }
         if let next {
             pulse.set(.bell, at: next) { [weak self] in self?.ringBells() }
         } else {
@@ -122,6 +133,7 @@ extension AppModel {
 
     func toggleBell(_ entry: DayEntry) {
         let id = entry.entryId
+        if !entry.bell { checkNotificationsAllowed() }
         Task {
             _ = await stateWorker.run { [seams] in
                 try? DayTools(seams).state.updateDay(wait: 2) { (day: inout DayPlan) -> Void in

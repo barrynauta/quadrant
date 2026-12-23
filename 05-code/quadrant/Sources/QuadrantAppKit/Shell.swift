@@ -60,6 +60,7 @@ final class CapturePanel: NSPanel {
             return handled ? nil : event
         }
         model.notifier.onClick = { [weak self] in self?.model.show(.day); self?.openPopover() }
+        model.notifier.onRefused = { [weak self] in self?.model.noticeNotificationsOff() }
         signal(SIGTERM, SIG_IGN)
         let source = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
         source.setEventHandler { [weak self] in
