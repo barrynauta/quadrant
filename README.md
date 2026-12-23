@@ -8,7 +8,7 @@ This repository holds **the specifications, written before a single line of code
 
 ## A second run
 
-Quadrant is the second run of [Focus Board](https://github.com/barrynauta/focus-board). Focus Board works and I use it every day, but it was vibe coded: features were added when I thought of them, and the requirements live only in the code and in my head.
+Quadrant is the second run of [Focus Board](https://github.com/barrynauta/focus-board). Focus Board worked and I used it every day until Quadrant replaced it on 23 December 2026, but it was vibe coded: features were added when I thought of them, and the requirements lived only in the code and in my head.
 
 This time I want a more structural approach:
 
