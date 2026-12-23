@@ -1,5 +1,7 @@
 # Quadrant
 
+[![License](https://img.shields.io/github/license/barrynauta/quadrant)](LICENSE) ![Platform](https://img.shields.io/badge/platform-macOS%2027%2B-lightgrey?logo=apple) ![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white) [![Release](https://img.shields.io/github/v/release/barrynauta/quadrant?include_prereleases)](https://github.com/barrynauta/quadrant/releases)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/quadrant-logo-dark.png">
   <img src="media/quadrant-logo.png" width="640" alt="Quadrant: day planner and Eisenhower matrix">
