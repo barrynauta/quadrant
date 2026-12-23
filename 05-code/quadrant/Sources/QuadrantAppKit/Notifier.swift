@@ -6,6 +6,19 @@ import UserNotifications
 final class Notifier: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
     private let seams: Seams
     @MainActor var onClick: (@MainActor @Sendable () -> Void)?
+    /// Called when macOS does not let Quadrant show notifications (switched off in System Settings).
+    @MainActor var onRefused: (@MainActor @Sendable () -> Void)?
+
+    /// Whether notifications may be shown now; true in test mode, where nothing is posted.
+    func allowed() async -> Bool {
+        guard posts, Bundle.main.bundleIdentifier != nil else { return true }
+        let center = UNUserNotificationCenter.current()
+        switch await center.notificationSettings().authorizationStatus {
+        case .denied: return false
+        case .notDetermined: return (try? await center.requestAuthorization(options: [.alert, .sound])) == true
+        default: return true
+        }
+    }
 
     init(seams: Seams) {
         self.seams = seams
@@ -21,7 +34,11 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate, @unchecked Sen
         guard posts, Bundle.main.bundleIdentifier != nil else { return }
         Task {
             let center = UNUserNotificationCenter.current()
-            guard (try? await center.requestAuthorization(options: [.alert])) == true else { return }
+            // CR-13: the bell has a sound, so sound is asked for too; a refusal is told to the model
+            guard (try? await center.requestAuthorization(options: sound ? [.alert, .sound] : [.alert])) == true else {
+                await MainActor.run { self.onRefused?() }
+                return
+            }
             let content = UNMutableNotificationContent()
             content.title = title
             content.body = body

@@ -19,6 +19,7 @@ struct ExtrasState {
     var weatherRetried = false
     var weatherAsked: Date?
     var photoBusy = false
+    var bellChecked = false // CR-13: notifications checked once a bell waits
     var photoKey = ""
     var photoRetried = ""
 

@@ -388,6 +388,7 @@ enum AppTextTable {
         "bell.on.aria": "Bell on for {title}: notify at start and end",
         "bell.off.aria": "Bell off for {title}",
         "bell.help": "Notify me when this starts and ends",
+        "notice.notificationsOff": "Notifications are off for Quadrant, so a bell cannot ring. Turn them on in System Settings > Notifications > Quadrant.",
         "notif.missed.body": "{title}, {start} to {end}",
         "notif.stintMissing.title": "Stint is not installed",
         "notif.stintMissing.body": "Focus for {title} could not start.",
