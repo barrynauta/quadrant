@@ -45,6 +45,16 @@ import Testing
         #expect(await w.until { m.editor == nil && w.entry(lunch.entryId)?.title == "Long lunch" && w.entry(lunch.entryId)?.startMinute == 780 && w.entry(lunch.entryId)?.lengthMinutes == 60 })
     }
 
+    // operator patch CR-17: an entry moved to another day says where it went
+    @Test func anEntryMovedToAnotherDaySaysWhere() async throws {
+        let w = try await AppWorld.started()
+        let m = w.model
+        let lunch = m.plan.entries.first { $0.kind == .quick }!
+        let later = TimeMath.localDate(TimeMath.instant(lunch.date, minute: 720, in: m.zone).addingTimeInterval(6 * 86_400), in: m.zone)
+        m.moveEntry(lunch, to: later, start: lunch.startMinute, length: lunch.lengthMinutes)
+        #expect(await w.until { m.notices.contains { $0.kind == "movedToDay" && $0.text.contains(m.formats.longDay(later)) } })
+    }
+
     @Test func aDragOnTheTimelineAddsAQuickItem() async throws {
         let w = try await AppWorld.started()
         let m = w.model

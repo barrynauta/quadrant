@@ -538,7 +538,7 @@ struct DayEditorView: View {
                 }
                 // operator patch CR-16: an opened quick item also changes its start and length
                 if e.kind == .add || e.kind == .move || e.kind == .rename {
-                    DatePicker(TX("editor.field.start"), selection: start, displayedComponents: e.kind == .add ? [.hourAndMinute] : [.date, .hourAndMinute])
+                    DatePicker(TX("editor.field.start"), selection: start, displayedComponents: e.kind == .move ? [.date, .hourAndMinute] : [.hourAndMinute]) // CR-17: an opened quick item keeps its day
                         .datePickerStyle(.stepperField).environment(\.timeZone, model.zone).accessibilityIdentifier("editor.start")
                 }
                 if e.kind == .add || e.kind == .resize || e.kind == .rename {
