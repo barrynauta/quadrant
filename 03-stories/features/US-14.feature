@@ -21,8 +21,8 @@ Feature: US-14 [macOS] Add quick items to my day
   @AC_US-14_AC3 @main @FOC-R41 @FOC-R44
   Scenario: US-14 AC3 (main)
     Given today's day view shows a quick item and a scheduled task
-    When Barry looks at the quick item
-    Then the quick item shows no tomato icon and cannot be armed
+    When Barry clicks the tomato icon of the quick item
+    Then the quick item shows the armed state
 
   @AC_US-14_AC4 @main @FOC-R41 @AD-19
   Scenario: US-14 AC4 (main)

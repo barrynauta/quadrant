@@ -23,7 +23,8 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
   Scenario: US-17 AC3 (main)
     Given today's day view shows a calendar event, a quick item and a scheduled task
     When Barry opens the day view
-    Then only the scheduled task shows a tomato icon
+    Then the scheduled task and the quick item show a tomato icon
+    And the calendar event shows no tomato icon
 
   @AC_US-17_AC4 @main @FOC-R46 @D10
   Scenario: US-17 AC4 (main)
