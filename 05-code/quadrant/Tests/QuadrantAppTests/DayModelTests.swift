@@ -32,6 +32,19 @@ import Testing
         #expect(m.dayEntry(of: pay)?.entryId == "e1")
     }
 
+    /// CR-16: opening a quick item changes its time as well as its title.
+    @Test func anOpenedQuickItemChangesItsTime() async throws {
+        let w = try await AppWorld.started()
+        let m = w.model
+        let lunch = m.plan.entries.first { $0.kind == .quick }!
+        m.editDay(.rename, lunch)
+        m.editor?.title = "Long lunch"
+        m.editor?.start = 13 * 60
+        m.editor?.length = 60
+        m.submitEditor()
+        #expect(await w.until { m.editor == nil && w.entry(lunch.entryId)?.title == "Long lunch" && w.entry(lunch.entryId)?.startMinute == 780 && w.entry(lunch.entryId)?.lengthMinutes == 60 })
+    }
+
     @Test func aDragOnTheTimelineAddsAQuickItem() async throws {
         let w = try await AppWorld.started()
         let m = w.model

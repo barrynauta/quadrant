@@ -536,11 +536,12 @@ struct DayEditorView: View {
                             .accessibilityLabel(TX("editor.field.notes")).accessibilityIdentifier("editor.notes")
                     }
                 }
-                if e.kind == .add || e.kind == .move {
-                    DatePicker(TX("editor.field.start"), selection: start, displayedComponents: e.kind == .move ? [.date, .hourAndMinute] : [.hourAndMinute])
+                // operator patch CR-16: an opened quick item also changes its start and length
+                if e.kind == .add || e.kind == .move || e.kind == .rename {
+                    DatePicker(TX("editor.field.start"), selection: start, displayedComponents: e.kind == .add ? [.hourAndMinute] : [.date, .hourAndMinute])
                         .datePickerStyle(.stepperField).environment(\.timeZone, model.zone).accessibilityIdentifier("editor.start")
                 }
-                if e.kind == .add || e.kind == .resize {
+                if e.kind == .add || e.kind == .resize || e.kind == .rename {
                     LabeledContent(TX("editor.field.length")) {
                         HStack {
                             TextField(TX("editor.field.length"), value: bind(\.length, 30), format: .number).labelsHidden().frame(width: Token.size.numberField)
