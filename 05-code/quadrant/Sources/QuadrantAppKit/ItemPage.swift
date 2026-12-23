@@ -87,6 +87,7 @@ struct ItemFields: View {
             stateRow
             placeRows
             durationRow
+            dayRows
             buttons
             TypedField(model: model, task: task, key: DraftKey(ref: ref, field: .description), label: TX("item.description"), reason: reason, style: .area, showsLabel: true)
             EntryList(model: model, task: task, ref: ref, reason: reason, kind: .subtasks)
@@ -161,16 +162,53 @@ struct ItemFields: View {
         }
     }
 
+    /// Operator patch CR-15 (Barry, 23 Dec 2026): the task's slot on My day is changed from the task itself:
+    /// start (date and time), length, the bell and the tomato. Every change is saved at once.
+    @ViewBuilder private var dayRows: some View {
+        if let id = task.id, let entry = model.dayEntry(of: id) {
+            let title = task.title
+            VStack(alignment: .leading, spacing: Token.space.m) {
+                Text(TX("item.myDay")).font(Token.type.headline).accessibilityAddTraits(.isHeader)
+                DatePicker(TX("editor.field.start"), selection: Binding(
+                    get: { TimeMath.instant(entry.date, minute: entry.startMinute, in: model.zone) },
+                    set: { d in model.moveEntry(entry, to: TimeMath.localDate(d, in: model.zone), start: TimeMath.minuteOfDay(d, in: model.zone), length: entry.lengthMinutes) }),
+                    displayedComponents: [.date, .hourAndMinute])
+                    .datePickerStyle(.stepperField).environment(\.timeZone, model.zone)
+                    .writeControl(TX("editor.field.start"), reason)
+                    .accessibilityIdentifier("item.day.start")
+                LabeledContent(TX("editor.field.length")) {
+                    Stepper(value: Binding(get: { entry.lengthMinutes }, set: { model.moveEntry(entry, to: entry.date, start: entry.startMinute, length: $0) }),
+                            in: model.settings.minimumItemMinutes...1440, step: 5) {
+                        Text(TX("duration.minutes", ["minutes": String(entry.lengthMinutes)]))
+                    }
+                    .writeControl(TX("editor.field.length"), reason)
+                    .accessibilityIdentifier("item.day.length")
+                }
+                HStack(spacing: Token.space.l) {
+                    BellControl(model: model, entry: entry, title: title)
+                    ArmControl(model: model, entry: entry, title: title, compact: false, reason: reason)
+                    Spacer()
+                    Button(TX("dayMenu.takeOff")) { model.removeEntry(entry) }
+                        .writeControl(TX("dayMenu.takeOff"), reason)
+                        .accessibilityIdentifier("item.day.remove")
+                }
+            }
+            .disabled(entry.done || model.isReadOnly(entry))
+        }
+    }
+
     @ViewBuilder private var buttons: some View {
         HStack {
             if task.id != nil, task.state != .done { // operator patch CR-10
                 Button { model.focusNow(task) } label: { Label(TX("item.focusNow"), systemImage: Token.icon.pomodoro) }
                     .accessibilityIdentifier("item.focusNow")
             }
-            Button { model.sendToDay(task) } label: { Label(TX("item.sendToDay"), systemImage: Token.icon.sendToDay) }
-                .writeControl(TX("item.sendToDay"), reason)
-                .disabled(task.id == nil)
-                .accessibilityIdentifier("item.sendToDay")
+            if task.id.flatMap(model.dayEntry(of:)) == nil { // CR-15: once planned, the My day rows take over
+                Button { model.sendToDay(task) } label: { Label(TX("item.sendToDay"), systemImage: Token.icon.sendToDay) }
+                    .writeControl(TX("item.sendToDay"), reason)
+                    .disabled(task.id == nil)
+                    .accessibilityIdentifier("item.sendToDay")
+            }
             if task.id != nil {
                 let text = TX(model.handoffBusy ? "item.sendToClaude.busy" : "item.sendToClaude")
                 Button { model.handoff.send(task) } label: {

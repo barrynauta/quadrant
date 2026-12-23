@@ -17,6 +17,21 @@ import Testing
     }
 
     // Operator patch CR-08: a click or a drag on an empty stretch of the timeline adds a quick item there.
+    /// CR-15: the task page finds the task's slot on My day and changes its timing.
+    @Test func theTaskPageChangesTheTimingOnMyDay() async throws {
+        let w = try await AppWorld.started()
+        let m = w.model
+        #expect(m.dayEntry(of: plumber) == nil)
+        m.sendToDay(w.task(plumber))
+        #expect(await w.until { m.dayEntry(of: plumber) != nil && m.savingEntries.isEmpty })
+        let e = m.dayEntry(of: plumber)!
+        m.moveEntry(e, to: m.today, start: 960, length: e.lengthMinutes)
+        #expect(await w.until { m.dayEntry(of: plumber)?.startMinute == 960 && m.savingEntries.isEmpty })
+        m.moveEntry(m.dayEntry(of: plumber)!, to: m.today, start: 960, length: 50)
+        #expect(await w.until { m.dayEntry(of: plumber)?.lengthMinutes == 50 && m.savingEntries.isEmpty })
+        #expect(m.dayEntry(of: pay)?.entryId == "e1")
+    }
+
     @Test func aDragOnTheTimelineAddsAQuickItem() async throws {
         let w = try await AppWorld.started()
         let m = w.model
