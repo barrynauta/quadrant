@@ -110,6 +110,11 @@ swift test                # the unit, contract and app model tests
 - **Warp and Claude Code**, for "Send to Claude". Claude Code starts in the folder set as "Folder for Claude Code" (default: the boards folder). When Claude Code has not yet trusted that folder, Quadrant does not paste: answer Claude's question, then press Command V.
 - The `focus` command line is inside the app at `Quadrant.app/Contents/Helpers/focus`.
 
+**For the bell to ring**, two macOS settings must allow it:
+
+- **Notifications on for Quadrant**: System Settings > Notifications > Quadrant, with Allow notifications on and the alert style Banners or Alerts. Quadrant asks at the first bell; when notifications are off it shows a warning, because then no bell can ring.
+- **Quadrant allowed in each Focus you use**: System Settings > Focus > (each Focus, such as Personal or Work) > Allowed Apps > add Quadrant. A Focus without Quadrant holds the bell back: it goes to Notification Center without a banner or sound. Quadrant cannot see this, because macOS does not tell an app about Focus without a restricted Apple entitlement.
+
 ## Known issues
 
 - The first-run test `theFirstRunStoresTheKnowledgeBase` fails: it still expects the first-start questions that were removed on 22 Dec 2026 (the app now starts with local boards).
