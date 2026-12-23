@@ -217,3 +217,9 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Renumbered D48 to D50 on 22 Dec 2026: D48 was already ADR-003 (phase 0, PR #20) and D49 is the CLI freeze (PR #21, open). check_ids did not catch the duplicate decision id. Ids only, no content change.
 - 22 Dec 2026, later: Barry changed D50 to the Eisenhower labels ("Make Eisenhower labels the default please, but this is really minimal, no need to rerun the tests for this"): Do first (`#urgent`), Schedule (`#important`), Delegate (`#followup`), Eliminate (`#low`). Keys unchanged. Carried to the same places as before; no review round and no factory test rerun, by Barry's instruction.
 - Barry approved D50 ("yes", 22 Dec 2026); PR #27 merged (b454206); steps 1 to 4 re-recorded.
+
+## Any item on the day planner can be armed (2026-12-23)
+
+- The rule in Q7, FOC-R41 and FOC-R44: a task or a quick item can be armed; calendar events cannot. US-14 AC3, US-17 AC3, their feature files, ARCHITECTURE and SURFACES say the same.
+- Barry approved it ("merge pull request 32 and record my approval", 23 Dec 2026); steps 1 to 4 re-recorded.
+- The factory's copy of the specifications is refreshed at the next handover.

@@ -1,26 +1,26 @@
 {
  "01": {
-  "by": "Barry (business owner), 22 Dec 2026: re-recorded after D50 (Eisenhower labels as default, renumbered from D48): \"Make Eisenhower labels the default please\" and \"yes\" to merging PR #27",
-  "date": "2026-12-22",
-  "hash": "d26b0d54cc6f",
+  "by": "Barry (business owner), 23 Dec 2026: any item on the day planner can be armed (Q7, FOC-R41, FOC-R44): \"merge pull request 32 and record my approval\"",
+  "date": "2026-12-23",
+  "hash": "efbe74ecd7bc",
   "inputs": "e3b0c44298fc"
  },
  "02": {
-  "by": "Barry (business owner and architect), 22 Dec 2026: re-recorded after D50 (Eisenhower labels as default, renumbered from D48): \"Make Eisenhower labels the default please\" and \"yes\" to merging PR #27",
-  "date": "2026-12-22",
-  "hash": "e8a2d486facb",
-  "inputs": "d26b0d54cc6f"
+  "by": "Barry (business owner and architect), 23 Dec 2026: any item on the day planner can be armed (Q7, FOC-R41, FOC-R44): \"merge pull request 32 and record my approval\"",
+  "date": "2026-12-23",
+  "hash": "b7428c26cf5b",
+  "inputs": "efbe74ecd7bc"
  },
  "03": {
-  "by": "Barry (product owner), 22 Dec 2026: re-recorded after D50 (Eisenhower labels as default, renumbered from D48): \"Make Eisenhower labels the default please\" and \"yes\" to merging PR #27",
-  "date": "2026-12-22",
-  "hash": "8793126e6788",
-  "inputs": "1f2930823c47"
+  "by": "Barry (product owner), 23 Dec 2026: any item on the day planner can be armed (Q7, FOC-R41, FOC-R44): \"merge pull request 32 and record my approval\"",
+  "date": "2026-12-23",
+  "hash": "deb1638be94c",
+  "inputs": "5f4862f9e6d8"
  },
  "04": {
-  "by": "Barry (designer), 22 Dec 2026: re-recorded after D50 (Eisenhower labels as default, renumbered from D48): \"Make Eisenhower labels the default please\" and \"yes\" to merging PR #27",
-  "date": "2026-12-22",
-  "hash": "62b7347f54dc",
-  "inputs": "334de5b6182a"
+  "by": "Barry (designer), 23 Dec 2026: any item on the day planner can be armed (Q7, FOC-R41, FOC-R44): \"merge pull request 32 and record my approval\"",
+  "date": "2026-12-23",
+  "hash": "bb4333d7b8f4",
+  "inputs": "027d2eb857c5"
  }
 }
