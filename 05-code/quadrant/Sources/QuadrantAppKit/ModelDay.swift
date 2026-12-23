@@ -345,11 +345,16 @@ extension AppModel {
         guard entry.date != date || entry.startMinute != start || entry.lengthMinutes != length else { return done() }
         let id = entry.entryId, title = title(of: entry)
         movedEntries[id] = (date, start, length)
+        // operator patch CR-17: an entry that leaves the shown day says where it went
+        let otherDay = date != entry.date ? TX("notice.movedToDay", ["title": title, "day": formats.longDay(date)]) : nil
         changeDay(saving: id, request: TX("request.retime", ["title": title]), moved: title, { tools in
             let c = try tools.planner.move(entryId: id, to: date, start: start, length: length)
             AppModel.keepMissed(c.notices, of: c.entry ?? entry, tools)
             return (c.effects, c.notices, AppScheduler.reason(tools.engine.lastAnswer))
-        }, done: done)
+        }, done: { [weak self] in
+            if let otherDay { self?.passing("movedToDay", otherDay) }
+            done()
+        })
     }
 
     /// The tomato: arms, starts at once inside the slot, disarms, or arms again (US-17, US-33).
@@ -480,7 +485,13 @@ extension AppModel {
         } else if let entry = plan.entries.first(where: { $0.entryId == e.entryId }) {
             let id = entry.entryId
             if e.kind == .rename {
-                changeDay(saving: id, { tools in try tools.planner.renameQuick(entryId: id, title: title, notes: notes); return ([], [], nil) }, done: close)
+                // CR-16: the title and notes first, then the time when it changed
+                let date = e.date
+                let retime: @MainActor () -> Void = { [weak self] in
+                    guard let self, let now = self.plan.entries.first(where: { $0.entryId == id }) else { return close() }
+                    self.moveEntry(now, to: date, start: start, length: length, done: close)
+                }
+                changeDay(saving: id, { tools in try tools.planner.renameQuick(entryId: id, title: title, notes: notes); return ([], [], nil) }, done: retime)
             } else {
                 moveEntry(entry, to: e.date, start: start, length: e.kind == .resize ? length : entry.lengthMinutes, done: close)
             }

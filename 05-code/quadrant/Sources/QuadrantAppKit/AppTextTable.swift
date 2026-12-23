@@ -237,6 +237,7 @@ enum AppTextTable {
         "notice.stintFailed": "Stint could not {request}: {reason}.",
         "notice.stintStatusStale": "Stint's status is stale (older than 10 minutes, and Stint is not running), so no timer is counted.",
         "notice.stintSays": "Stint: {message}",
+        "notice.movedToDay": "{title} moved to {day}.",
         "notice.timerStopped": "The timer for {title} stopped because its slot moved.",
         "request.start": "start the timer",
         "request.startTask": "start the timer for {title}",
