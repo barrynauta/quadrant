@@ -9,6 +9,34 @@ Quadrant is a macOS menu bar app to work through the day one task at a time: an 
 
 This repository holds **the specifications, written before a single line of code**, the record of how they were made, and the app built from them: the source code is in [05-code/quadrant/](05-code/quadrant/docs/README.md).
 
+## Screenshots
+
+Quadrant opens from the menu bar. The tasks below are made up for these pictures.
+
+<table>
+  <tr>
+    <td width="33%"><img src="media/screenshots/home.png" alt="Home: weather, photo of the day and the urgent and important tasks due today or overdue"></td>
+    <td width="33%"><img src="media/screenshots/matrix.png" alt="Matrix: tasks of all boards sorted into urgent, important, follow-up and low"></td>
+    <td width="33%"><img src="media/screenshots/day.png" alt="My day: tasks and calendar events on a timeline, with a bell and a Pomodoro timer per item"></td>
+  </tr>
+  <tr>
+    <td><b>Home</b>: today's weather and photo, and only the urgent and important tasks that are due today or overdue.</td>
+    <td><b>Matrix</b>: every open task of all boards in the four quadrants.</td>
+    <td><b>My day</b>: tasks and calendar events on a timeline. The bell notifies at start and end; the tomato arms a Pomodoro timer.</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="40%"><img src="media/screenshots/item.png" alt="A task opened: due date, state, board, quadrant, duration, subtasks, links and notes"></td>
+    <td width="60%"><img src="media/screenshots/settings-home.png" alt="Settings, Home tab: weather place and the source of the photo of the day"><br><br><img src="media/screenshots/settings-day.png" alt="Settings, Day and focus tab: default lengths, Pomodoro and break times"></td>
+  </tr>
+  <tr>
+    <td><b>A task</b>: change everything in place, start focus now, send it to your day or to Claude Code.</td>
+    <td><b>Settings</b>: the photo of the day (Photos album, Wikimedia, NASA or none) and the timings of your day.</td>
+  </tr>
+</table>
+
 ## A second run
 
 Quadrant is the second run of [Focus Board](https://github.com/barrynauta/focus-board). Focus Board worked and I used it every day until Quadrant replaced it on 23 December 2026, but it was vibe coded: features were added when I thought of them, and the requirements lived only in the code and in my head.
