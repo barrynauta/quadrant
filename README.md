@@ -4,7 +4,7 @@
 
 Quadrant is a macOS menu bar app to work through the day one task at a time: an Eisenhower matrix of your tasks, a day view with focus slots, and quick capture. Tasks stay in plain markdown files on your own Mac.
 
-This repository does not hold the app yet. It holds **the specifications, written before a single line of code**, and the record of how they were made.
+This repository holds **the specifications, written before a single line of code**, the record of how they were made, and the app built from them: the source code is in [05-code/quadrant/](05-code/quadrant/docs/README.md).
 
 ## A second run
 
@@ -57,7 +57,34 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | 2 Architecture | approved 21 Dec 2026 after four review rounds (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); changed by the step 3 answers, the step 4 answers and the full validation round full-r1 carried on 21 Dec 2026 |
 | 3 Stories and criteria (with Gherkin) | approved 21 Dec 2026 after two review rounds (53 stories, 674 criteria: 372 main, 302 corner, a `.feature` file per story; S1 to S9, C1 to C15, C50 to C57 and V1 to V10 answered); changed by the step 4 answers and the full validation round full-r1 carried on 21 Dec 2026 |
 | 4 UX and UI | in review: drafted 21 Dec 2026 (the Mac app's surfaces, 374 texts, 96 design tokens and 18 wireframes; the command line's commands, 281 texts and example transcripts); validation round 1 carried 21 Dec 2026 (U1 to U13, U50 to U63 and V1 to V4 answered, ADR-002 approved); V5 answered; closing round 04-r2 carried and D47 added 21 Dec 2026; approved 21 Dec 2026; changed by the full validation round full-r1 carried on 21 Dec 2026 |
-| 5 to 7 Build | not started; no build until the specifications are complete |
+| 5 to 7 Build | built by SAIL from the specifications (run 2b, verdict good enough, 22 Dec 2026), then tuned by hand on 22 and 23 Dec 2026; source in [05-code/quadrant/](05-code/quadrant/) |
+
+## Build and install
+
+You need macOS 27 and Xcode 27 (Swift 6).
+
+```sh
+cd 05-code/quadrant
+./stack.sh release        # builds and signs build/release/Quadrant.app, with the focus command inside
+cp -R build/release/Quadrant.app /Applications/
+swift test                # the unit, contract and app model tests
+```
+
+**The app is not notarized.** `stack.sh` signs with the identity in `QUADRANT_SIGN_IDENTITY`, else ad hoc. macOS warns at the first start: open it with a right click and Open, or allow it in System Settings, Privacy and Security. With an ad hoc signature macOS asks again for permissions (calendars, accessibility) after every rebuild; a self-made code signing certificate in `QUADRANT_SIGN_IDENTITY` avoids that.
+
+**What it needs.** Nothing to start: at the first start Quadrant makes a folder `Boards` with the boards Work and Personal in `~/Library/Application Support/Quadrant/`. Optional:
+
+- **Stint**, the focus timer app, for Pomodoros and armed slots. Quadrant looks for its command at `~/.local/bin/stint`; another path is a setting. Without Stint the timer controls say so and everything else works.
+- **A knowledge base with its own write command** (`kbWriteCommand` in the settings, described in [FILE-FORMAT.md](05-code/quadrant/docs/FILE-FORMAT.md)). Without one, Quadrant writes plain markdown boards in a folder.
+- **Warp and Claude Code**, for "Send to Claude".
+- The `focus` command line is inside the app at `Quadrant.app/Contents/Helpers/focus`.
+
+## Known issues
+
+- The first-run test `theFirstRunStoresTheKnowledgeBase` fails: it still expects the first-start questions that were removed on 22 Dec 2026 (the app now starts with local boards).
+- Seven screen scenarios failed in the acceptance run (US-02 AC10, AC13, AC15; US-10 AC3, AC15; US-11 AC5; US-18 AC9). Four are test bugs; three may be app bugs: no "as of" line after a rejected weather answer (US-02 AC15), the busy "Send to Claude" state not exposed as a button (US-10 AC3), and no notice for an outside change by an unknown program (US-11 AC5).
+- A night look for the weather card is not there yet.
+- The command line arms and disarms tasks only, not quick items of the day planner.
 
 ## Definition of Done
 
