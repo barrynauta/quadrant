@@ -76,7 +76,7 @@ swift test                # the unit, contract and app model tests
 
 - **Stint**, the focus timer app, for Pomodoros and armed slots. Quadrant looks for its command at `~/.local/bin/stint`; another path is a setting. Without Stint the timer controls say so and everything else works.
 - **A knowledge base with its own write command** (`kbWriteCommand` in the settings, described in [FILE-FORMAT.md](05-code/quadrant/docs/FILE-FORMAT.md)). Without one, Quadrant writes plain markdown boards in a folder.
-- **Warp and Claude Code**, for "Send to Claude".
+- **Warp and Claude Code**, for "Send to Claude". Claude Code starts in the folder set as "Folder for Claude Code" (default: the boards folder). When Claude Code has not yet trusted that folder, Quadrant does not paste: answer Claude's question, then press Command V.
 - The `focus` command line is inside the app at `Quadrant.app/Contents/Helpers/focus`.
 
 ## Known issues

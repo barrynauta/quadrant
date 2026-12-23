@@ -219,3 +219,12 @@ struct BoardFormatTests {
         #expect(b.title == "plain" && b.due != nil)
     }
 }
+
+// Operator patch (Barry, 23 Dec 2026): the folder Claude Code starts in is a setting; default the backend folder.
+@Suite("Handoff folder setting") struct HandoffFolderTests {
+    @Test func theBackendFolderIsTheDefaultAndTheSettingWins() {
+        #expect(Settings(raw: ["folder": "/tmp/kb"]).handoffStart == "/tmp/kb")
+        #expect(Settings(raw: ["folder": "/tmp/kb", "handoffFolder": "/tmp/work"]).handoffStart == "/tmp/work")
+        #expect(Settings(raw: [:]).handoffStart == NSHomeDirectory())
+    }
+}

@@ -56,6 +56,11 @@ public struct Settings: @unchecked Sendable {
 
     // MARK: commands
 
+    /// Operator patch (Barry, 23 Dec 2026): the folder Claude Code starts in for "Send to Claude". Default: the
+    /// folder of the current backend (the knowledge base, or the boards folder), else the home folder.
+    public var handoffFolder: String? { JSONRead.string(raw, "handoffFolder") }
+    public var handoffStart: String { handoffFolder ?? folder ?? NSHomeDirectory() }
+
     public var stintCommand: String {
         JSONRead.string(raw, "stintCommand") ?? (NSHomeDirectory() + "/.local/bin/stint")
     }

@@ -94,7 +94,15 @@ extension HandoffWorld {
         defer {
             if !isRecorded { removeFiles(marker) }
         }
-        guard write(token: token, marker: marker), await world.launch(name: HandoffRunner.fileName, file: configurationFile, marker: marker) else {
+        // operator patch (23 Dec 2026): Claude Code starts in the handoff folder, which must exist
+        let start = settings.handoffStart
+        var isFolder: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: start, isDirectory: &isFolder), isFolder.boolValue else {
+            put(text)
+            return .error("handoff.error.folder", ["folder": start])
+        }
+        let trusted = isRecorded || seams.isTest || HandoffRunner.claudeTrusts(start)
+        guard write(token: token, marker: marker, cwd: start), await world.launch(name: HandoffRunner.fileName, file: configurationFile, marker: marker) else {
             put(text)
             return .error("handoff.error.warp", [:])
         }
@@ -104,6 +112,11 @@ extension HandoffWorld {
         }
         if isRecorded { step("marker", ["path": marker.path]) }
         _ = await wait(settings.handoffSettleSeconds) { false }
+        // Claude Code first asks whether to trust a new folder; a paste would land in that question
+        guard trusted else {
+            put(text)
+            return .error("handoff.error.trust", ["folder": start])
+        }
         let change = put(text)
         return world.paste(text, change: change).map { .error($0, [:]) } ?? .pasted
     }
@@ -113,8 +126,18 @@ extension HandoffWorld {
         try? FileManager.default.removeItem(at: configurationFile)
     }
 
-    private func write(token: String, marker: URL) -> Bool {
-        let text = Handoff.launchConfiguration(name: HandoffRunner.fileName, token: token, home: NSHomeDirectory(), markerPath: marker.path)
+    /// True when Claude Code has accepted the trust question for this folder (its `~/.claude.json`).
+    static func claudeTrusts(_ folder: String) -> Bool {
+        let url = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".claude.json")
+        guard let data = try? Data(contentsOf: url), data.count < 64 << 20,
+              let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let projects = root["projects"] as? [String: Any] else { return false }
+        let path = URL(fileURLWithPath: folder).standardizedFileURL.path
+        return ((projects[path] ?? projects[folder]) as? [String: Any])?["hasTrustDialogAccepted"] as? Bool == true
+    }
+
+    private func write(token: String, marker: URL, cwd: String) -> Bool {
+        let text = Handoff.launchConfiguration(name: HandoffRunner.fileName, token: token, home: cwd, markerPath: marker.path)
         guard !isRecorded else {
             step("launchConfig", ["path": configurationFile.path, "text": text])
             return true

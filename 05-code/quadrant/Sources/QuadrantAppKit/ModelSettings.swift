@@ -221,6 +221,13 @@ extension AppModel {
 
     // MARK: command paths
 
+    /// Operator patch (23 Dec 2026): the folder Claude Code starts in for "Send to Claude".
+    func chooseHandoffFolder() async {
+        guard let url = await surfaces?.pickFolder(startingAt: URL(fileURLWithPath: settings.handoffStart)) else { return }
+        let path = url.path
+        _ = await saveSetting("handoffFolder", label: TX("settings.handoffFolder")) { $0["handoffFolder"] = path }
+    }
+
     func chooseCommand(_ key: String) async {
         guard let url = await surfaces?.pickFile() else { return }
         await setCommand(key, url.path)
