@@ -11,6 +11,16 @@ Quadrant is a macOS menu bar app to work through the day one task at a time: an 
 
 This repository holds **the specifications, written before a single line of code**, the record of how they were made, and the app built from them: the source code is in [05-code/quadrant/](05-code/quadrant/docs/README.md).
 
+## Download
+
+Get `Quadrant-<version>.zip` from the [newest release](https://github.com/barrynauta/quadrant/releases), unzip it and move `Quadrant.app` to Applications. It needs **macOS 27 on a Mac with Apple silicon**.
+
+- The app is **not notarized**: at the first start, right click it and choose Open (or allow it in System Settings, Privacy and Security).
+- For the bell to ring, notifications must be on for Quadrant and Quadrant must be in the Allowed Apps of your Focus: see [For the bell to ring](#build-and-install).
+- Nothing else is needed: Quadrant makes a Work and a Personal board at the first start.
+
+To build it yourself, see [Build and install](#build-and-install).
+
 ## Screenshots
 
 Quadrant opens from the menu bar. The tasks below are made up for these pictures.
