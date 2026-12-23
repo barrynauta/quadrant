@@ -126,6 +126,7 @@ enum AppTextTable {
         "item.saveHint": "Return saves, Escape undoes.",
         "item.saveHint.description": "Command-Return saves, Escape undoes.",
         "item.sendToDay": "Send to my day",
+        "item.myDay": "On my day",
         "item.sendToClaude": "Send to Claude Code",
         "item.sendToClaude.busy": "Starting Claude Code…",
         "item.conflict": "{title} was also changed by {writer}. Which version stays?",

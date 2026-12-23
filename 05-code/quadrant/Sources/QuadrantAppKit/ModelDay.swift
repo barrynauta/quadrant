@@ -321,6 +321,13 @@ extension AppModel {
         }
     }
 
+    /// CR-15: the task's next slot on My day, today or later and not done.
+    func dayEntry(of taskId: String) -> DayEntry? {
+        plan.entries
+            .filter { $0.kind == .task && $0.taskId == taskId && !$0.done && $0.date >= today }
+            .min { ($0.date, $0.startMinute) < ($1.date, $1.startMinute) }
+    }
+
     func takeOffDay(_ task: TaskItem) {
         guard let id = task.id, let entry = plan.entry(taskId: id, on: today) else { return }
         removeEntry(entry)
