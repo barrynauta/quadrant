@@ -1,0 +1,32 @@
+cask "quadrant" do
+  version "1.0.0-beta.2"
+  sha256 "ab19a0ca4a6654dd7aba0ced61c5fb785d522c714674bf238bdc90d25de1652f"
+
+  url "https://github.com/barrynauta/quadrant/releases/download/v#{version}/Quadrant-#{version}.zip"
+  name "Quadrant"
+  desc "Menu bar day planner and Eisenhower matrix with tasks in plain markdown"
+  homepage "https://github.com/barrynauta/quadrant"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
+  depends_on arch: :arm64
+  depends_on macos: ">= :golden_gate"
+
+  app "Quadrant.app"
+  binary "#{appdir}/Quadrant.app/Contents/Helpers/focus"
+
+  # Quadrant is not notarized: without this, macOS blocks the first start.
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Quadrant.app"]
+  end
+
+  # The boards are your own markdown files and are never removed.
+  zap trash: [
+    "~/Library/Application Support/Quadrant",
+    "~/Library/Preferences/be.nauta.quadrant.plist",
+  ]
+end
