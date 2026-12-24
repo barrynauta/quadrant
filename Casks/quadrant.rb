@@ -13,15 +13,15 @@ cask "quadrant" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :golden_gate"
+  depends_on macos: :golden_gate
 
   app "Quadrant.app"
   binary "#{appdir}/Quadrant.app/Contents/Helpers/focus"
 
   # Quadrant is not notarized: without this, macOS blocks the first start.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Quadrant.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Quadrant.app"]
   end
 
   # The boards are your own markdown files and are never removed.
