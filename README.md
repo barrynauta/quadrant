@@ -29,7 +29,7 @@ brew tap barrynauta/quadrant https://github.com/barrynauta/quadrant.git
 brew install --cask barrynauta/quadrant/quadrant
 ```
 
-The cask removes the quarantine flag, so Quadrant opens without the steps above, and it links the `focus` command into Homebrew's `bin`. `brew upgrade --cask quadrant` gets a new release; `brew uninstall --zap --cask quadrant` also removes the settings, never your boards.
+The cask removes the quarantine flag, so Quadrant opens without the steps above, and it links the `focus` command into Homebrew's `bin`. `brew upgrade --cask quadrant` gets a new release; `brew uninstall --zap --cask quadrant` also removes the cache, logs and defaults; your boards, day plan and settings stay.
 - For the bell to ring, notifications must be on for Quadrant and Quadrant must be in the Allowed Apps of your Focus: see [For the bell to ring](#build-and-install).
 - Nothing else is needed: Quadrant makes a Work and a Personal board at the first start.
 

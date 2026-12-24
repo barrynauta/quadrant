@@ -24,9 +24,11 @@ cask "quadrant" do
         args: ["-dr", "com.apple.quarantine", "{{appdir}}/Quadrant.app"]
   end
 
-  # The boards are your own markdown files and are never removed.
+  # Application Support/Quadrant also holds the Boards folder, the day plan and
+  # the settings: zap leaves those and removes only the cache, logs and defaults.
   zap trash: [
-    "~/Library/Application Support/Quadrant",
+    "~/Library/Application Support/Quadrant/cache",
+    "~/Library/Application Support/Quadrant/log",
     "~/Library/Preferences/be.nauta.quadrant.plist",
   ]
 end
