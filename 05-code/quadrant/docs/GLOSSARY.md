@@ -32,6 +32,7 @@ to the word the CLI prints and the label the app shows.
 | Quadrant key | The stored tag of a quadrant on a task line, for example `#urgent` | value on Task | `quadrant` in JSON | tag (for this purpose) | decided |
 | Unsorted | The strip for a task whose key is missing or not configured | derived | `quadrant` null, `label.unsorted` | no quadrant, inbox | decided |
 | Home view | The urgent and important tasks of every shown board | view | `focus home` | dashboard, matrix (for home) | decided |
+| Waiting on me | What waits on the user, on a card on Home; read from a file another program writes, never stored by Quadrant (CR-18) | WaitingList | setting `waitingFile`; none in the CLI | follow-up (that is what the user waits for from someone else) | decided |
 | Matrix | The quadrants of one board | view | `focus matrix` | board view, home (for matrix) | decided |
 | Item view | The screen that shows and edits one task | view | `focus show` (read) | task view, detail view | decided |
 | Horizon | The rolling window (7, 30, 90 days or all) that hides tasks due later on the board views | Horizon (settings) | `--within`, `hiddenCount` | time horizon (allowed in prose), future filter | decided |
