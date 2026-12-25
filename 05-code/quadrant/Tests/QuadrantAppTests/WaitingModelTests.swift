@@ -46,7 +46,10 @@ import Testing
         let opened = w.text("standin/opened.jsonl")
         #expect(opened.contains("https://github.com/a/b/pull/1") && opened.contains("/tmp/run"))
         w.model.taskFromWaiting(w.model.waiting!.items[0])
-        #expect(w.model.capture.title == "Merge or close: Bell" && w.surfaces.calls.contains("capture"))
+        #expect(w.model.capture.title == "Merge or close: Bell")
+        #expect(w.surfaces.calls.suffix(2) == ["closePopover", "capture"]) // the popover never stays over the box
+        w.model.cancelCapture()
+        #expect(!w.model.capture.isOpen && w.surfaces.calls.last == "closeCapture")
     }
 
     @Test func onlyAListCanBeChosen() async throws {

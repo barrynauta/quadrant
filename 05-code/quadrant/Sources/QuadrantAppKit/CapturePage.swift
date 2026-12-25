@@ -19,6 +19,10 @@ struct CapturePage: View {
                     .onSubmit { model.submitCapture() }
                     .accessibilityLabel(TX("capture.title.aria")).accessibilityIdentifier("capture.title")
                 if c.saving { ProgressView().controlSize(.small); SavingMarker() }
+                // Escape needs the keyboard; the box can also be closed with the mouse
+                Button { model.cancelCapture() } label: { Image(systemName: Token.icon.dismiss).frame(width: Token.size.control, height: Token.size.control).contentShape(Rectangle()) }
+                    .buttonStyle(.plain).foregroundStyle(Token.color.textSecondary).disabled(c.saving)
+                    .help(TX("common.cancel")).accessibilityLabel(TX("common.cancel")).accessibilityIdentifier("capture.close")
             }
             target(c)
             if let refusal = c.refusal { RefusalLine(text: refusal) }
