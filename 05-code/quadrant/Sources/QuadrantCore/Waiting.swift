@@ -75,3 +75,32 @@ public struct WaitingList: Equatable, Sendable {
         return line.count > max ? String(line.prefix(max - 1)) + "…" : line
     }
 }
+
+/// What the user ticked off on the card (`waiting-done.json`). It only hides: the source is not told. An item still
+/// listed a day later comes back, and so does one that started waiting again after it was ticked off.
+public struct WaitingDone: Equatable, Sendable {
+    public static let hiddenFor: TimeInterval = 86_400
+    public private(set) var at: [String: Date] = [:]
+
+    public init() {}
+
+    public init(_ data: Data?) {
+        guard let data, data.count <= WaitingList.maxBytes, let o = JSONRead.object(data), let done = o["done"] as? [String: String] else { return }
+        at = done.compactMapValues { TimeMath.parseISO($0)?.date }
+    }
+
+    public func hides(_ item: WaitingList.Item, at now: Date) -> Bool {
+        guard let done = at[item.id], now < done.addingTimeInterval(Self.hiddenFor) else { return false }
+        return item.since.map { $0 <= done } ?? true
+    }
+
+    /// Ticked off now; what no longer hides anything is forgotten.
+    public mutating func add(_ id: String, at now: Date) {
+        at = at.filter { now < $0.value.addingTimeInterval(Self.hiddenFor) }
+        at[id] = now
+    }
+
+    public mutating func remove(_ id: String) { at[id] = nil }
+
+    public func data(zone: TimeZone) -> Data? { JSONRead.data(["schema": 1, "done": at.mapValues { TimeMath.iso($0, in: zone) }]) }
+}

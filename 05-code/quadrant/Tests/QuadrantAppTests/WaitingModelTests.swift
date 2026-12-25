@@ -52,6 +52,34 @@ import Testing
         #expect(!w.model.capture.isOpen && w.surfaces.calls.last == "closeCapture")
     }
 
+    @Test func doneHidesTheItemAndUndoBringsItBack() async throws {
+        let (w, _) = try await world(Self.one)
+        let m = w.model
+        #expect(await w.until { m.waitingItems.count == 2 })
+        let (first, second) = (m.waitingItems[0], m.waitingItems[1])
+        m.markWaitingDone(first)
+        #expect(m.waitingItems == [second] && m.waitingUndo == first)
+        m.undoWaitingDone()
+        #expect(m.waitingItems.count == 2 && m.waitingUndo == nil)
+        m.markWaitingDone(first)
+        m.markWaitingDone(second)
+        #expect(await w.until { w.text("state/waiting-done.json").contains("\"2\"") && w.text("state/waiting-done.json").contains("\"1\"") })
+        m.refreshWaiting() // read again from the files, as after a restart
+        #expect(await w.until { m.waitingItems.isEmpty })
+        try w.setNow("2026-12-22T10:01:00+01:00")
+        #expect(await w.until { m.waitingItems.count == 2 }) // still listed a day later
+    }
+
+    @Test func aDoneThatIsNotSavedShowsTheItemAgain() async throws {
+        let (w, _) = try await world(Self.one)
+        #expect(await w.until { w.model.waitingItems.count == 2 })
+        let state = w.root.appendingPathComponent("state").path
+        try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: state)
+        w.model.markWaitingDone(w.model.waitingItems[0])
+        #expect(await w.until { w.model.waitingItems.count == 2 && w.model.waitingUndo == nil })
+        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: state)
+    }
+
     @Test func onlyAListCanBeChosen() async throws {
         let w = try await AppWorld.started()
         let bad = w.root.appendingPathComponent("bad.json"), good = w.root.appendingPathComponent("good.json")

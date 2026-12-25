@@ -99,6 +99,10 @@ when the popover or the window opens and every minute while it is open. Write it
 - `sources`: `checkedAt` is the last time the check worked. After an hour the card says that the source was not checked.
 - At most 256 KB and 100 items; a title is cut at 200 characters. A file that breaks these rules shows as "cannot be read".
 
+What the user ticks off with Done is kept in `waiting-done.json` in the state folder, never in the list itself:
+`{"schema": 1, "done": {"<id>": "<time>"}}`. Such an item stays hidden for a day. It shows again when it is still listed
+after that, or when its `since` is later than the time it was ticked off. So keep the `id` of an item the same.
+
 ### day.json
 
 ```json
