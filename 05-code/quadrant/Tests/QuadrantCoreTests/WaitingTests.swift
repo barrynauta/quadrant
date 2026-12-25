@@ -30,6 +30,24 @@ import Testing
         #expect(parse(#"[{"source":"A"},{"title":"x"},{"id":"1","title":"ok","source":"A"},{"id":"1","title":"again","source":"A"}]"#)?.items.map(\.title) == ["ok"])
     }
 
+    @Test func doneHidesForADayAndNotWhenItWaitsAgain() {
+        let t = TimeMath.parseISO("2026-12-25T12:00:00Z")!.date
+        let item = WaitingList.Item(id: "1", title: "x", source: "A", since: t.addingTimeInterval(-60), target: nil)
+        var done = WaitingDone()
+        #expect(!done.hides(item, at: t))
+        done.add("1", at: t)
+        #expect(done.hides(item, at: t.addingTimeInterval(86_399)) && !done.hides(item, at: t.addingTimeInterval(86_400)))
+        var again = item
+        again.since = t.addingTimeInterval(60)
+        #expect(!done.hides(again, at: t.addingTimeInterval(120)))
+        #expect(WaitingDone(done.data(zone: .gmt)) == done)
+        #expect(WaitingDone(Data("no".utf8)).at.isEmpty)
+        done.add("2", at: t.addingTimeInterval(90_000))
+        #expect(Array(done.at.keys) == ["2"])
+        done.remove("2")
+        #expect(done.at.isEmpty)
+    }
+
     @Test func aSourceNotCheckedForAnHourIsStale() {
         let now = TimeMath.parseISO("2026-12-25T12:00:00Z")!.date
         let l = parse("[]", sources: #"[{"name":"fresh","checkedAt":"2026-12-25T11:30:00Z"},{"name":"old","checkedAt":"2026-12-25T10:59:00Z"},{"name":"never"}]"#)

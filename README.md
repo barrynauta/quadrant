@@ -71,7 +71,7 @@ The follow-up quadrant holds what you wait for from someone else. This card on H
 
 - Quadrant reads one JSON file that a script of your own writes. The format is in [FILE-FORMAT.md](05-code/quadrant/docs/FILE-FORMAT.md#the-waiting-on-me-list-waitingfile). Choose the file in Settings, Home, "Waiting-on-me list". Without a file there is no card.
 - The longest waiting comes first. Five lines show, the rest is behind "2 more". An empty list hides the card.
-- A click opens the web page, or shows the file or folder in Finder. The "+" puts the title in the capture box. Nothing is ticked off here: an item goes when your script leaves it out.
+- A click opens the web page, or shows the file or folder in Finder. "Task" puts the title in the capture box. "Done" takes an item off the card, with an undo for a few seconds; it comes back when your script still lists it a day later. An item also goes by itself when your script leaves it out.
 - When a source was not checked for an hour, the card says so.
 
 ## A second run

@@ -7,15 +7,21 @@ struct WaitingCard: View {
     @State private var all = false
 
     var body: some View {
-        let items = model.waiting?.items ?? []
+        let items = model.waitingItems
         let stale = model.waiting?.stale(at: model.now) ?? []
-        if !items.isEmpty || !stale.isEmpty || model.waitingUnreadable {
+        if !items.isEmpty || !stale.isEmpty || model.waitingUnreadable || model.waitingUndo != nil {
             VStack(alignment: .leading, spacing: Token.space.s) {
                 Label(TX("waiting.title", ["count": String(items.count)]), systemImage: Token.icon.waiting).font(Token.type.headline)
                     .accessibilityAddTraits(.isHeader).accessibilityIdentifier("waiting.title")
                 ForEach(all ? items : Array(items.prefix(AppModel.waitingShown))) { WaitingRow(model: model, item: $0) }
                 if items.count > AppModel.waitingShown {
                     LinkButton(text: all ? TX("waiting.less") : TX("waiting.more", ["count": String(items.count - AppModel.waitingShown)])) { all.toggle() }
+                }
+                if let undone = model.waitingUndo {
+                    HStack(spacing: Token.space.m) {
+                        Text(TX("waiting.doneLine", ["title": undone.title])).font(Token.type.callout).foregroundStyle(Token.color.textSecondary).lineLimit(1).truncationMode(.middle)
+                        Button(TX("waiting.undo")) { model.undoWaitingDone() }.buttonStyle(.link).accessibilityIdentifier("waiting.undo")
+                    }
                 }
                 ForEach(stale, id: \.name) { s in
                     StateLine(icon: Token.icon.noticeWarning, tint: Token.color.noticeWarning,
@@ -53,9 +59,14 @@ struct WaitingRow: View {
             .buttonStyle(.plain)
             .disabled(item.target == nil)
             .accessibilityLabel("\(item.title), \(details)").accessibilityIdentifier("waiting.open")
-            Button { model.taskFromWaiting(item) } label: { Image(systemName: Token.icon.addQuick).frame(width: Token.size.control, height: Token.size.control).contentShape(Rectangle()) }
-                .buttonStyle(.plain).foregroundStyle(Token.color.textSecondary)
-                .help(TX("waiting.makeTask")).accessibilityLabel(TX("waiting.makeTask.aria", ["title": item.title])).accessibilityIdentifier("waiting.makeTask")
+            action("waiting.makeTask", Token.icon.addQuick) { model.taskFromWaiting(item) }
+            action("waiting.done", Token.icon.check) { model.markWaitingDone(item) }
         }
+    }
+
+    private func action(_ key: String, _ icon: String, _ run: @escaping () -> Void) -> some View {
+        Button(action: run) { Label(TX(key), systemImage: icon).labelStyle(.titleAndIcon) }
+            .buttonStyle(.bordered).controlSize(.small).fixedSize()
+            .help(TX("\(key).help")).accessibilityLabel(TX("\(key).aria", ["title": item.title])).accessibilityIdentifier(key)
     }
 }

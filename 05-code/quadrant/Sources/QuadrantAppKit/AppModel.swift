@@ -147,6 +147,8 @@ public final class AppModel {
     var photoCreditText = "" // CR-14: which source, under the photo
     var waiting: WaitingList? // CR-18
     var waitingUnreadable = false
+    var waitingDone = WaitingDone()
+    var waitingUndo: WaitingList.Item? // just ticked off: can be put back for a few seconds
     @ObservationIgnored var extras = ExtrasState()
     var settingRefusals: [String: String] = [:]
     var settingsReverted = 0 // counts the failed saves of a setting

@@ -3,7 +3,7 @@ import QuadrantCore
 
 /// The app's one timer: it sleeps until the next job is due, by the injected clock or by real time.
 @MainActor final class Pulse {
-    enum Job: Hashable { case scheduler, stint, boards, weather, photo, storage, minute, clipboard, doneWindow, settle, downloads, bell, waiting }
+    enum Job: Hashable { case scheduler, stint, boards, weather, photo, storage, minute, clipboard, doneWindow, settle, downloads, bell, waiting, waitingUndo }
 
     private struct Due {
         var clock: Date?
