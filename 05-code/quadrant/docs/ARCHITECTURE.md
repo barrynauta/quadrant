@@ -68,12 +68,17 @@ view asks which version stays (US-09 AC15), a task that is done or gone shows wh
 **A focus slot**: `Pulse`, the one timer of the app, sleeps until `Pass.next` → `AppScheduler.pass` on the
 state queue starts, waits, misses or ends entries → the menu bar item, the day view and the notices follow.
 
+**The waiting-on-me card** (CR-18): the popover or window opens → `AppModel.refreshWaiting` reads `waitingFile` on the
+read queue → `WaitingList.parse` in the core checks and cleans it → `WaitingCard` on Home. `Pulse` repeats this every
+minute while a surface is open, never at rest. The file is untrusted: titles become one plain line, only `https`
+addresses open, and a path is shown in Finder, never opened.
+
 ## The app's parts
 
 | File | Role |
 |---|---|
-| `AppModel`, `ModelLoading`, `ModelWrites`, `ModelItem`, `ModelDay`, `ModelSettings`, `ModelCapture`, `ModelFirstRun`, `ModelExtras` | The model, one file per concern. |
-| `HomePage`, `MatrixPage`, `ItemPage`, `DayPage`, `MainPage`, `SettingsPage`, `CapturePage`, `CommonViews` | The views. |
+| `AppModel`, `ModelLoading`, `ModelWrites`, `ModelItem`, `ModelDay`, `ModelSettings`, `ModelCapture`, `ModelFirstRun`, `ModelExtras`, `ModelWaiting` | The model, one file per concern. |
+| `HomePage`, `MatrixPage`, `ItemPage`, `DayPage`, `MainPage`, `SettingsPage`, `CapturePage`, `WaitingCard`, `CommonViews` | The views. |
 | `Shell`, `StatusItem`, `Hotkeys` | Menu bar item, popover, windows, alerts, menus, global hotkey. |
 | `Seams`, `Pulse`, `Notifier`, `Notices`, `HandoffRunner`, `PhotoLibrary` | The outside, chosen once at launch; the timer; notices; the handoff; photos. |
 | `AppTextTable`, `Tokens`, `Formats` | Texts from texts.json (generated), design tokens, dates and times. |

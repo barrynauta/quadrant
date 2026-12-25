@@ -50,7 +50,8 @@ fixtures below play them. Start the program inside the bundle directly, so it ge
 
 In test mode the app writes what it would have done to files in `STANDIN_DIR`: `announcements.jsonl`
 (VoiceOver, only the length of the text), `network-requests.jsonl`, `notifications.jsonl`,
-`handoff.jsonl`, `login-item.jsonl` and `photo-requests.jsonl`.
+`handoff.jsonl`, `login-item.jsonl`, `photo-requests.jsonl` and `opened.jsonl` (clicks on the
+waiting-on-me card).
 
 ## Finding things on screen
 

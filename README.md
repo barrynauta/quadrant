@@ -46,7 +46,7 @@ Quadrant opens from the menu bar. The tasks below are made up for these pictures
     <td width="33%"><img src="media/screenshots/day.png" alt="My day: tasks and calendar events on a timeline, with a bell and a Pomodoro timer per item"></td>
   </tr>
   <tr>
-    <td><b>Home</b>: today's weather and photo, and only the urgent and important tasks that are due today or overdue.</td>
+    <td><b>Home</b>: today's weather and photo, and only the urgent and important tasks that are due today or overdue. A card can also list <a href="#the-waiting-on-me-card">what waits on you</a>.</td>
     <td><b>Matrix</b>: every open task of all boards in the four quadrants.</td>
     <td><b>My day</b>: tasks and calendar events on a timeline. The bell notifies at start and end; the tomato arms a Pomodoro timer.</td>
   </tr>
@@ -62,6 +62,17 @@ Quadrant opens from the menu bar. The tasks below are made up for these pictures
     <td><b>Settings</b>: the photo of the day (Photos album, Wikimedia, NASA or none) and the timings of your day.</td>
   </tr>
 </table>
+
+## The "Waiting on me" card
+
+*Added on 25 Dec 2026, after 1.0.0-beta.2, and not on the screenshots yet.*
+
+The follow-up quadrant holds what you wait for from someone else. This card on Home is the mirror: what waits on you, such as a pull request to merge or a build that needs your approval. It fills itself.
+
+- Quadrant reads one JSON file that a script of your own writes. The format is in [FILE-FORMAT.md](05-code/quadrant/docs/FILE-FORMAT.md#the-waiting-on-me-list-waitingfile). Choose the file in Settings, Home, "Waiting-on-me list". Without a file there is no card.
+- The longest waiting comes first. Five lines show, the rest is behind "2 more". An empty list hides the card.
+- A click opens the web page, or shows the file or folder in Finder. The "+" puts the title in the capture box. Nothing is ticked off here: an item goes when your script leaves it out.
+- When a source was not checked for an hour, the card says so.
 
 ## A second run
 
@@ -114,7 +125,7 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | 2 Architecture | approved 21 Dec 2026 after four review rounds (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); changed by the step 3 answers, the step 4 answers and the full validation round full-r1 carried on 21 Dec 2026 |
 | 3 Stories and criteria (with Gherkin) | approved 21 Dec 2026 after two review rounds (53 stories, 674 criteria: 372 main, 302 corner, a `.feature` file per story; S1 to S9, C1 to C15, C50 to C57 and V1 to V10 answered); changed by the step 4 answers and the full validation round full-r1 carried on 21 Dec 2026 |
 | 4 UX and UI | in review: drafted 21 Dec 2026 (the Mac app's surfaces, 374 texts, 96 design tokens and 18 wireframes; the command line's commands, 281 texts and example transcripts); validation round 1 carried 21 Dec 2026 (U1 to U13, U50 to U63 and V1 to V4 answered, ADR-002 approved); V5 answered; closing round 04-r2 carried and D47 added 21 Dec 2026; approved 21 Dec 2026; changed by the full validation round full-r1 carried on 21 Dec 2026 |
-| 5 to 7 Build | built by SAIL from the specifications (run 2b, verdict good enough, 22 Dec 2026), then tuned by hand on 22 and 23 Dec 2026; source in [05-code/quadrant/](05-code/quadrant/) |
+| 5 to 7 Build | built by SAIL from the specifications (run 2b, verdict good enough, 22 Dec 2026), then tuned by hand on 22 and 23 Dec 2026; the "Waiting on me" card was added by hand on 25 Dec 2026 and is not in the specifications of steps 1 to 4 yet; source in [05-code/quadrant/](05-code/quadrant/) |
 
 ## Build and install
 
