@@ -39,6 +39,7 @@ extension AppModel {
     func refreshExtras() {
         refreshWeather()
         refreshPhoto()
+        refreshWaiting()
     }
 
     // MARK: weather (I9)

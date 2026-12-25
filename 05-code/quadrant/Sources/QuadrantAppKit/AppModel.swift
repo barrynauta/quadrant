@@ -145,6 +145,8 @@ public final class AppModel {
     var photo: NSImage?
     var photoCredit = false
     var photoCreditText = "" // CR-14: which source, under the photo
+    var waiting: WaitingList? // CR-18
+    var waitingUnreadable = false
     @ObservationIgnored var extras = ExtrasState()
     var settingRefusals: [String: String] = [:]
     var settingsReverted = 0 // counts the failed saves of a setting

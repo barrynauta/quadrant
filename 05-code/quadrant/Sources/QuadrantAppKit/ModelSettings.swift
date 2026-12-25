@@ -59,6 +59,7 @@ extension AppModel {
         if old.calendarInclusion != settings.calendarInclusion || old.calendars != settings.calendars { refreshCalendar() }
         if old.weatherPlace != settings.weatherPlace { refreshWeather(force: true) }
         if old.photoSource != settings.photoSource || old.photoAlbum != settings.photoAlbum { refreshPhoto() }
+        if old.waitingFile != settings.waitingFile { refreshWaiting() }
         if old.pollIntervalSeconds != settings.pollIntervalSeconds, phase != .firstRun { watchBoards() }
         if old.stintCommand != settings.stintCommand { Task { await refreshDay() } }
         if old.restoreWindowHours != settings.restoreWindowHours, pushed.last == .done { Task { await loadDone() } }
