@@ -46,7 +46,9 @@ extension AppModel {
     }
 
     /// The capture box with the title filled in; the user still chooses and saves.
+    /// The popover goes first: it would lie over the box and take the keyboard from it.
     func taskFromWaiting(_ item: WaitingList.Item) {
+        surfaces?.closePopover()
         openCapture()
         if capture.title.isEmpty { typeCapture(item.title) }
     }
