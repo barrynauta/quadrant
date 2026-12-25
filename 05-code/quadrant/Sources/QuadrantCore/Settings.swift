@@ -61,6 +61,9 @@ public struct Settings: @unchecked Sendable {
     public var handoffFolder: String? { JSONRead.string(raw, "handoffFolder") }
     public var handoffStart: String { handoffFolder ?? folder ?? NSHomeDirectory() }
 
+    /// CR-18: the file with what waits on the user; none means no card.
+    public var waitingFile: String? { JSONRead.string(raw, "waitingFile").flatMap { $0.hasPrefix("/") ? $0 : nil } }
+
     public var stintCommand: String {
         JSONRead.string(raw, "stintCommand") ?? (NSHomeDirectory() + "/.local/bin/stint")
     }

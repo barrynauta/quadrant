@@ -199,7 +199,9 @@ final class CapturePanel: NSPanel {
     }
 
     private func surfacesChanged() {
+        let wasVisible = model.surfaceVisible
         model.surfaceVisible = popover.isShown || window?.isVisible == true
+        if model.surfaceVisible, !wasVisible { model.refreshWaiting() } // CR-18
         model.detached = window?.isVisible == true
         guard model.surfaceVisible else {
             model.noticesExpanded = false

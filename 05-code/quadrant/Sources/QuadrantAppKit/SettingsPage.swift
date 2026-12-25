@@ -229,6 +229,15 @@ struct HomeTab: View {
         .task { await model.loadAlbums() }
         RowState(model: model, row: "photoAlbum")
         }
+        LabeledContent(TX("settings.waitingFile")) { // CR-18
+            HStack {
+                Text(s.waitingFile ?? TX("duration.none")).lineLimit(1).truncationMode(.middle).foregroundStyle(Token.color.textSecondary).help(s.waitingFile ?? "")
+                Button(TX("settings.folder.choose")) { Task { await model.chooseWaitingFile() } }
+                    .accessibilityLabel("\(TX("settings.waitingFile")): \(TX("settings.folder.choose"))").accessibilityIdentifier("choose.waitingFile")
+                if s.waitingFile != nil { Button(TX("settings.waitingFile.remove")) { Task { await model.clearWaitingFile() } } }
+            }
+        }
+        RowState(model: model, row: "waitingFile")
     }
 }
 

@@ -13,6 +13,7 @@ struct HomePage: View {
             VStack(spacing: Token.space.none) {
                 HomeBand(model: model, height: model.photo == nil ? (model.weather == nil ? Token.size.photoNone : Token.size.weatherBand) : (inWindow ? Token.size.photoWindow : Token.size.photoPopover))
                 VStack(alignment: .leading, spacing: Token.space.m) {
+                    WaitingCard(model: model) // CR-18
                     if model.shownBoards.isEmpty {
                         NoBoardsShown(model: model)
                     } else {

@@ -76,8 +76,28 @@ The app adds these keys. A missing or wrong value counts as the default.
 | `captureBoard`, `captureQuadrant` | board id, quadrant key | the first board, none; when that board is not shown, the first shown board and no quadrant, and the capture box says so |
 | `folderWaitSeconds` | wait for a folder that is gone | 60 |
 | `handoffTimeLimitSeconds`, `handoffSettleSeconds`, `handoffTextLimit` | time limit, pause before the paste, longest text | 15, 2, 8000 |
+| `waitingFile` | path of the waiting-on-me list, see below | none: no card |
 | `windowFrame` | `{"x", "y", "width", "height"}` | none |
 | `firstRunOpen` | `true` while the first run is not finished | absent |
+
+### The waiting-on-me list (`waitingFile`)
+
+A JSON file that another program writes and Quadrant only reads: the card "Waiting on me" on Home. Quadrant reads it
+when the popover or the window opens and every minute while it is open. Write it to a temporary file first and rename it.
+
+```json
+{
+  "schema": 1,
+  "sources": [{"name": "GitHub", "checkedAt": "2026-12-25T14:10:00+01:00"}],
+  "items": [{"id": "github/me/app/7", "title": "Merge or close: Fix the bell", "source": "GitHub",
+             "since": "2026-12-23T10:37:37Z", "target": "https://github.com/me/app/pull/7"}]
+}
+```
+
+- `items`: `title` and `source` are needed. The longest waiting comes first; five are shown, the rest behind a link.
+- `target`: an `https` address opens in the browser; an absolute path is shown in Finder and never opened. Anything else is ignored.
+- `sources`: `checkedAt` is the last time the check worked. After an hour the card says that the source was not checked.
+- At most 256 KB and 100 items; a title is cut at 200 characters. A file that breaks these rules shows as "cannot be read".
 
 ### day.json
 
