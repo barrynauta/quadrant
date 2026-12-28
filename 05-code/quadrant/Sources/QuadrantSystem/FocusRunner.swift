@@ -7,6 +7,7 @@ public struct FocusAnswer: Sendable {
     public var gate: GateOutcome = .unchanged
     public var notices: [Notice] = []
     public var stoppedTimer = false
+    public var unchanged = false // the change was stored already; nothing was written
 }
 
 /// The app's writes: the bundled `focus` run per change, with its own time limit (AD-07, US-44 AC12).
@@ -46,6 +47,7 @@ public struct FocusRunner: Sendable {
         answer.notices = (o["notices"] as? [[String: Any]] ?? []).compactMap { n in
             JSONRead.string(n, "kind").map { Notice(kind: $0, taskId: JSONRead.string(n, "taskId"), message: JSONRead.string(n, "message") ?? "") }
         }
+        answer.unchanged = o["unchanged"] as? Bool ?? false
         answer.stoppedTimer = (o["effects"] as? [[String: Any]] ?? []).contains { JSONRead.string($0, "kind") == "timerStopped" }
         return answer
     }

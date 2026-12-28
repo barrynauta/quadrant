@@ -56,7 +56,8 @@ the backend, read failures, target resolution, field rules, the write, then Stin
 ## Output
 
 - Plain output on stdout; errors and notices on stderr as `focus: <message>`.
-- With `--json`: one pretty JSON document on stdout (`"schema": 1` first, every field present);
+- With `--json`: one pretty JSON document on stdout (`"schema": 1` first, every field present, except
+  `"unchanged": true`, which is there only when the change was stored already and nothing was written);
   errors as one compact line `{"schema":1,"error":{...}}` on stderr; notices as compact
   `{"schema":1,"notice":{...}}` lines on stderr and, for writing commands, in `notices`.
 - Colour only when stdout is a terminal, `NO_COLOR` is unset and `--no-color` is not given.
