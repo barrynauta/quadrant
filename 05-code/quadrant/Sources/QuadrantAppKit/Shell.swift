@@ -372,6 +372,11 @@ final class CapturePanel: NSPanel {
         ask(TX("copy.title", ["file": file]), TX("copy.body", ["board": board]), [TX("copy.isCopy"), TX("copy.isBoard")]) == .alertFirstButtonReturn
     }
 
+    /// CR-N1: Cancel is the default button.
+    func askDeleteBoard(title: String) async -> Bool {
+        ask(TX("boards.delete.title", ["board": title]), TX("boards.delete.body"), [TX("common.cancel"), TX("boards.delete.confirm")], destructive: 1).isSecond
+    }
+
     // MARK: menu actions
 
     @objc func menuRefresh() { model.refresh() }

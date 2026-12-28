@@ -135,6 +135,17 @@ public struct DayPlanner {
         return (leaving.count, try engine.takeOff(leaving))
     }
 
+    /// A deleted board leaves nothing behind: not on the day, not among the hidden boards, not as the board for
+    /// new tasks. A later board with the same id starts fresh.
+    public func forget(board id: String, kind: BackendKind) throws -> ArmEngine.Removal {
+        let removal = try setHidden(true, board: id, kind: kind).removal
+        _ = try state.updateSettings(wait: wait) { s in
+            s.setHidden(s.hiddenBoards(for: kind).filter { $0 != id }, for: kind)
+            if s.captureBoard == id { s.raw["captureBoard"] = nil }
+        }
+        return removal
+    }
+
     /// Sets the backend. When it differs from the old one every task entry leaves the day; quick
     /// items stay (FOC-R31).
     public func setBackend(_ kind: BackendKind, folder: String, writeCommand: String?) throws -> (switched: Bool, left: Int, removal: ArmEngine.Removal) {

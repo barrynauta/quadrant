@@ -90,7 +90,7 @@ public enum FocusCLI {
              "restore": Restore.self, "due": Due.self, "completed": Completed.self, "day": Day.self, "plan": Plan.self,
              "unplan": Unplan.self, "start": Start.self, "stop": Stop.self, "disarm": Disarm.self, "status": Status.self,
              "backend": Backend.self, "log": Log.self],
-        "boards": ["show": BoardsShow.self, "hide": BoardsHide.self],
+        "boards": ["show": BoardsShow.self, "hide": BoardsHide.self, "add": BoardsAdd.self, "delete": BoardsDelete.self],
         "backend": ["set": BackendSet.self],
     ]
 
@@ -237,6 +237,8 @@ final class Session {
         case let c as Boards: return try boards(c)
         case let c as BoardsShow: return try boardsSetHidden(c.board, hidden: false)
         case let c as BoardsHide: return try boardsSetHidden(c.board, hidden: true)
+        case let c as BoardsAdd: return try boardsAdd(c.title)
+        case let c as BoardsDelete: return try boardsDelete(c.board)
         case let c as Matrix: return try matrix(c)
         case let c as Home: return try home(c)
         case let c as ListCmd: return try list(c)
@@ -350,6 +352,57 @@ final class Session {
         } else {
             p.line(T(hidden ? "done.boardHidden" : "done.boardShown", ["board": board.title]))
             effects.forEach { p.line(Render.effectLine($0)) }
+        }
+        return 0
+    }
+
+    func boardsAdd(_ typed: String) throws -> Int32 {
+        let (kind, folder) = try ws.backend()
+        let title = BoardAdmin.clean(typed)
+        func refused(_ problem: BoardAdmin.TitleProblem) -> StoreError {
+            .invalid(field: "title", message: T(problem == .taken ? "error.invalid.boardTaken" : "error.invalid.boardTitle",
+                                                ["title": title, "max": String(BoardAdmin.titleLimit)]))
+        }
+        if let problem = BoardAdmin.problem(title, boards: try ws.boards(), kind: kind) { throw refused(problem) }
+        let added: Board
+        do {
+            guard let b = try ws.changeBoards(.addBoard, board: BoardAdmin.planned(title, in: folder)) else { throw StoreError.writeFailed(errorClass: "boardNotListed") }
+            added = b
+        } catch StoreError.invalid(let field, let reason) {
+            throw field == "op" ? StoreError.invalid(field: field, message: T("error.invalid.boardOp")) : refused(reason == "taken" ? .taken : .notValid)
+        }
+        if p.json {
+            p.document(.object([("schema", .int(1)), ("board", boardJSON(added)), ("effects", .array([])), ("notices", noticesJSON())]))
+        } else {
+            p.line(T("done.boardAdded", ["board": added.title]))
+        }
+        return 0
+    }
+
+    func boardsDelete(_ name: String) throws -> Int32 {
+        let (kind, _) = try ws.backend()
+        let board = try ws.resolveBoard(name)
+        func open(_ n: Int) -> StoreError {
+            .invalid(field: "openTasks", message: T(n == 1 ? "error.invalid.boardOpen.one" : "error.invalid.boardOpen.other", ["board": board.title, "count": String(n)]))
+        }
+        let keeps = StoreError.invalid(field: "board", message: T("error.invalid.boardKeeps", ["board": board.title]))
+        let count = BoardAdmin.openCount(try ws.requireReadable(board))
+        if count > 0 { throw open(count) }
+        if try ws.boards().count == 1 { throw StoreError.invalid(field: "board", message: T("error.invalid.boardLast", ["board": board.title])) }
+        do {
+            _ = try ws.changeBoards(.deleteBoard, board: board)
+        } catch StoreError.invalid(let field, let reason) {
+            if field == "openTasks" { throw open(Int(reason) ?? 1) }
+            throw field == "op" ? StoreError.invalid(field: field, message: T("error.invalid.boardOp")) : keeps
+        }
+        // the board is gone, whatever happens to what is left of it in the state folder
+        notices += (try? planner.forget(board: board.id, kind: kind))?.notices ?? []
+        ws.reloadSettings()
+        if p.json {
+            p.document(.object([("schema", .int(1)), ("board", .object([("id", .string(board.id)), ("title", .string(board.title))])),
+                                ("effects", .array([])), ("notices", noticesJSON())]))
+        } else {
+            p.line(T("done.boardDeleted", ["board": board.title]))
         }
         return 0
     }

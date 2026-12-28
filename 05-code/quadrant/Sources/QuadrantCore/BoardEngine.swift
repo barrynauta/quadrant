@@ -77,6 +77,7 @@ public final class BoardEngine: @unchecked Sendable {
     }
 
     public func perform(_ request: WriteRequest) throws(StoreError) -> WriteResult {
+        if request.op == .addBoard { return try addBoard(request) }
         let board = try board(request.board)
         let held = try lock(board)
         defer { held.release() }
@@ -92,7 +93,18 @@ public final class BoardEngine: @unchecked Sendable {
             defer { targetLock.release() }
             return try move(request, from: board, to: target)
         case .assignIds: return try assignIds(request, board: board)
+        case .deleteBoard:
+            try BoardAdmin.archiveFiles(board, reader: BoardReader(zone: zone), day: TimeMath.localDate(now(), in: zone))
+            return WriteResult(task: nil, boardId: board.id)
+        case .addBoard: return try addBoard(request)
         }
+    }
+
+    /// The new file of a folder; the caller planned it (`BoardAdmin.planned`) as the last of `boards`.
+    func addBoard(_ request: WriteRequest) throws(StoreError) -> WriteResult {
+        let board = try board(request.board)
+        try BoardAdmin.addFile(board)
+        return WriteResult(task: nil, boardId: board.id)
     }
 
     // MARK: fields

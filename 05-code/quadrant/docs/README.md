@@ -45,7 +45,8 @@ keyboard focus while they run.
 Quadrant lives in the menu bar and has no Dock icon until a window is open. A click on the icon opens
 the popover with Home, Matrix and My day; a right click opens a menu. The first start asks nothing: Quadrant makes a
 folder `Boards` with the boards Work and Personal in its state folder. Other boards (a folder of
-markdown files, or a knowledge base with its own write command) are a setting. Control Option Command Space opens the capture box from any app; the
+markdown files, or a knowledge base with its own write command) are a setting. Boards are added, deleted and
+hidden in Settings, Boards; a board can go when it has no open to-dos, and its files move to `_archive`. Control Option Command Space opens the capture box from any app; the
 combination is a setting. Data stay where they are: tasks in the board files, the day plan and
 settings in `~/Library/Application Support/Quadrant/`.
 

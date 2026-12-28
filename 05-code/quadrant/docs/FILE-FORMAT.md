@@ -171,3 +171,22 @@ The object form (E9), for the app and `focus day`:
 with ISO 8601 times. `calendar` of an event is the id; the name is shown. An event over midnight is cut
 at the day. The calendars chosen are ids (or names) in `settings.json`. A rewrite of the file is a
 change of the calendar. `"calendars"` may also be a list of names, and `"default"` names the default one.
+
+## Adding and deleting a board
+
+Settings, Boards, or `focus boards add <title>` and `focus boards delete <board>`. A board can be deleted when it
+has no open tasks; finished ones do not count. Nothing is erased.
+
+- **Folder:** a new board is an empty `<title>.md`. A deleted one moves, with its done file, to
+  `_archive/<title>-<date>/` in the same folder.
+- **Knowledge base:** the KB write command gets one of these requests, next to those for tasks:
+
+```json
+{"version": 1, "op": "addBoard", "board": "Music", "fields": {"title": "Music"}, "source": "app"}
+{"version": 1, "op": "deleteBoard", "board": "music", "fields": {}, "source": "app"}
+```
+
+It changes `boards.json` and its files itself and answers `{"board": {"id": "music", "title": "Music"}}`. Exit 4
+with `{"field": "title", "reason": "taken"}` refuses a title, `{"field": "openTasks", "open": 3}` a board with open
+tasks, and `{"field": "board"}` a board it needs. A command that does not know the request answers
+`{"field": "op"}`.

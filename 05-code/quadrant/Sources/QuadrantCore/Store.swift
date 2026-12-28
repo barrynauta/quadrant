@@ -27,7 +27,7 @@ public enum StoreError: Error, Equatable, Sendable {
 
 /// The I5 request (5.5), also used in-process by the folder backend.
 public struct WriteRequest: @unchecked Sendable {
-    public enum Op: String, Sendable { case add, update, setState, complete, restore, move, assignIds }
+    public enum Op: String, Sendable { case add, update, setState, complete, restore, move, assignIds, addBoard, deleteBoard }
     public var op: Op
     public var board: String
     public var toBoard: String?
@@ -71,12 +71,15 @@ public struct WriteResult: Sendable {
     public var ids: [String]
     /// True when nothing had to be written (a repeat, W1).
     public var unchanged: Bool
+    /// The id of the board that was added (CR-N1).
+    public var boardId: String?
 
-    public init(task: TaskItem?, gate: GateOutcome = .unchanged, ids: [String] = [], unchanged: Bool = false) {
+    public init(task: TaskItem?, gate: GateOutcome = .unchanged, ids: [String] = [], unchanged: Bool = false, boardId: String? = nil) {
         self.task = task
         self.gate = gate
         self.ids = ids
         self.unchanged = unchanged
+        self.boardId = boardId
     }
 }
 

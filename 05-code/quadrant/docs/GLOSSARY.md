@@ -26,7 +26,8 @@ to the word the CLI prints and the label the app shows.
 | Done file | The file next to a board that holds its completed tasks | part of Board | `doneFile` | archive file | decided |
 | Done view | The list of tasks completed within the restore window | view | `focus completed` | archive view, completed list | decided |
 | Restore | Bring a done task back to its board as open, within the restore window | operation | `focus restore`, `focus state <id> open` | undo complete, unarchive | decided |
-| Board | One board file of the backend; the board is the file | Board | `board` (board id), `focus boards` | list, project | decided |
+| Board | One board file of the backend; the board is the file | Board | `board` (board id), `focus boards`, `focus boards add` | list, project | decided |
+| Delete a board | Take a board without open tasks off the list; its files move to `_archive`, nothing is erased (CR-N1) | BoardAdmin | `focus boards delete`, I5 `deleteBoard` | remove a board, hide (that keeps the board) | decided |
 | Shown board, hidden board | A board the app shows, or one in the hidden set of the active backend (FD6) | derived from settings | `hidden` field and marker, `focus boards show`, `focus boards hide` | unticked board (app UI word only), ticked board (app UI word only) | decided |
 | Quadrant | A configured bucket with a label and a stored key | Quadrant | `quadrant` (the key with `#`), `label` | bucket, column | decided |
 | Quadrant key | The stored tag of a quadrant on a task line, for example `#urgent` | value on Task | `quadrant` in JSON | tag (for this purpose) | decided |
