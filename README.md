@@ -63,6 +63,18 @@ Quadrant opens from the menu bar. The tasks below are made up for these pictures
   </tr>
 </table>
 
+## Your boards
+
+*Adding and deleting was added on 28 Dec 2026, after 1.0.0-beta.2, and is not on the screenshots yet.*
+
+Settings, Boards lists every board. Untick one to hide it; its file stays as it is.
+
+- **Add:** type a title under the list and click Add board. The board is there at once, on Home, in the matrix and in the capture box.
+- **Delete:** the button at the end of the line. It works when the board has no open to-dos; otherwise it says how many are left. Finished to-dos do not count.
+- **Nothing is erased.** The files of a deleted board move to a folder `_archive` next to your boards, or to the place your knowledge base uses for it. The last board stays.
+
+In a terminal: `focus boards add <title>` and `focus boards delete <board>`.
+
 ## The "Waiting on me" card
 
 *Added on 25 Dec 2026, after 1.0.0-beta.2, and not on the screenshots yet.*
@@ -125,7 +137,7 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | 2 Architecture | approved 21 Dec 2026 after four review rounds (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); changed by the step 3 answers, the step 4 answers and the full validation round full-r1 carried on 21 Dec 2026 |
 | 3 Stories and criteria (with Gherkin) | approved 21 Dec 2026 after two review rounds (53 stories, 674 criteria: 372 main, 302 corner, a `.feature` file per story; S1 to S9, C1 to C15, C50 to C57 and V1 to V10 answered); changed by the step 4 answers and the full validation round full-r1 carried on 21 Dec 2026 |
 | 4 UX and UI | in review: drafted 21 Dec 2026 (the Mac app's surfaces, 374 texts, 96 design tokens and 18 wireframes; the command line's commands, 281 texts and example transcripts); validation round 1 carried 21 Dec 2026 (U1 to U13, U50 to U63 and V1 to V4 answered, ADR-002 approved); V5 answered; closing round 04-r2 carried and D47 added 21 Dec 2026; approved 21 Dec 2026; changed by the full validation round full-r1 carried on 21 Dec 2026 |
-| 5 to 7 Build | built by SAIL from the specifications (run 2b, verdict good enough, 22 Dec 2026), then tuned by hand on 22 and 23 Dec 2026; the "Waiting on me" card was added by hand on 25 Dec 2026 and is not in the specifications of steps 1 to 4 yet; source in [05-code/quadrant/](05-code/quadrant/) |
+| 5 to 7 Build | built by SAIL from the specifications (run 2b, verdict good enough, 22 Dec 2026), then tuned by hand on 22 and 23 Dec 2026; the "Waiting on me" card (25 Dec 2026) and adding and deleting boards (28 Dec 2026) were added by hand and are not in the specifications of steps 1 to 4 yet; source in [05-code/quadrant/](05-code/quadrant/) |
 
 ## Build and install
 
@@ -143,7 +155,7 @@ swift test                # the unit, contract and app model tests
 **What it needs.** Nothing to start: at the first start Quadrant makes a folder `Boards` with the boards Work and Personal in `~/Library/Application Support/Quadrant/`. Optional:
 
 - **Stint**, the focus timer app, for Pomodoros and armed slots. Quadrant looks for its command at `~/.local/bin/stint`; another path is a setting. Without Stint the timer controls say so and everything else works.
-- **A knowledge base with its own write command** (`kbWriteCommand` in the settings, described in [FILE-FORMAT.md](05-code/quadrant/docs/FILE-FORMAT.md)). Without one, Quadrant writes plain markdown boards in a folder.
+- **A knowledge base with its own write command** (`kbWriteCommand` in the settings, described in [FILE-FORMAT.md](05-code/quadrant/docs/FILE-FORMAT.md)). To add and delete boards the command must know [two more requests](05-code/quadrant/docs/FILE-FORMAT.md#adding-and-deleting-a-board); a command that does not is left as it is and Quadrant says so. Without a knowledge base, Quadrant writes plain markdown boards in a folder.
 - **Warp and Claude Code**, for "Send to Claude". Claude Code starts in the folder set as "Folder for Claude Code" (default: the boards folder). When Claude Code has not yet trusted that folder, Quadrant does not paste: answer Claude's question, then press Command V.
 - The `focus` command line is inside the app at `Quadrant.app/Contents/Helpers/focus`.
 
