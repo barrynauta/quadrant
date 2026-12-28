@@ -30,7 +30,7 @@ public struct FolderWriter: BoardWriting {
     }
 
     public func perform(_ request: WriteRequest, board: Board, boards: [Board]) throws(StoreError) -> WriteResult {
-        let engine = BoardEngine(boards: boards, zone: zone, now: now, writer: writer, lockWait: lockWait)
+        let engine = BoardEngine(boards: request.op == .addBoard ? boards + [board] : boards, zone: zone, now: now, writer: writer, lockWait: lockWait)
         var outcome: Result<WriteResult, StoreError> = .failure(.writeFailed(errorClass: "coordination"))
         var coordinationError: NSError?
         NSFileCoordinator(filePresenter: nil).coordinate(writingItemAt: board.file, options: .forMerging, error: &coordinationError) { _ in
@@ -153,6 +153,27 @@ public final class Workspace {
             let clock = self.clock
             return FolderWriter(zone: zone, now: { clock.now }, writer: writer, lockWait: settings.boardLockWaitSeconds)
         }
+    }
+
+    /// Adds or deletes a board (CR-N1) and forgets what was read. An added board comes back as it is listed.
+    public func changeBoards(_ op: WriteRequest.Op, board: Board) throws(StoreError) -> Board? {
+        let all = try boards()
+        let fields: [String: Any] = op == .addBoard ? ["title": board.title] : [:]
+        let request = WriteRequest(op: op, board: board.id, fields: fields, source: source)
+        let result: WriteResult
+        do throws(StoreError) {
+            result = try boardWriter().perform(request, board: board, boards: all)
+        } catch {
+            events.append(LogEvent(event: "writeFailed", source: source, error: Workspace.errorClass(error)))
+            throw error
+        }
+        cachedBoards = nil
+        invalidate()
+        events.append(LogEvent(event: op == .addBoard ? "boardAdded" : "boardDeleted", source: source, boardId: result.boardId ?? board.id))
+        guard op == .addBoard else { return nil }
+        let known = Set(all.map(\.id))
+        let new = try boards()
+        return new.first { $0.id == result.boardId } ?? new.first { !known.contains($0.id) }
     }
 
     // MARK: reading boards (ids given as a best effort, AD-05)

@@ -162,13 +162,17 @@ public struct KBCommandWriter: KBWriter {
             if let t = response?["task"] as? [String: Any] { result.task = KBCommandWriter.task(from: t, board: board.id) }
             if let ids = response?["ids"] as? [String] { result.ids = ids }
             result.unchanged = (response?["unchanged"] as? Bool) ?? false
+            result.boardId = (response?["board"] as? [String: Any]).flatMap { JSONRead.string($0, "id") }
             return result
+        case 2 where request.op == .deleteBoard: throw .boardNotFound(board: board.title)
         case 2: throw .notFound(id: request.id ?? "")
         case 3:
             let hash = response.flatMap { JSONRead.string($0, "hash", "currentHash") } ?? ""
             throw .conflict(taskId: request.id ?? "", hash: hash, writer: nil)
         case 4:
             let field = response.flatMap { JSONRead.string($0, "field") } ?? "title"
+            if field == "openTasks", let n = response?["open"] as? Int { throw .invalid(field: field, message: String(n)) }
+            if [.addBoard, .deleteBoard].contains(request.op) { throw .invalid(field: field, message: response.flatMap { JSONRead.string($0, "reason") } ?? "") }
             throw .invalid(field: field, message: "The KB write command refused the \(field) as not valid.")
         case 6: throw .quarantined(taskId: request.id)
         default:

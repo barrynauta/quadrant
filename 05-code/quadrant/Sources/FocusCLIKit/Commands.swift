@@ -38,7 +38,7 @@ struct Boards: FocusCommand {
     static let path = "boards"
     static let configuration = CommandConfiguration(commandName: "boards", abstract: T("help.boards.abstract"),
                                                     discussion: T("help.boards.discussion"),
-                                                    subcommands: [BoardsShow.self, BoardsHide.self])
+                                                    subcommands: [BoardsShow.self, BoardsHide.self, BoardsAdd.self, BoardsDelete.self])
     @OptionGroup var global: GlobalOptions
 }
 
@@ -53,6 +53,20 @@ struct BoardsHide: FocusCommand {
     static let path = "boards hide"
     static let configuration = CommandConfiguration(commandName: "hide", abstract: T("help.boards.hide.abstract"))
     @Argument(help: ArgumentHelp(T("help.boards.arg.board"), valueName: "board")) var board: String
+    @OptionGroup var global: GlobalOptions
+}
+
+struct BoardsAdd: FocusCommand {
+    static let path = "boards add"
+    static let configuration = CommandConfiguration(commandName: "add", abstract: T("help.boards.add.abstract"))
+    @Argument(help: ArgumentHelp(T("help.boards.arg.title"), valueName: "title")) var title: String
+    @OptionGroup var global: GlobalOptions
+}
+
+struct BoardsDelete: FocusCommand {
+    static let path = "boards delete"
+    static let configuration = CommandConfiguration(commandName: "delete", abstract: T("help.boards.delete.abstract"))
+    @Argument(help: ArgumentHelp(T("help.boards.arg.delete"), valueName: "board")) var board: String
     @OptionGroup var global: GlobalOptions
 }
 

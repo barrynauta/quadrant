@@ -65,6 +65,7 @@ struct PendingChange: Identifiable {
     func pickFolder(startingAt: URL?) async -> URL?
     func pickFile() async -> URL?
     func askCopyQuestion(board: String, file: String) async -> Bool
+    func askDeleteBoard(title: String) async -> Bool
     func hotkeyRegister(_ hotkey: Hotkey) -> Bool
     func showCapture()
     func closeCapture()
@@ -104,6 +105,8 @@ public final class AppModel {
     var view = MainView.home
     var pushed: [Pushed] = []
     var boardId: String?
+    /// The settings row of a board that is being added or deleted (CR-N1).
+    var boardChange: String?
     var showAllDates = false
     var collapsed: Set<String> = []
     var surfaceVisible = false

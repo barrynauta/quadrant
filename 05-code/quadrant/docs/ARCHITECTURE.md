@@ -39,6 +39,7 @@ kb-write-standin ──> QuadrantSystem, QuadrantCore
 | `DayPlanner` | Changes to the day plan for CLI and app: place, move, quick items, hide a board, switch the backend. |
 | `AppScheduler` | The app's side of the arm state machine: one `pass` at each boundary (slot start and end, timer end, midnight), at launch, wake, clock change and status file change. It returns the plan, the timer view, events for notices and the time of the next pass. |
 | `BoardChangeDetector`, `BoardChangeStream` | One change per changed board, by content hash. |
+| `BoardAdmin` | Adding and deleting a board (CR-N1): the rules for a title, and the files of the folder backend. With the KB backend the write command does it (`addBoard`, `deleteBoard`). |
 | `Handoff`, `DeepLink` | The text and Warp launch configuration of a handoff; the `quadrant://` links. |
 | `EventLog` | `log/events.jsonl`, rotated at 1 MB, ids and classes only. |
 | `MatrixView`, `ListFilter`, `DoneList`, `Horizon`, `DayRules`, `SlotTimes` | Read models and day rules. |

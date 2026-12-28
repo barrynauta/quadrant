@@ -113,6 +113,7 @@ struct GeneralTab: View {
 
 struct BoardsTab: View {
     let model: AppModel
+    @State private var newBoard = ""
 
     private func path(_ label: String, _ value: String, _ row: String, _ action: @escaping () async -> Void) -> some View {
         VStack(alignment: .leading, spacing: Token.space.s) {
@@ -140,10 +141,40 @@ struct BoardsTab: View {
         path("settings.handoffFolder", s.handoffStart, "handoffFolder") { await model.chooseHandoffFolder() } // operator patch, 23 Dec 2026
         Section(TX("settings.boards.shown")) {
             ForEach(model.boards, id: \.id) { board in
-                Toggle(board.title, isOn: Binding(get: { !model.isHidden(board) }, set: { model.setShown(board, $0) })).toggleStyle(.checkbox)
+                HStack(spacing: Token.space.m) {
+                    Toggle(board.title, isOn: Binding(get: { !model.isHidden(board) }, set: { model.setShown(board, $0) })).toggleStyle(.checkbox)
+                    Spacer(minLength: Token.space.none)
+                    delete(board)
+                }
                 RowState(model: model, row: "board:\(board.id)")
             }
+            HStack {
+                TextField(TX("settings.boards.new"), text: $newBoard, prompt: Text(TX("settings.boards.new"))).labelsHidden().onSubmit(add)
+                    .accessibilityLabel(TX("settings.boards.new")).accessibilityIdentifier("boards.new")
+                Button(TX("settings.boards.add"), action: add).disabled(BoardAdmin.clean(newBoard).isEmpty || model.boardChange != nil)
+                    .accessibilityIdentifier("boards.add")
+            }
+            RowState(model: model, row: AppModel.newBoardRow)
         }
+    }
+}
+
+extension BoardsTab {
+    /// The button says why it cannot be used: "3 open to-dos left".
+    private func delete(_ board: Board) -> some View {
+        let blocked = model.deleteBlocked(board), label = TX("settings.boards.delete", ["board": board.title])
+        return HStack(spacing: Token.space.s) {
+            if let blocked { Text(blocked).font(Token.type.caption).foregroundStyle(Token.color.textSecondary).accessibilityHidden(true) }
+            Button { Task { await model.deleteBoard(board) } } label: { Image(systemName: Token.icon.remove) }.buttonStyle(.plain)
+                .disabled(blocked != nil)
+                .accessibilityLabel(blocked.map { "\(label): \($0)" } ?? label).help(blocked ?? label)
+                .accessibilityIdentifier("board.delete.\(board.id)")
+        }
+    }
+
+    private func add() {
+        let title = newBoard
+        Task { if await model.addBoard(title), newBoard == title { newBoard = "" } }
     }
 }
 

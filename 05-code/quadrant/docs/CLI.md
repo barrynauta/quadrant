@@ -7,6 +7,8 @@ is the short reference of what is built. Every command takes `--json`, `--source
 | Command | Options | Main line |
 |---|---|---|
 | `focus boards` | | the boards, `hidden` and the health word when not ok |
+| `focus boards add <title>` | | `X is added.` |
+| `focus boards delete <board>` | | `X is deleted. Its files are in the folder _archive.` Refused (4) while the board has open tasks, and for the last board |
 | `focus boards show <board>`, `focus boards hide <board>` | | `X is shown.` / `X is hidden. Its file is untouched.` plus effects |
 | `focus matrix [<board>]` | `--within W` | quadrants of one board, Unsorted last |
 | `focus home` | `--within W` | home quadrants of every shown board |

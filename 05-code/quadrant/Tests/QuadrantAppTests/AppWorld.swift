@@ -20,6 +20,8 @@ import Testing
     func pickFolder(startingAt: URL?) async -> URL? { folders.isEmpty ? nil : folders.removeFirst() }
     func pickFile() async -> URL? { files.isEmpty ? nil : files.removeFirst() }
     func askCopyQuestion(board: String, file: String) async -> Bool { calls.append("copy:\(file)"); return isCopy }
+    var deletes = true
+    func askDeleteBoard(title: String) async -> Bool { calls.append("delete:\(title)"); return deletes }
     func hotkeyRegister(_ hotkey: Hotkey) -> Bool { calls.append("hotkey:\(hotkey.key)"); return hotkeyFree }
     func showCapture() { calls.append("capture") }
     func closeCapture() { calls.append("closeCapture") }
