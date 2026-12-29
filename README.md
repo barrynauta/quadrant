@@ -167,7 +167,7 @@ swift test                # the unit, contract and app model tests
 ## Known issues
 
 - The first-run test `theFirstRunStoresTheKnowledgeBase` fails: it still expects the first-start questions that were removed on 22 Dec 2026 (the app now starts with local boards).
-- Seven screen scenarios failed in the acceptance run (US-02 AC10, AC13, AC15; US-10 AC3, AC15; US-11 AC5; US-18 AC9). Four are test bugs; three may be app bugs: no "as of" line after a rejected weather answer (US-02 AC15), the busy "Send to Claude" state not exposed as a button (US-10 AC3), and no notice for an outside change by an unknown program (US-11 AC5).
+- Seven screen scenarios failed in the acceptance run of 22 Dec 2026 (US-02 AC10, AC13, AC15; US-10 AC3, AC15; US-11 AC5; US-18 AC9) and were not run again since. Five are test bugs. The app bugs behind US-02 AC15 (no "as of" line after a rejected weather answer) and US-10 AC3 ("Send to Claude" was no button for VoiceOver while it started) were fixed on 28 Dec 2026, each with a test that failed first.
 - A night look for the weather card is not there yet.
 - The command line arms and disarms tasks only, not quick items of the day planner.
 

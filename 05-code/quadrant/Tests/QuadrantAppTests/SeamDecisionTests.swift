@@ -75,9 +75,9 @@ import Testing
 
     @Test("E6: the wake notification of a test is a wake") func wake() async throws {
         let w = try await AppWorld.started(clock("2026-12-21T10:00:00+01:00"))
-        w.model.extras.weatherFailed = false
+        w.model.weatherFailed = false
         DistributedNotificationCenter.default().postNotificationName(.init("be.nauta.quadrant.test.didWake"), object: nil, userInfo: nil, deliverImmediately: true)
-        #expect(await w.until { w.model.extras.weatherFailed }) // the pass of a wake asks for the weather again
+        #expect(await w.until { w.model.weatherFailed }) // the pass of a wake asks for the weather again
     }
 
     // MARK: E7 and E13
@@ -99,7 +99,7 @@ import Testing
 
     @Test("US-02 AC14: a jump with the network gone asks once, not once per pass") func failedOnce() async throws {
         let w = try await AppWorld.started(clock("2026-12-21T09:00:00+01:00").merging(["QUADRANT_NETWORK_LOG": path("net.jsonl"), "QUADRANT_NETWORK": "offline"]) { $1 })
-        #expect(await w.until { w.model.extras.weatherFailed })
+        #expect(await w.until { w.model.weatherFailed })
         let before = lines("net.jsonl").count { $0["service"] as? String == "weather" }
         #expect(before == 1)
         try write("clock.json", #"{"now": "2026-12-21T11:00:00+01:00"}"#)
@@ -114,14 +114,14 @@ import Testing
         #expect(await w.until { w.model.weather != nil })
         try write("weather.json", String(weather.dropLast()) + #","pad":""# + String(repeating: "x", count: 300 * 1024) + #""}"#)
         try write("clock.json", #"{"now": "2026-12-21T10:00:30+01:00"}"#)
-        #expect(await w.until { w.model.extras.weatherFailed })
+        #expect(await w.until { w.model.weatherFailed })
         #expect(w.model.weather?.temperature == 6.2 && w.model.weatherIsOld)
     }
 
     @Test("E7: offline fails every request and still records it") func offline() async throws {
         try write("weather.json", weather)
         let w = try await AppWorld.started(["QUADRANT_NETWORK_LOG": path("net.jsonl"), "QUADRANT_NETWORK": "offline", "QUADRANT_WEATHER_FIXTURE": path("weather.json")])
-        #expect(await w.until { w.model.extras.weatherFailed })
+        #expect(await w.until { w.model.weatherFailed })
         #expect(w.model.weather == nil)
         #expect(lines("net.jsonl").contains { $0["service"] as? String == "weather" })
     }

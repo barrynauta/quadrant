@@ -19,15 +19,17 @@ extension AppModel {
         let runner = seams.runner(settings)
         let ledger = ledger
         await rememberWrites(change)
-        let result: Result<FocusAnswer, StoreError> = await writeWorker.run {
+        let triedBefore = failures.contains { $0.id == change.id }
+        let (result, expected): (Result<FocusAnswer, StoreError>, String?) = await writeWorker.run {
             var arguments = change.arguments
-            if let base = change.baseHash { arguments.insert(contentsOf: ["--expect", ledger.current(base)], at: arguments.firstIndex(of: "--") ?? arguments.count) }
+            let expected = change.baseHash.map(ledger.current)
+            if let expected { arguments.insert(contentsOf: ["--expect", expected], at: arguments.firstIndex(of: "--") ?? arguments.count) }
             do throws(StoreError) {
                 let answer = try runner.run(arguments)
                 ledger.add(old: change.baseHash.map(ledger.current), new: answer.task?.hash)
-                return .success(answer)
+                return (.success(answer), expected)
             } catch {
-                return .failure(error)
+                return (.failure(error), expected)
             }
         }
         switch result {
@@ -36,7 +38,7 @@ extension AppModel {
             pending.removeAll { $0.id == change.id }
             saved(change, answer)
             settleOutsideChanges()
-            noticeEqualChange(change, answer)
+            noticeEqualChange(change, answer, unlogged: answer.unchanged && !triedBefore && expected != answer.task?.hash)
         case .failure(let error):
             pending.removeAll { $0.id == change.id }
             failed(change, error)
@@ -52,8 +54,9 @@ extension AppModel {
     }
 
     /// The change was stored already, as part of what another program wrote while the save waited: that program's
-    /// version is the one that counts, and the user hears whose it is (US-11 AC5).
-    private func noticeEqualChange(_ change: PendingChange, _ answer: FocusAnswer) {
+    /// version is the one that counts, and the user hears whose it is (US-11 AC5). unlogged: `focus` found the change
+    /// stored already and this app did not do it, so without a log line it was another program (US-11 AC6).
+    private func noticeEqualChange(_ change: PendingChange, _ answer: FocusAnswer, unlogged: Bool) {
         guard change.baseHash != nil, let id = change.ref.id, let hash = answer.task?.hash, let known = extras.lastWrites[id] else { return }
         let root = seams.stateRoot
         Task {
@@ -63,6 +66,7 @@ extension AppModel {
                 if let other = new.first(where: { $0.hash == hash }) { return noticeOutsideChange(title: answer.task?.title ?? change.title, writer: other.source, taskId: id) }
                 try? await Task.sleep(for: .milliseconds(100))
             }
+            if unlogged { noticeOutsideChange(title: answer.task?.title ?? change.title, writer: nil, taskId: id) }
         }
     }
 

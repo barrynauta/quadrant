@@ -145,6 +145,7 @@ public final class AppModel {
     // the done view, home extras, settings, capture, first run
     var doneTasks: [TaskItem] = []
     var weather: WeatherReport?
+    var weatherFailed = false // the tile shows it, so it is not in ExtrasState (US-02 AC15)
     var photo: NSImage?
     var photoCredit = false
     var photoCreditText = "" // CR-14: which source, under the photo

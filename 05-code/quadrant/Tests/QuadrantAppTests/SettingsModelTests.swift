@@ -260,7 +260,7 @@ import Testing
         try FileManager.default.removeItem(at: file)
         #expect(!w.model.weatherIsOld)
         try w.setNow("2026-12-21T10:31:00+01:00")
-        #expect(await w.until { w.model.extras.weatherFailed })
+        #expect(await w.until { w.model.weatherFailed })
         #expect(w.model.weather?.temperature == 6.2)
         #expect(w.model.weatherIsOld)
         #expect(!w.text("standin/network-requests.jsonl").contains("nauta"))

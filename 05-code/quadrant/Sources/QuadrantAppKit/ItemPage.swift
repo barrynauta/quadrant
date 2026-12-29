@@ -210,19 +210,31 @@ struct ItemFields: View {
                     .accessibilityIdentifier("item.sendToDay")
             }
             if task.id != nil {
-                let text = TX(model.handoffBusy ? "item.sendToClaude.busy" : "item.sendToClaude")
-                Button { model.handoff.send(task) } label: {
-                    HStack(spacing: Token.space.s) {
-                        if model.handoffBusy { ProgressView().controlSize(.mini) }
-                        Label(text, systemImage: Token.icon.claude)
-                    }
-                }
-                .writeControl(text, reason)
-                .disabled(model.handoffBusy)
-                .accessibilityIdentifier("item.sendToClaude")
+                SendToClaudeButton(model: model, task: task, reason: reason)
             }
         }
         if let error = model.handoffError[ref] { StateLine(icon: Token.icon.noticeError, tint: Token.color.noticeError, text: error, id: "handoff.error") }
+    }
+}
+
+/// Hands the task to Claude Code; while that starts, the button says so and cannot be pressed (US-10 AC3).
+struct SendToClaudeButton: View {
+    let model: AppModel
+    let task: TaskItem
+    let reason: String?
+
+    var body: some View {
+        let text = TX(model.handoffBusy ? "item.sendToClaude.busy" : "item.sendToClaude")
+        Button { model.handoff.send(task) } label: {
+            HStack(spacing: Token.space.s) {
+                // hidden: VoiceOver would take the spinner for the whole button, which then is no button any more
+                if model.handoffBusy { ProgressView().controlSize(.mini).accessibilityHidden(true) }
+                Label(text, systemImage: Token.icon.claude)
+            }
+        }
+        .writeControl(text, reason)
+        .disabled(model.handoffBusy)
+        .accessibilityIdentifier("item.sendToClaude")
     }
 }
 

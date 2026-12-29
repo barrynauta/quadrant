@@ -14,7 +14,6 @@ struct ExtrasState {
     var syncRuns = false
     var checkedMissing = ""
     var lastWrites: [String: LogEvent?] = [:]
-    var weatherFailed = false
     var weatherBusy = false
     var weatherRetried = false
     var weatherAsked: Date?
@@ -47,14 +46,14 @@ extension AppModel {
     private var weatherCache: URL { seams.cacheFolder.appendingPathComponent("weather.json") }
 
     /// The As-of line shows when the last answer is not of now (US-02 AC3, AC15).
-    var weatherIsOld: Bool { extras.weatherFailed || (weather.map { now.timeIntervalSince($0.fetchedAt) > 1860 } ?? false) }
+    var weatherIsOld: Bool { weatherFailed || (weather.map { now.timeIntervalSince($0.fetchedAt) > 1860 } ?? false) }
 
     func refreshWeather(force: Bool = false) {
         guard phase != .firstRun, !extras.weatherBusy else { return }
         if force { weather = nil }
         if let last = weather, now.timeIntervalSince(last.fetchedAt) < 1800, last.fetchedAt <= now { return planWeather(at: last.fetchedAt.addingTimeInterval(1800)) }
         // a wake is seen by more than one pass: a try that just failed waits for its retry
-        if !force, extras.weatherFailed, let asked = extras.weatherAsked, abs(seams.clock.now.timeIntervalSince(asked)) < 5 { return }
+        if !force, weatherFailed, let asked = extras.weatherAsked, abs(seams.clock.now.timeIntervalSince(asked)) < 5 { return }
         extras.weatherBusy = true
         let place = settings.weatherPlace, started = seams.clock.now
         extras.weatherAsked = started
@@ -64,12 +63,12 @@ extension AppModel {
             guard place == settings.weatherPlace else { return refreshWeather(force: true) }
             if let body, let report = WeatherReport.parse(body, place: place.name, at: started) {
                 weather = report
-                extras.weatherFailed = false
+                weatherFailed = false
                 extras.weatherRetried = false
                 store(JSONRead.data(report.json(zone: zone)), at: weatherCache)
                 planWeather(at: started.addingTimeInterval(1800))
             } else {
-                extras.weatherFailed = true
+                weatherFailed = true
                 let again = extras.weatherRetried ? 1800.0 : 30 // one retry after 30 s, then the next half hour
                 extras.weatherRetried.toggle()
                 planWeather(at: started.addingTimeInterval(again))

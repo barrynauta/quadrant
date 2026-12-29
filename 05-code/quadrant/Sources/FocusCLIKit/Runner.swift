@@ -578,8 +578,9 @@ final class Session {
             notices.append(Notice(kind: "gateChanged", taskId: id, message: T("notice.gateChanged", ["id": id])))
         }
         if p.json {
+            // `unchanged` only when it is true: every other answer keeps its shape
             p.document(.object([("schema", .int(1)), ("task", result.task.map { $0.json() } ?? .null), ("gate", .string(result.gate.rawValue)),
-                                ("notices", noticesJSON()), ("effects", effectsJSON(effects))]))
+                                ("notices", noticesJSON()), ("effects", effectsJSON(effects))] + (result.unchanged ? [("unchanged", .bool(true))] : [])))
         } else {
             p.line(main)
             effects.forEach { p.line(Render.effectLine($0)) }
