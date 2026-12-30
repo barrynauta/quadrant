@@ -34,6 +34,9 @@ api:                          # no HTTP API in this app; kept for the scripts
 
 coverage_exceptions: {}
 
+# Step 1 closes without a walkthrough (Barry, 30 Dec 2026).
+walkthrough_skipped: "The requirements describe the app as built and in daily use"
+
 validation:
   default_lenses: [consistency, testability]
   full_lenses: [requirements, architecture, security, testability, ux, consistency, operations]   # no api lens: no HTTP API
