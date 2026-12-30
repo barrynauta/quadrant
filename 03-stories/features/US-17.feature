@@ -135,7 +135,7 @@ Feature: US-17 [macOS] Arm a task so focus starts at its time
 
   @AC_US-17_AC19 @corner @FOC-R51
   Scenario: US-17 AC19 (corner)
-    Given an armed task is on the day from 10:00 to 11:00
+    Given an armed task is on the day from 10:00 to 11:00 and its bell is off
     When the timer starts at 10:00
     Then Quadrant sends no system notification for the start
 

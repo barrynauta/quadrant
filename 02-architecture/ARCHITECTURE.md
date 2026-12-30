@@ -1,8 +1,8 @@
 # Quadrant: architecture (step 2)
 
-Status: approved by Barry on 21 Dec 2026 (validation/approvals.json), after validation rounds 1 to 4. Changed after approval on 21 Dec 2026 by D47, by the validation round full-r1 (the answers 1-V37 to 1-V39, 2-V6 to 2-V16, 3-V11, 3-V12, 4-V6 and 4-V7 and its 36 plain corrections), by the step 3 answers S7, C1 to C15, C50, C51, C53, C54, V1, V2, V4, V7 and V8 and the plain corrections of validation/03-r1 (K15, K22, K23, K24, K37), and by the step 4 answers U5, U50 to U63 and the plain corrections of validation/04-r1 (K28, K30, K36), as listed in JOURNAL.md; health.py shows the change since approval. Approver: architect (Barry). Drafted by AI from the approved step 1 (FOC-R01 to FOC-R98, FLOW.01 to FLOW.12), against the Personal App SAT (SAT.md), the process rules (RULES.md), the baseline (STD-01 to STD-15) and decisions D1 to D47. The architect decides; questions and answers are in [QUESTIONS.md](QUESTIONS.md): A1 to A5, V1 to V5 and W1 to W3 answered by Barry on 21 Dec 2026, O1 to O4 open with other owners. One accepted ADR: [ADR-001](../adr/ADR-001-run-the-app-outside-the-sandbox.md).
+Status: approved by Barry on 21 Dec 2026 (validation/approvals.json), after validation rounds 1 to 4. Changed after approval on 21 Dec 2026 by D47, by the validation round full-r1 (the answers 1-V37 to 1-V39, 2-V6 to 2-V16, 3-V11, 3-V12, 4-V6 and 4-V7 and its 36 plain corrections), by the step 3 answers S7, C1 to C15, C50, C51, C53, C54, V1, V2, V4, V7 and V8 and the plain corrections of validation/03-r1 (K15, K22, K23, K24, K37), and by the step 4 answers U5, U50 to U63 and the plain corrections of validation/04-r1 (K28, K30, K36), and on 30 Dec 2026 by D51 to D60 (the app as it is after run 2b), as listed in JOURNAL.md; health.py shows the change since approval. Approver: architect (Barry). Drafted by AI from the approved step 1 (FOC-R01 to FOC-R98, FLOW.01 to FLOW.12), against the Personal App SAT (SAT.md), the process rules (RULES.md), the baseline (STD-01 to STD-15) and decisions D1 to D47. The architect decides; questions and answers are in [QUESTIONS.md](QUESTIONS.md): A1 to A5, V1 to V5 and W1 to W3 answered by Barry on 21 Dec 2026, O1 to O4 open with other owners. One accepted ADR: [ADR-001](../adr/ADR-001-run-the-app-outside-the-sandbox.md).
 
-Traces to: FOC-R01 to FOC-R98, FLOW.01 to FLOW.12
+Traces to: FOC-R01 to FOC-R102, FLOW.01 to FLOW.12
 
 Baseline applied: STD-03 (configuration over code, section 6.12), STD-04 (one backend, app state on the Mac), STD-05 (contract suite), STD-07 (clock), STD-09 (Keychain, no task text in logs), STD-10 and STD-15 (local signing, macOS 27), STD-11 (stack), STD-12 (test data only), STD-13 (Apple first), STD-14 (test quality). Inputs also used: the "For step 2" lists of validation rounds 1 to 5 (section 11 says where each is settled), inputs/LANDSCAPE.md, and the blind second opinion inputs/second-opinion-step1-deepseek.md (section 12), and the verified findings of validation/02-r1/VERIFIED.md and validation/02-r2/VERIFIED.md (sections 13 and 14 keep their lists for the build and for step 4).
 
@@ -134,12 +134,12 @@ UI labels that differ from stored values (DDD-05): state `in_progress` shows as 
 
 | Entity | Fields | Identity |
 |---|---|---|
-| Task | `id` (10 characters, AD-05), `title` (one line), `description` (lines), `due` (local date, optional), `durationMinutes` (optional), `quadrantKey` (optional), `state` (open, in_progress, done), `added` (local date, optional), `completedAt` (date-time with offset, when done), `notes` (list), `links` (list of URLs), `subtasks` (list of text and done flag), `boardId` (derived from the file), `extra` (tokens and child lines the reader did not understand, kept in order) | `id`; a task without an id is shown without id actions until it gets one (FOC-R02) |
+| Task | `id` (10 characters, or the KB's block id `^t-YYYYMMDD-xxxx`, AD-05, AD-46), `title` (one line), `description` (lines), `due` (local date, optional), `durationMinutes` (optional), `quadrantKey` (optional), `state` (open, in_progress, done), `added` (local date, optional), `completedAt` (date-time with offset, when done), `notes` (list), `links` (list of URLs), `subtasks` (list of text and done flag), `boardId` (derived from the file), `extra` (tokens and child lines the reader did not understand, kept in order) | `id`; a task without an id is shown without id actions until it gets one (FOC-R02) |
 | Board | `boardId` (KB: the key in `boards.json`; folder: the file name), `title` (KB: the title in `boards.json`; folder: the file stem), `file`, `doneFile`, `order`, `health` (ok, warningUnreadableLines, unreadable, downloading, notAvailableOffline, overCapacity) | `boardId` within the backend |
 | Quadrant | `key`, `label`, `order`, `onHome` | `key` |
-| DayEntry | `entryId` (random), `kind` (task, quick), `taskId` (kind task), `boardId` (kind task, for the board name), `title` (kind quick; for kind task the title at completion), `date` (local date), `startMinute` (0 to 1439), `lengthMinutes`, `arm` (ArmState), `timerRef` (AD-26) | `entryId`; at most one entry per task per date |
+| DayEntry | `entryId` (random), `kind` (task, quick), `taskId` (kind task), `boardId` (kind task, for the board name), `title` (kind quick; for kind task the title at completion), `notes` (kind quick, optional), `bell` (on or off, off by default, AD-47), `date` (local date), `startMinute` (0 to 1439), `lengthMinutes`, `arm` (ArmState), `timerRef` (AD-26) | `entryId`; at most one entry per task per date |
 | TimerStatus | mirror of the Stint status: `state`, `phase`, `ends`, `remaining`, `ref` or `from` and `started`, `lastError` | none (one timer) |
-| Notice | `noticeId`, `kind` (failedWrite, outsideChangeWon, gateChanged, conflictCopy, missedSlot, stintMissing, stintRequestFailed, downloadTimeout, capacity, stateReset, hotkeyNotRegistered, commandMissing, newerVersion, entriesLeftDay, duplicateId, boardsListUnreadable, stintStatusStale), `taskId`, `boardId`, `writer`, `sticky`, `createdAt`. *Updated 21 Dec 2026: U54, K36 (04-r1).* | `noticeId` |
+| Notice | `noticeId`, `kind` (failedWrite, outsideChangeWon, gateChanged, conflictCopy, missedSlot, stintMissing, stintRequestFailed, downloadTimeout, capacity, stateReset, hotkeyNotRegistered, commandMissing, newerVersion, entriesLeftDay, duplicateId, boardsListUnreadable, stintStatusStale, notificationsOff, boardDeleted, movedToDay), `taskId`, `boardId`, `writer`, `sticky`, `createdAt`. *Updated 21 Dec 2026: U54, K36 (04-r1).* | `noticeId` |
 
 ### 3.3 Task states
 
@@ -212,8 +212,9 @@ Move and resize (FOC-R48, D23):
 - A slot is a local date, a start minute and a length in minutes (wall-clock, FOC-R40). AD-22 settles daylight saving, time zone changes and midnight.
 - Placing: "Send to my day" and the CLI use the next free quarter hour from now unless a start is given; after 23:45, or on a day with no free quarter hour left, the entry goes at 23:45 today, cut at midnight in the view (AD-22) and marked as overlapping when it overlaps, never moved to another day (C53); the length is the task duration, else the default block (30 minutes). "Free" means no other entry of that date starts or runs in that quarter hour; timed calendar events count as taken when calendar inclusion is on and the reader may read the calendar; all-day events never count as taken (U5). *Updated 21 Dec 2026: U5.*
 - Overlap is two day-view items that share at least one minute; touching slots (end equals start) do not overlap (FOC-R43). Timed calendar events count: a task or quick item that shares a minute with a shown timed event gets the overlap marker, and the event, read only, shows it too (C54); an all-day event never gets or gives the overlap marker (U5). *Updated 21 Dec 2026: U5.*
+- The bell of an entry is a field of the entry and moves with it; an entry that goes to another day leaves the passing notice `movedToDay` (D54, D57).
 - A task completed on the day stays as an entry, marked done, with its title at completion (FOC-R40).
-- Quick items are removed when their date is before today, at the first refresh after local midnight (FOC-R41). Before that, Barry can remove a quick item with a menu item and change its title, both in `day.json` on this Mac only (V8).
+- Quick items are removed when their date is before today, at the first refresh after local midnight (FOC-R41). Before that, Barry can remove a quick item with a menu item and change its title, notes, start and length, all in `day.json` on this Mac only (V8, D54). Notes are trimmed and at most 4,000 characters; empty notes are no notes.
 - An entry whose task the backend no longer holds, whose board is unticked, or whose task moved to a board that is not shown, is removed from the day with the disarm rules of FOC-R85 (FOC-R31, FOC-R98): the entry leaves the day in any arm state, `missed` and `ended` included, and a reload that finds the task done in the board or the done file, or gone, runs the same disarm and stop (2-V9). An entry of an unticked board placed later by the CLI stays and is shown with its board name (FOC-R98).
 
 ## 4. Sequences
@@ -221,6 +222,8 @@ Move and resize (FOC-R48, D23):
 Each user flow with its main path and its failure exits (as `alt` blocks), then an outside change, a conflict, sleep and wake during a timer, and a restart.
 
 ### 4.1 FLOW.01 First run
+
+*Updated 30 Dec 2026: D51.*
 
 ```mermaid
 sequenceDiagram
@@ -230,35 +233,35 @@ sequenceDiagram
   participant FS as File system
   participant Cal as EventKit
   App->>Core: load settings (none)
-  App->>Barry: first-run screen, folder picker opened at the suggested KB place
-  Barry->>App: picks a folder
-  App->>FS: look for boards.json in the folder
-  alt boards.json found
-    App->>Barry: "KB found": confirm the KB backend, or choose the iCloud Drive folder
-    Barry->>App: confirms
-    App->>Core: settings.backend = kb, folder path; a bookmark only if the spike keeps it (2.1, AD-16)
-    App->>Barry: file picker for the KB write command, no default path (V1)
-    alt trusted path (6.5)
-      App->>Core: settings.kbWriteCommand = picked path
-    else untrusted path
-      App->>Barry: refused, one line that says why; pick again
+  App->>FS: make the folder Boards in the state folder; when it holds no board, add Work.md and Personal.md, both empty
+  App->>Core: settings.backend = folder, that folder (AD-16)
+  App->>Barry: Home, ready to use, no question asked
+  opt Barry chooses the KB in the settings
+    App->>Barry: folder picker
+    App->>FS: look for boards.json in the picked folder
+    alt no boards.json
+      App->>Barry: refused, one line; the old backend stays (FOC-R35)
+    else boards.json found, no KB write command set yet
+      App->>Barry: file picker for the KB write command, no default path (V1)
+      alt trusted path (6.5)
+        App->>Core: settings.kbWriteCommand = picked path
+      else untrusted path
+        App->>Barry: refused, one line that says why; the old backend stays
+      end
     end
-  else no boards.json
-    App->>Barry: refused, one line: pick again or use the iCloud Drive folder (FOC-R35)
-  else Barry cancels
-    App->>Barry: first-run screen stays
-  else no KB picked or found
-    App->>Barry: proposes the iCloud Drive folder (FOC-R35)
+    App->>Core: switch the backend (4.11, AD-39)
+    Note over Barry,App: cancel in a picker changes nothing
   end
-  App->>Cal: request full access to events
-  alt granted
-    App->>Barry: list of calendars, the calendar macOS names as the default for new events pre-selected (FOC-R37, C50)
-    Barry->>App: confirms or selects
-  else refused or unavailable
-    App->>Barry: day view line: calendar access is off and where to turn it on (FOC-R90)
+  opt Barry turns the calendar on in the settings
+    App->>Cal: request full access to events
+    alt granted, no choice made yet
+      App->>Core: select the calendar macOS names as the default for new events (FOC-R37, C50)
+    else refused or unavailable
+      App->>Barry: day view line: calendar access is off and where to turn it on (FOC-R90)
+    end
   end
-  App->>Core: write settings atomically (AD-16)
-  Note over App,Core: An empty folder: the no-boards state with one line on how to add a board (a .md file in that folder); v2 creates no board (V5)
+  Note over App,Core: An empty folder: the no-boards state with one line on how to add a board; a board is added in the settings or with focus boards add (AD-49)
+  Note over App,Core: A first run of an older version that was left half way is still finished in its own screen (step 4, V6)
   Note over App,Core: Later launch: the saved folder is retried every 5 s for 60 s and the boards load when it appears; still gone, or iCloud Drive off: no boards, one line, "choose folder again", nothing written (FOC-R35)
 ```
 
@@ -308,7 +311,7 @@ sequenceDiagram
   participant App
   participant Core
   participant Store as Active store
-  App->>Core: home list(shown boards, home quadrants, horizon, clock)
+  App->>Core: home list(shown boards, home quadrants, due today or overdue, clock)
   Core-->>App: sorted tasks, overdue marks, hidden count (FOC-R08, FOC-R09, FOC-R18 to FOC-R20)
   Barry->>App: clicks a date, picks a new one
   App->>Barry: re-sorted within 200 ms, row marked "saving" (FOC-R16)
@@ -346,7 +349,7 @@ sequenceDiagram
   alt the write of day.json fails
     App->>Barry: error with retry; the change is not shown as saved; the old file is kept; logged (as FOC-R86)
   end
-  Barry->>App: adds a quick item (title, start, length)
+  Barry->>App: adds a quick item (title, start, length, notes): button, click or drag on an empty part of the day
   App->>State: write day.json
   Barry->>App: moves or resizes (drag snaps to the nearest 15 min step, or menu item)
   App->>Core: change slot; arm rules of section 3.4
@@ -436,6 +439,9 @@ sequenceDiagram
   alt text over the limit
     App->>Barry: error, cleaned text on the clipboard (this Mac only, cleared after 120 s)
   end
+  alt the start folder does not exist (5.7)
+    App->>Barry: error naming the folder, cleaned text on the clipboard, Warp not opened
+  end
   App->>App: write the launch configuration (fixed commands, no task text)
   App->>Warp: open the launch configuration link
   Warp->>CC: new tab, start Claude Code; the marker is written only when claude still runs after 1 s (V1)
@@ -447,6 +453,8 @@ sequenceDiagram
     Barry->>CC: confirms
     CC->>CLI: focus done id --source claude-code
     CLI-->>App: file change picked up (FLOW.08)
+  else Claude Code runs but does not trust the start folder yet (5.7)
+    App->>Barry: error naming the folder; cleaned text on the clipboard; nothing pasted
   else Warp or Claude Code cannot start (no marker in time), Warp not in front, paste permission refused
     App->>Barry: error naming the cause; cleaned text on the clipboard (this Mac only, cleared after 120 s, the error says so); nothing pasted
   end
@@ -543,6 +551,8 @@ sequenceDiagram
     Core->>Core: reload from the new backend; remove day entries it does not hold; disarm or stop (FOC-R31)
   else board unticked
     Core->>Core: its tasks leave the day as FOC-R96 (FOC-R98)
+  else board added or deleted
+    Core->>Core: checks and writes as AD-49 (FOC-R102)
   else other setting
     Core->>State: lock, read, change one key, atomic write (AD-16); applied on the next refresh
   end
@@ -628,10 +638,11 @@ On launch the app reads settings and day.json, rebuilds the boards from the file
 | I7 | Claude Code handoff | app, Warp, Claude Code | 5.7 | new |
 | I8 | URL scheme `quadrant://` | widget and app | 5.8 | new |
 | I9 | Open-Meteo forecast and geocoding over HTTPS | app and Open-Meteo | 5.9 | existing |
-| I10 | Wikimedia featured content over HTTPS | app and Wikimedia | 5.9 | existing |
+| I10 | Wikimedia featured content and NASA's picture of the day over HTTPS | app, Wikimedia and NASA | 5.9 | existing |
 | I11 | EventKit | app, CLI and macOS Calendar | 5.9 | existing (Apple) |
 | I12 | PhotoKit | app and Apple Photos | 5.9 | existing (Apple) |
 | I13 | file format: event log | core, read by `focus log` | 5.10 | new |
+| I14 | file format: waiting-on-me list | app, and the program that writes the list | 5.11 | new (D59) |
 
 ### 5.1 Storage protocol
 
@@ -649,6 +660,8 @@ public protocol TaskStore: Sendable {
     func restore(_ id: TaskID, base: TaskHash?, source: Source) async throws(StoreError) -> WriteResult
     func move(_ id: TaskID, to: BoardID, base: TaskHash, source: Source) async throws(StoreError) -> WriteResult
     func assignIDs(board: BoardID, source: Source) async throws(StoreError) -> [TaskID]
+    func addBoard(title: String, source: Source) async throws(StoreError) -> Board      // AD-49
+    func deleteBoard(_ id: BoardID, source: Source) async throws(StoreError)            // files kept in an archive folder
     func changes() -> AsyncStream<StoreEvent>              // board changed, conflict copy, downloading, unreadable
 }
 public struct WriteResult: Sendable { let task: Task; let gate: GateOutcome }   // unchanged, changed
@@ -690,6 +703,7 @@ Interface I2. Program `focus`, built with swift-argument-parser (STD-11). Every 
 |---|---|---|
 | `focus boards [--json]` | every board of the backend, unticked ones marked `hidden` | FOC-R58, FOC-R98 |
 | `focus boards show <board>`, `focus boards hide <board>` | changes the board choice at once, with the outcomes of FOC-R98 | FOC-R98 |
+| `focus boards add <title>`, `focus boards delete <board>` | adds or deletes a board in the active backend; every refusal is exit 4 and changes nothing (AD-49). Delete asks nothing, as no command ever prompts; the files stay in the archive folder | FOC-R58, FOC-R102 |
 | `focus matrix [<board>] [--within W]` | quadrants of one board (default: the first shown board) | FOC-R58, FOC-R62 |
 | `focus home [--within W]` | the home list: only shown boards, like the app's home view (C3) | FOC-R58, FOC-R98 |
 | `focus list [--board B] [--quadrant K] [--state S] [--due-before D] [--within W] [--limit N]` | filtered list; without `--board` every board, hidden ones included (C3); without `--limit` every task (up to the capacity); boards in backend order, tasks in file order (U63); when `--limit` cuts the list, plain output ends with `N more not shown`; the JSON always carries `truncated` and `total`, `truncated` false when nothing is cut (U57). *Updated 21 Dec 2026: U57, U63.* | FOC-R62, FOC-R83 |
@@ -718,7 +732,7 @@ Grammar of values:
 
 - `W` (`--within`): `<n>d` with n from 1 to 3650, `week` (7), `month` (30), `3months` (90), `all`. Without it every task is shown. It applies to `matrix`, `home` and `list`; on `day` and `completed` it is a usage error (exit 1), as those views are never filtered (FOC-R22, FOC-R62). Overdue and undated tasks are always in the output.
 - Dates `D`: `YYYY-MM-DD`, `today`, `tomorrow`. Durations `M`: minutes as an integer, or `25m`, `1h`, `1h30m`.
-- Ids: the full id or a unique prefix of at least 4 characters; an ambiguous prefix exits 2 and lists the matches.
+- Ids: the full id, or for a 10-character id a unique prefix of at least 4 characters; an ambiguous prefix exits 2 and lists the matches.
 - Quadrant `K`: the stored key with or without `#`.
 - Board `B` and `<board>`: the board id, matched exactly; else the board title, without regard to case; two titles that match are an ambiguity, exit 2 (class `ambiguousBoard`) with both listed (U50). *Updated 21 Dec 2026: U50, K30 (04-r1).*
 
@@ -726,7 +740,7 @@ Output:
 
 - Plain output on stdout. When `--within` hides tasks, the last line is `N later tasks hidden`.
 - `--json` prints one JSON object `{"schema": 1, ...}` with stable field names; a task is `{"id","title","description","due","durationMinutes","quadrant","state","added","completedAt","board","notes","links","subtasks","hash"}` (`hash` as defined in 5.3); dates `YYYY-MM-DD`, date-times ISO 8601 with offset, durations in minutes, state `open`, `in_progress` or `done`. Lists carry `hiddenCount`. Every documented field is always present, null when it has no value, `[]` for an empty list (U57). Writes carry `gate` (`unchanged` or `changed`), `notices` (array of `{kind, taskId, message}`) and `effects`: what the command also did, a list of `{"kind","taskId","date"}` with `kind` one of `entryDisarmed`, `entryRemoved`, `timerStopped`, in the order they happened, `taskId` null for a timer another app started (U59); plain output lists the same effects, one line each. `gate` is on task writes only. Day commands (`plan`, `unplan`, `start`, `disarm`) give `{"schema","entry","notices","effects"}`, `entry` null when there is none; `stop` gives `{"schema","notices","effects"}`; board commands (`boards show`, `boards hide`) give `{"schema","board","effects","notices"}`; `backend set` gives `{"schema","backend","folder","effects","notices"}` (U60). *Updated 21 Dec 2026: U57, U59, U60.* A `focus done` whose stop request for the task's timer fails exits 0: the completion is stored, `notices` holds one notice of kind `stintRequestFailed`, and plain output prints one line on stderr (C5).
-- Other JSON shapes (C14), with the field names of 3.2: a board is `{"id","title","hidden","health"}`; a day entry is `{"entryId","kind","taskId","board","title","date","start","end","arm"}` with `arm` one of the 3.4 state names (`unarmed`, `armed`, `requested`, `running`, `waiting`, `missed`, `ended`); `focus day` gives `{"schema","date","calendar","events","entries"}`, where `calendar` is `shown`, `off` or `notAllowed`, an event is `{"title","start","end","allDay","overlaps"}`, an entry adds `state` (the task state, null for a quick item) and `overlaps`, `start` and `end` are `HH:MM` and an entry cut at midnight ends at `24:00` (AD-22, U51); `focus status` gives `{"timer","backend","folder","watching","events","failedLogAppends","versions"}`: `watching` is `watching`, `polling` or `appNotRunning`, read from the newest `started`, `quit` and `watcherFellBackToPolling` events of I13 (an app that crashed shows as running until it starts again), `versions.app` from the newest `started` event (null when none), and `timer` mirrors the Stint status with `state` `idle`, `running`, `paused`, `notInstalled` or `unreadable`, `remaining` in seconds, and `taskId` and `title` when the timer is Quadrant's (U52); `focus log` gives events as I13 (5.10). *Updated 21 Dec 2026: U51, U52.*
+- Other JSON shapes (C14), with the field names of 3.2: a board is `{"id","title","hidden","health"}`; the answer of `focus boards add` holds `board` in that shape, that of `focus boards delete` holds `board` with `id` and `title`; a day entry is `{"entryId","kind","taskId","board","title","date","start","end","arm"}` with `arm` one of the 3.4 state names (`unarmed`, `armed`, `requested`, `running`, `waiting`, `missed`, `ended`); `focus day` gives `{"schema","date","calendar","events","entries"}`, where `calendar` is `shown`, `off` or `notAllowed`, an event is `{"title","start","end","allDay","overlaps"}`, an entry adds `state` (the task state, null for a quick item) and `overlaps`, `start` and `end` are `HH:MM` and an entry cut at midnight ends at `24:00` (AD-22, U51); `focus status` gives `{"timer","backend","folder","watching","events","failedLogAppends","versions"}`: `watching` is `watching`, `polling` or `appNotRunning`, read from the newest `started`, `quit` and `watcherFellBackToPolling` events of I13 (an app that crashed shows as running until it starts again), `versions.app` from the newest `started` event (null when none), and `timer` mirrors the Stint status with `state` `idle`, `running`, `paused`, `notInstalled` or `unreadable`, `remaining` in seconds, and `taskId` and `title` when the timer is Quadrant's (U52); `focus log` gives events as I13 (5.10). *Updated 21 Dec 2026: U51, U52.*
 - Errors and notices go to stderr, one line each. With `--json` an error is also one JSON line on stderr: `{"schema":1,"error":{"class":...,"message":...,"taskId":...}}`, plus extra fields by class, only for that class: `hash` and `writer` (conflict, exit 3), `matches` (`ambiguousId`, `ambiguousBoard`), `field` (`invalid`), `board` (board errors), `setting` (`commandMissing`: `kbWriteCommand` or `stintCommand`), `errorClass` (`writeFailed`, `stintFailed`); the message also says it in words (U61); stdout stays empty on error. With `--json` every notice is also one JSON line on stderr, `{"schema":1,"notice":{"kind","taskId","message"}}`, also on read commands; writes list the same notices in `notices` on stdout. Notice kinds use the names of 3.2 where one exists, plus the CLI kinds `idAssignFailed`, `maybeCopy`, `unreadableLine`, `notOnDay`, `noTimer`, `notArmed`, `calendarNotAllowed` (U54). *Updated 21 Dec 2026: U54, U61, K30 (04-r1).*
 
 Exit codes:
@@ -737,7 +751,7 @@ Exit codes:
 | 1 | usage error (bad option or value) |
 | 2 | not found (id, prefix, board) or ambiguous prefix or board title (U50). *Updated 21 Dec 2026: U50.* |
 | 3 | conflict: lost to an outside change, or `--expect` does not match and the stored task differs from the change (names the task and gives its current hash) |
-| 4 | refused by validation (field, limit, a quadrant key that is not configured, a subtask number that does not exist, no shown board) or by a rule (restore window, board gone, plan it first) (C6, C10, C11, C12) |
+| 4 | refused by validation (field, limit, a quadrant key that is not configured, a subtask number that does not exist, no shown board, a board title that is not usable or taken, a board with open tasks) or by a rule (restore window, board gone, plan it first) (C6, C10, C11, C12) |
 | 5 | storage failure (folder unreadable, disk full, KB write command failed, not downloaded); class `busy` when the board lock or `state.lock` is not free within its wait ("board busy, try again"); class `timedOut` at the time limit; class `commandMissing` naming the setting when the KB write command is missing or not trusted (6.5; the message says which, C7); class `newerVersion` when a file has a newer schema or format version (read only); class `boardsListUnreadable` when the KB's `boards.json` is missing, not valid JSON or empty after first run (2-V10) |
 | 6 | quarantined by the KB's write gate |
 | 7 | Stint request failed or refused, or Stint not installed: class `stintRefused` (Stint's message shown after the cleaning of 5.6), `stintFailed`, `stintNoAnswer` (no answer within the time limit; `timedOut` is exit 5 only) or `commandMissing` naming the setting `stintCommand`, also when the Stint command is not trusted (C7). *Updated 21 Dec 2026: U62, K28 (04-r1).* |
@@ -761,7 +775,8 @@ due         = "(due " date ")"
 dur         = "(dur " 1*4DIGIT "m)"
 added       = "(added " date ")"
 done        = "(done " date "T" time offset ")"               ; (done 2026-12-21T14:05+01:00)
-id-mark     = "<!-- id:" 10id-char " -->"
+id-mark     = "<!-- id:" 10id-char " -->" / block-id
+block-id    = "^t-" 8DIGIT "-" 4( DIGIT / "a"-"z" )               ; ^t-20261223-k3x9: the day the task was added, 4 random characters
 id-char     = DIGIT / "a"-"h" / "j" / "k" / "m" / "n" / "p"-"t" / "v"-"z"   ; Crockford base32, lower case
 child-line  = 2SP ( subtask / link / note / desc )
 subtask     = "- [" (" " / "x") "] " text LF
@@ -789,6 +804,7 @@ Reading:
 
 - Fields are read from the right end of the line; what is left is the title. A token the reader does not know stays in `extra` and is written back in place.
 - Version 0 (the KB format before the migration, LANDSCAPE.md): `- [ ] <text> (added <date> via <source>) #tag (due YYYY-MM-DD)` and `(done 7 Dec 2026)`. Read as: `(added <date> via <source>)` gives `added` and keeps `via <source>` in `extra`; `#tag` is the quadrant key; `(done D Mon YYYY)` is done at 00:00 local time on that date, so older done tasks stay out of the Done list (AD-13, V2); indented lines are description lines; a leading date prefix stays part of the title (D24: the migration fixes dates). So no exception to NAT-16 is needed (AD-04). Daily use still waits for the migration (FOC-R79), because the KB's own write tools must write version 1 (O3).
+- The KB's own form (D52, AD-46) is version 0 with these additions. A block id anywhere on the task line is the task id and is not part of the title. A leading date such as "Mon 4 Jan: " or "Mon 4 Jan 2027: " is the due date when the line has no `(due ...)`, and is not part of the title; without a year it is the nearest such date. `(done D Mon YYYY)` on a line that stays on its board is a done task: it is not listed on the board, and it is in the Done list as completed at 00:00 local time on that date. A board path in `boards.json` may start with `~/`.
 - A task line the reader cannot read (for example `- [?]`) is kept as an unknown line and shown as a warning on its board (FOC-R87).
 
 Task hash (the `hash` of I2 and the `expect` of I5): the lower-case hex sha256 of the raw bytes of the task line and its child lines as stored, each ending in LF. Fixtures from the example above: the block of "Draft the trip budget" (six lines) hashes to `527431672bf8843e26c9dcdba6978007760d2181e95025d73487b135a1b8580c`; the line of "Write the release note" hashes to `3931b6d265e506a96567394f547697d8f3a87bc2f9627035890464c19159e021`.
@@ -796,6 +812,8 @@ Task hash (the `hash` of I2 and the `expect` of I5): the lower-case hex sha256 o
 Writing:
 
 - A title is one line (FOC-R94). A title token that would read as a field at the end of the line (a trailing `(due 2026-01-01)` or `#word`) is escaped with a backslash before its first character; the reader removes the escape. A description line that would read as a subtask (it starts with `- [ ]`, `- [x]` or another `- [` state) is escaped the same way, with a backslash before its first character, and reads back as a description line (FOC-R94, C9).
+- A task made with `focus add` or in the app gets a block id, in both backends, so it has the KB's form from the start (D52). A task that is read without an id gets a 10-character id. Both forms are valid everywhere and an id never changes form.
+- Folder backend: a changed due date is written as `(due ...)`; a leading date in the title stays as it is.
 - Child lines are written as description lines, subtasks, links, notes; unknown child lines keep their place.
 - Done file: `<board file stem>-done.md` next to the board file, same grammar. When the task sits under a section heading on its board, the done file gets the same heading line once (appended at the end when the done file does not hold it yet), and the task is appended at the end of the done file after it (AD-12, C15).
 - Conflict copy, recognised and never listed as a board: an unresolved iCloud conflict version of the file (`NSFileVersion`), the leading test. A file whose name only looks like a copy (`<stem> <n>.md` or `<stem>-done <n>.md` next to an existing board, the pattern iCloud Drive uses) is not decided by its name alone: the app asks Barry once whether it is a board or a copy, and remembers the answer as a setting (configuration over code, D43). Until Barry has answered, the CLI lists such a file as a board, with one line on stderr that it may be a copy and is to be confirmed in the app; it never hides it by its name alone and never asks (NAT-15, C8). The spike (A4) records the exact names iCloud Drive gives (AD-14).
@@ -812,6 +830,7 @@ Interface I4. Folder: the App Group container `~/Library/Group Containers/<group
 | `cache/` | the last weather with its time, the last photo file and its date | app |
 | `log/events.jsonl`, `log/events.1.jsonl` | the event log (I13) | app, CLI |
 | `handoff/` | the ready markers of I7, deleted after each handoff and stale ones at launch | app (the marker by the Warp tab) |
+| `waiting-done.json` | the items of the waiting-on-me list that Barry ticked off, with the time: `{"schema": 1, "done": {"<item id>": "<ISO time>"}}` (5.11) | app |
 | `state.lock` | the lock every writer takes (AD-16) | app, CLI |
 
 The state folder is created with mode 0700 and its files with 0600. One writer at a time: every writer takes an exclusive lock on `state.lock` (waiting at most 2 seconds, a setting, V4), re-reads the file, changes only the keys or entries it changes, writes a temporary file and renames it. Settings: per key, the later write wins. Day entries: merged by `entryId`. A reader ignores fields it does not know and keeps them on write (NAT-16). A file that does not parse or fails validation is renamed to `<name>.bad-<timestamp>.json`, defaults are used, and a notice says so (FOC-R93); at most 5 `.bad-` files are kept. A file with a newer `schema` than the program knows opens read only with a notice; a write is refused (exit 5, class `newerVersion`). A failed write of `day.json` or `settings.json` (full disk, failed rename, lock not free) is shown like FOC-R86: an error with retry, the change not shown as saved, the old file kept, logged. A failed append to the event log never fails the action; it is counted and shown in `focus status`.
@@ -823,7 +842,7 @@ Interface I5. Quadrant never writes a KB board file. The CLI's KBStore runs the 
 Request (stdin):
 
 ```json
-{"version": 1, "op": "add|update|setState|complete|restore|move|assignIds",
+{"version": 1, "op": "add|update|setState|complete|restore|move|assignIds|addBoard|deleteBoard",
  "board": "<board key>", "toBoard": "<board key, for move>", "id": "<task id; for add the id the caller made>",
  "expect": "<task hash as last read (5.3), or null>",
  "fields": {"title": "...", "description": ["..."], "due": "YYYY-MM-DD", "durationMinutes": 45,
@@ -836,7 +855,11 @@ Response (stdout), exit 0: `{"version": 1, "ok": true, "gate": "unchanged|change
 
 An `add` whose id is already stored returns the stored task, writes nothing and exits 0. Exit codes: 2 not found, 3 conflict (`expect` does not match; the response names the current hash; the core then compares the stored task with its change, W1), 4 invalid, 5 storage failure (class `busy` when the board lock is not free within 2 seconds, a setting), 6 quarantined by the KB's write gate. Stderr holds an error class, never task text.
 
-What the command must do (owned by the migration to-do, D4, O3): write line format version 1 (I3); keep unknown lines; pass every write through the KB's write gate; write atomically (temporary file in the same folder, then rename); serialise writes per board with one lock that a nightly script and the KB's other tools also take (AD-09), an OS lock that is released when its holder dies (for example `flock`), or else a stated stale rule; for `assignIds`, an id already present wins; `complete` writes `completedAt` with its offset; `move` writes the target board first, then removes the task from the source board (FOC-R75). For a KB move or a restore the CLI writes the move journal entry in `day.json` before the call and removes it after success (AD-06).
+Boards (AD-49): `addBoard` has `board` and `fields.title`, the new title; `deleteBoard` has `board`, the board key, and empty `fields`; `source` as always, no `id` and no `expect`. The command changes `boards.json` and its own files and answers `{"board": {"id", "title"}}`. Exit 4 carries `{"field": "title", "reason": "taken"}` for a title it refuses, `{"field": "openTasks", "open": <n>}` for a board with open tasks and `{"field": "board"}` for a board it needs; a command that does not know the request answers `{"field": "op"}`. Where the files of a deleted board go is the command's choice; it never erases them.
+
+The KB's own form (D52, AD-46): the command may write the KB's own form instead of version 1. It then keeps the block id, writes the due date where the line has it, marks a done task in place with the date only, and refuses a change of subtasks with exit 4 and the field `subtasks`.
+
+What the command must do (owned by the migration to-do, D4, O3): write line format version 1 (I3) or the KB's own form (AD-46); keep unknown lines; pass every write through the KB's write gate; write atomically (temporary file in the same folder, then rename); serialise writes per board with one lock that a nightly script and the KB's other tools also take (AD-09), an OS lock that is released when its holder dies (for example `flock`), or else a stated stale rule; for `assignIds`, an id already present wins; `complete` writes `completedAt` with its offset; `move` writes the target board first, then removes the task from the source board (FOC-R75). For a KB move or a restore the CLI writes the move journal entry in `day.json` before the call and removes it after success (AD-06).
 
 I5 conformance suite: written from this section (request, response, exit codes, atomic write, lock and its wait, `expect` compare, unknown lines kept, an `add` with a stored id, the order of `move`, a lock holder killed while it holds the lock: the next writer gets the lock). It runs against the KB write stand-in now, and against the real command when O3 delivers it; FOC-R75 on the KB backend counts as proven only after it ran on the real command (section 9).
 
@@ -853,7 +876,7 @@ Gaps for Quadrant (A2):
 | A late start after the focus end: only the break runs to the slot end (6.4) | none | a break-only start, `stint start --break-until <slot end> --from quadrant --ref <id>` (C4) | Quadrant asks nothing and the entry shows as missed, as a slot with no focus left |
 | Which task a timer belongs to (FOC-R49, FOC-R85) | `task` (a title) and `from` | `--ref <opaque id>`, echoed as `ref` in the status | match `from` = `quadrant` and `started` with the link kept in `day.json` (AD-26) |
 
-Quadrant's requests (v2): `stint start --until <ISO> [--break-until <ISO>] --from quadrant --ref <task id> -- "<title>"` (for a quick item `--ref quick:<entryId>`, AD-26); classic Pomodoro: `stint start --until <now + focus> --break-until <now + focus + break> --from quadrant`; `stint stop`; `stint retime ...`. Quadrant reads the status file, never writes it. Quadrant tells Stint the task title (Stint shows what Barry works on, as with Focus Board), the end times, `from` and the `ref`; nothing else (FOC-R97). Time limit for an answer: 3 seconds (AD-24). Cleaning of Stint's words: a message of Stint that Quadrant shows (stderr, a notice) is cleaned like the handoff text of 5.7: one line, control and format characters removed, at most 200 characters, otherwise as Stint worded it (K23 of full-r1).
+Quadrant's requests (v2): `stint start --until <ISO> [--break-until <ISO>] --from quadrant --ref <task id> -- "<title>"` (for a quick item `--ref quick:<entryId>`, AD-26); classic Pomodoro: `stint start --until <now + focus> --break-until <now + focus + break> --from quadrant`; `stint stop`; `stint retime ...`. "Start focus now" (FOC-R99) is the same request as the classic Pomodoro, with `--ref <task id>` (contract v2) and the title, and makes no day entry. The ISO times always carry seconds. Quadrant reads the status file, never writes it. Quadrant tells Stint the task title (Stint shows what Barry works on, as with Focus Board), the end times, `from` and the `ref`; nothing else (FOC-R97). Time limit for an answer: 3 seconds (AD-24). Cleaning of Stint's words: a message of Stint that Quadrant shows (stderr, a notice) is cleaned like the handoff text of 5.7: one line, control and format characters removed, at most 200 characters, otherwise as Stint worded it (K23 of full-r1).
 
 With Stint v1 the classic Pomodoro button and `focus start` for a Pomodoro send the same focus-only request as an armed task: `stint start --until <now + focus> --from quadrant` (no break run by Stint, 2-V8); the `--focus` and `--break` cycle is not used. The v1 options and their behaviour, and the done-file name the KB archive job uses (5.3), are not backed by a quoted source and are checked in the phase 0 spike (2.1, section 13).
 
@@ -865,12 +888,14 @@ Contract version: Quadrant uses v2 when the status file carries a contract versi
 
 Interface I7.
 
-1. Quadrant writes a Warp launch configuration file `quadrant-handoff.yaml` in Warp's launch configuration folder: one window, one tab, working directory the home folder, a tab title set per handoff, one command: `sh -c '(sleep 1; kill -0 $$ && touch "$1") & exec claude' sh <absolute marker path>`, with the marker path `<state folder>/handoff/<token>.ready` passed as a positional argument. Warp types this command line into the tab's interactive shell, which parses it once more, so the marker path is shell single-quoted first (each `'` written as `'\''`), and only then is the whole command escaped for the YAML string. One core function builds the command in that order; its contract case uses a state folder whose path holds a space and a quote, and checks the final line as the shell receives it (parsed back into words, the marker path is one word). The marker is written by the process that becomes Claude Code, and only when `claude` started and still runs after 1 second (V1, A5). The file holds no task text; the token is random per handoff.
+1. Quadrant writes a Warp launch configuration file `quadrant-handoff.yaml` in Warp's launch configuration folder: one window, one tab, working directory the start folder, a tab title set per handoff, one command: `sh -c '(sleep 1; kill -0 $$ && touch "$1") & exec claude' sh <absolute marker path>`, with the marker path `<state folder>/handoff/<token>.ready` passed as a positional argument. Warp types this command line into the tab's interactive shell, which parses it once more, so the marker path is shell single-quoted first (each `'` written as `'\''`), and only then is the whole command escaped for the YAML string. One core function builds the command in that order; its contract case uses a state folder whose path holds a space and a quote, and checks the final line as the shell receives it (parsed back into words, the marker path is one word). The marker is written by the process that becomes Claude Code, and only when `claude` started and still runs after 1 second (V1, A5). The file holds no task text; the token is random per handoff.
 2. Quadrant opens Warp's launch configuration link for that file through NSWorkspace (no shell).
 3. Quadrant waits for the ready marker, then the settle delay (2 seconds, a setting), within 15 seconds in total. No marker within the time limit is the "Claude Code cannot start" error.
 4. Quadrant puts the text on the pasteboard for this Mac only (`currentHostOnly`, not sent to other devices). Just before the paste it checks that Warp is the front app and, if the spike shows Warp exposes the window or tab title through Accessibility, that the front tab has the title the launch configuration set (W3); then it sends Cmd-V as a key event to Warp's process only (needs the Accessibility permission). If Warp or the handoff tab is not in front, the error path applies: the text stays on the clipboard, nothing is pasted. It never sends Return.
 5. 120 seconds later Quadrant clears the pasteboard if it still holds the same content (FOC-R81). It also clears it at a clean quit when the pasteboard change count still matches. The error path uses the same this-Mac-only option and the same 120-second clear, and the error text says so.
 6. After the handoff, and on the error path, Quadrant deletes the `.ready` marker and `quadrant-handoff.yaml`; at launch it deletes stale ones.
+
+Start folder (D56): the setting `handoffFolder`; without it the folder of the storage backend, else the home folder. A start folder that does not exist: Warp is not opened and the error path applies. Quadrant reads, never writes, Claude Code's own file `~/.claude.json`: only when it says that the trust question for the start folder was accepted is the text pasted. Otherwise the tab opens, Claude Code asks its question there, and the error path applies, as a paste would land in that question; Barry answers it and pastes the text.
 
 The text, at most 8,000 characters after cleaning:
 
@@ -908,6 +933,7 @@ Interfaces I9 to I12.
 |---|---|---|---|---|---|
 | Open-Meteo | `https://api.open-meteo.com/v1/forecast?latitude=<1 decimal>&longitude=<1 decimal>&current=...&daily=...&timezone=auto` every 30 minutes and on wake; `https://geocoding-api.open-meteo.com/v1/search?name=<place>` once when the place is set | rounded location; the place name when Barry sets it | 5 s, one retry after 30 s | over 256 KB, not JSON, missing fields: unavailable | last weather with its time, else tile hidden (FOC-R11, FOC-R78) |
 | Wikimedia | `https://api.wikimedia.org/feed/v1/wikipedia/en/featured/<YYYY/MM/DD>` and the image, whose URL must be https on `upload.wikimedia.org` (a redirect to another host is refused), once per local day, only when chosen | the date | 10 s, one retry after 60 s | over 10 MB, not an image: unavailable | last photo, else Apple Photos (FOC-R12, FOC-R78) |
+| NASA | `https://science.nasa.gov/wp-json/wp/v2/apod-basic/<YYMMDD>` and the image it names, whose URL must be https on `assets.science.nasa.gov`, no key, once per local day, only when chosen (D58) | the date | as Wikimedia | as Wikimedia; a day without a picture: unavailable | yesterday's picture until today's is there, else the last photo (FOC-R12, FOC-R78) |
 | EventKit | full access to events; events of the selected calendars for one date; `EKEventStoreChanged` | none | local | access refused or no calendar | no events, one line (FOC-R90) |
 | PhotoKit | read access; assets of the chosen album by local identifier | none | local | album empty or gone | Wikimedia if chosen, else no photo (FOC-R90) |
 
@@ -915,7 +941,25 @@ Only these hosts are called, over HTTPS (App Transport Security defaults), with 
 
 ### 5.10 Event log
 
-Interface I13. JSON lines in `log/events.jsonl` of the state folder: `{"t": "<ISO time>", "event": "<class>", "source": "app|cli:<name>", "taskId": "...", "boardId": "...", "hash": "<task hash after the write>", "error": "<error class>"}`. Classes: `started` (with the version), `quit`, `write`, `writeFailed`, `conflict`, `gateChanged`, `quarantined`, `conflictCopy`, `notDownloaded`, `permissionRefused`, `watcherFellBackToPolling`, `stintRequestFailed`, `stateReset`, `idsAssigned`, `commandPathSet` and `commandUntrusted` (the setting name only, no path text), `backendSwitched`, `slotMissed`, `stintRequest` (outcome class and duration in ms) (2-V14). No task text and no output of a called program, only an error class and ids. Size cap 1 MB: when an append would make the file pass 1 MB, the file first becomes `events.1.jsonl` (the older one is removed) and the event goes to a new `events.jsonl`, so at most 2 MB. A CLI write without `--source` is stored with the source `cli:cli` (C13). Appends and the rotation run under `state.lock`. A failed append never fails the action; it is counted in `focus status`. Read with `focus log` (FOC-R92). The same events go to unified logging (Logger) with ids marked public and nothing else (NAT-11).
+Interface I13. JSON lines in `log/events.jsonl` of the state folder: `{"t": "<ISO time>", "event": "<class>", "source": "app|cli:<name>", "taskId": "...", "boardId": "...", "hash": "<task hash after the write>", "error": "<error class>"}`. Classes: `started` (with the version), `quit`, `write`, `writeFailed`, `conflict`, `gateChanged`, `quarantined`, `conflictCopy`, `notDownloaded`, `permissionRefused`, `watcherFellBackToPolling`, `stintRequestFailed`, `stateReset`, `idsAssigned`, `commandPathSet` and `commandUntrusted` (the setting name only, no path text), `backendSwitched`, `slotMissed`, `stintRequest` (outcome class and duration in ms) (2-V14), `boardAdded` and `boardDeleted` (D60). No task text and no output of a called program, only an error class and ids. Size cap 1 MB: when an append would make the file pass 1 MB, the file first becomes `events.1.jsonl` (the older one is removed) and the event goes to a new `events.jsonl`, so at most 2 MB. A CLI write without `--source` is stored with the source `cli:cli` (C13). Appends and the rotation run under `state.lock`. A failed append never fails the action; it is counted in `focus status`. Read with `focus log` (FOC-R92). The same events go to unified logging (Logger) with ids marked public and nothing else (NAT-11).
+
+### 5.11 Waiting-on-me list
+
+Interface I14 (D59, FOC-R101). A JSON file on this Mac that another program writes and Quadrant only reads; its path is the setting `waitingFile`.
+
+```json
+{"schema": 1,
+ "sources": [{"name": "GitHub", "checkedAt": "2026-12-25T14:10:00+01:00"}],
+ "items": [{"id": "github/me/app/7", "title": "Merge or close: Fix the bell", "source": "GitHub",
+            "since": "2026-12-23T10:37:37Z", "target": "https://example.org/app/7"}]}
+```
+
+- An item needs `title` and `source`. Longest waiting first, items without `since` last; a second item with the same `id` is dropped. The card shows five, the rest after a click.
+- `target`: an `https` address without a user name opens in the browser; an absolute path is shown in Finder. Anything else is ignored, and nothing is ever started or opened by its type.
+- A source whose `checkedAt` is over an hour ago or missing is named on the card.
+- Limits: 256 KB, 100 items, titles cut at 200 characters, source names at 30; control characters are removed as in 5.7. A file that is not in this form shows as "cannot be read"; the setting refuses such a file.
+- Read when the popover or the window opens and every 60 seconds while one is open; never written.
+- Done puts the item id with the time in `waiting-done.json` (5.4). The item is hidden for 24 hours; it shows again when it is still listed after that, or when its `since` is later than the time in that file. A failed save shows the item again with one line.
 
 ## 6. Mechanisms
 
@@ -978,7 +1022,7 @@ Board files from other writers, the Stint status file, `quadrant://` links and C
 
 ### 6.9 Notices (FOC-R95)
 
-The core keeps the notice list. Sticky kinds (failed write, conflict copy, missed slot, Stint missing, failed Stint request, outside change won, gate changed the text, a hotkey that cannot be registered (`hotkeyNotRegistered`), a missing command (`commandMissing`), a file of a newer version opened read only (`newerVersion`), a KB `boards.json` that cannot be read (`boardsListUnreadable`, 2-V10), a Stint status that is stale (`stintStatusStale`, 2-V15)) stay until dismissed or the cause is gone; a failed Stint request stays until dismissed; "outside change won" and "gate changed the text" stay until seen. Every notice is announced to VoiceOver when it appears. For a missed slot, Stint missing and a failed Stint request, Quadrant also sends one quiet system notification (sound off), as Stint never started and sends none; Stint keeps all timer notifications (V5, D36). Quitting with armed entries does not ask (section 9). Unticking a board or switching the backend does not ask either; afterwards one passing notice (`entriesLeftDay`) says how many day entries left the day and why (V7). Missed slots are kept in `day.json`, so they survive a restart; failed writes live in memory only (FOC-R86). The menu bar icon shows a mark while a sticky notice waits, with an accessibility label that names the count. Unsaved edits live in the app model, not in a view, so closing the popover or detaching keeps them.
+The core keeps the notice list. Sticky kinds (failed write, conflict copy, missed slot, Stint missing, failed Stint request, outside change won, gate changed the text, a hotkey that cannot be registered (`hotkeyNotRegistered`), a missing command (`commandMissing`), a file of a newer version opened read only (`newerVersion`), a KB `boards.json` that cannot be read (`boardsListUnreadable`, 2-V10), a Stint status that is stale (`stintStatusStale`, 2-V15)) stay until dismissed or the cause is gone; a failed Stint request stays until dismissed; "outside change won" and "gate changed the text" stay until seen. Every notice is announced to VoiceOver when it appears. For a missed slot, Stint missing and a failed Stint request, Quadrant also sends one quiet system notification (sound off), as Stint never started and sends none; Stint keeps all timer notifications (V5, D36). A bell sends its own notifications, with sound (AD-47); when macOS does not allow Quadrant's notifications, one sticky notice says so (`notificationsOff`). Two more passing notices: an entry that went to another day (`movedToDay`) and a deleted board (`boardDeleted`). Quitting with armed entries does not ask (section 9). Unticking a board or switching the backend does not ask either; afterwards one passing notice (`entriesLeftDay`) says how many day entries left the day and why (V7). Missed slots are kept in `day.json`, so they survive a restart; failed writes live in memory only (FOC-R86). The menu bar icon shows a mark while a sticky notice waits, with an accessibility label that names the count. Unsaved edits live in the app model, not in a view, so closing the popover or detaching keeps them.
 
 ### 6.10 Seams and test doubles (FOC-R80)
 
@@ -1011,12 +1055,12 @@ Every value that differs per user is a setting; the code holds no board, quadran
 | Setting | Default | Range |
 |---|---|---|
 | Quadrants (key, label, on home) | keys `#urgent`, `#important`, `#followup`, `#low` as Barry's KB boards write them (V37), with the Eisenhower labels "Do first", "Schedule", "Delegate", "Eliminate" (D50; the same labels in the app and the CLI); first two on home; the Eisenhower keys are an optional preset (D5): keys `#do`, `#schedule`, `#delegate`, `#eliminate` with the labels "Do first", "Schedule", "Delegate", "Eliminate", all four on home, chosen by editing the quadrants in `settings.json` (no preset command). *Updated 21 Dec 2026: V9 (03-r2), U55, 1-V37. Updated 22 Dec 2026: D50.* | 1 to 6; label 1 to 30 characters; at least one on home |
-| Matrix columns in the window (`matrixColumns`, D47) | 2 | 1, 2 or 3; another value in `settings.json` counts as 2; the popover always stacks the quadrants (U4). *Updated 21 Dec 2026: D47.* |
+| Matrix columns in the window (`matrixColumns`, D47) | 2 | 1, 2 or 3; another value in `settings.json` counts as 2; the popover always has two (D53). *Updated 21 Dec 2026: D47. Updated 30 Dec 2026: D53.* |
 | Hidden boards (per backend) | none (every board shown) | any board ids |
 | Weather place | Brussels | a place Open-Meteo finds |
-| Photo source, album | Apple Photos, none picked | Apple Photos or Wikimedia; one album |
-| Calendar inclusion, calendars | on, with the calendar macOS names as the default for new events pre-selected at first run (C50) | on or off; one or more calendars |
-| Backend, folder | none until first run | kb or folder; a picked folder |
+| Photo source, album | Apple Photos, none picked | Apple Photos, Wikimedia, NASA or no photo; one album (D58) |
+| Calendar inclusion, calendars | on, with the calendar macOS names as the default for new events selected when Barry turns the setting on (C50, D51) | on or off; one or more calendars |
+| Backend, folder | folder, with the folder `Boards` in the state folder, made at the first start (4.1, D51) | kb or folder; a picked folder |
 | Poll interval | 60 s | 15 to 3600 s |
 | Default block | 30 min | 5 to 480 min |
 | Pomodoro focus, break | 25, 5 min | 5 to 120, 1 to 60 min |
@@ -1031,9 +1075,11 @@ Every value that differs per user is a setting; the code holds no board, quadran
 | Detached window frame | none until the first detach | the last position and size, kept across restarts (FOC-R53, C57) |
 | Quick capture hotkey, board, quadrant | Control Option Command Space; first shown board; unsorted | a free key combination; a shown board; a configured key. When the hotkey cannot be registered at launch: a notice and a line in settings (AD-31) |
 | Stint command (`stintCommand`, U62) | `~/.local/bin/stint` | an absolute path to a regular file owned by Barry and not writable by others; set from the app only, `focus` refuses to change it (6.5, W2) |
-| KB write command (`kbWriteCommand`) | none (no default path); asked at first run with the KB backend, changeable in settings, or set with `focus backend set kb <path> --write-command <path>` with the same trust checks (4.1, V1, 2-V7) | the same rule as the Stint command; `focus` refuses a plain settings change of the key |
+| KB write command (`kbWriteCommand`) | none (no default path); asked once when the KB is chosen, changeable in settings, or set with `focus backend set kb <path> --write-command <path>` with the same trust checks (4.1, V1, 2-V7) | the same rule as the Stint command; `focus` refuses a plain settings change of the key |
 | Time limits of the KB write path (V4) | 15 s for the app's call to `focus`; 10 s for the KB write command (the outer limit exceeds the inner one, 2-V16); 2 s wait for the board lock; 2 s wait for `state.lock` | 1 to 60 s; 0.5 to 10 s for the lock waits (settings file only) |
 | Handoff settle delay, time limit, text limit | 2 s, 15 s, 8,000 characters | 0 to 10 s, 5 to 60 s, 1,000 to 32,000 (settings file only) |
+| Folder for Claude Code (`handoffFolder`, D56) | none: the folder of the storage backend, else the home folder | an existing folder |
+| Waiting-on-me list (`waitingFile`, D59) | none: no card | a file in the form of 5.11 |
 
 ## 7. NFRs
 
@@ -1111,6 +1157,10 @@ Level: design (inside this app), contract (an interface), nfr (a target), baseli
 | AD-43 | Performance measured as the 95th percentile of 20 runs on the named Mac with the full fixture of section 7. | single runs (noisy) | nfr | NFR-02, NFR-13 | FOC-R67, FOC-R68, FOC-R69, FOC-R70, FOC-R72, FOC-R73 |
 | AD-44 | Network: HTTPS only to the hosts of 5.9, ephemeral session, size caps, timeouts and one retry. | a shared session with a disk cache | design | OWT-A04, NAT-08 | FOC-R78, FOC-R81 |
 | AD-45 | Distribution: local signing with the stable local certificate, so the Calendar, Photos and Accessibility permissions survive rebuilds; minimum macOS 27.0. The app in `/Applications`, `focus` in the app bundle with a link at `~/.local/bin/focus` made by `stack.sh` (V3, 6.5). | ad hoc signing (permissions reset on every build) | baseline | NAT-17, STD-10, STD-15 | FOC-R79 |
+| AD-46 | The KB boards are read and written in the KB's own form next to version 1: block id, leading date, done in place (5.3, 5.5). New tasks get a block id in every backend. | wait for the migration (no daily use until then); a translation file next to the boards (two truths) | contract | NAT-16, DDD-09 | FOC-R02, FOC-R32, FOC-R79 |
+| AD-47 | The bell is a field of the day entry. The running app rings it from its own clock at the start and the end of the entry, once per start and end, and not when that moment passed more than 2 minutes ago. Quick items and tasks, not calendar events. | scheduled notifications of macOS (they would ring after a move or a completion made elsewhere); the timer of Stint (a bell needs no timer) | design | NAT-09 | FOC-R51, FOC-R100 |
+| AD-48 | What waits outside the boards comes from one file that any program can write (I14). Quadrant holds no source name, no account and no network call for it. | a connection per source in the app (accounts, tokens and network calls in Quadrant); tasks on a board (they would need ticking off twice) | contract | STD-03, NAT-18 | FOC-R101, FOC-R81 |
+| AD-49 | Boards are added and deleted through the store (I1). Title: spaces trimmed and collapsed, 1 to 40 characters, at least one letter or digit, no control characters, not the title or id of another board without regard to case; in the folder backend also no `/`, no `:`, no leading dot, not ending in `-done` and not a copy-like name. Folder backend: a new board is an empty `<title>.md` that never replaces a file; a deleted board's file and done file move to `_archive/<id>-<date>/`, the done file first. KB backend: the KB write command does both (5.5). Delete only a board that can be read, has no open tasks (in progress counts as open) and is not the only one, checked again at the write. What the settings held of a deleted board is forgotten. | move to the Trash (not there for the KB); delete with open tasks after a warning (work can be lost) | design | NAT-06, STD-03 | FOC-R102 |
 
 ## 9. Known limits
 
@@ -1135,7 +1185,7 @@ Level: design (inside this app), contract (an interface), nfr (a target), baseli
 | Id | Covered by |
 |---|---|
 | FOC-R01 | 3.2 Task, I3 |
-| FOC-R02 | AD-05, AD-06, I3, I2 |
+| FOC-R02 | AD-05, AD-06, AD-46, I3, I2 |
 | FOC-R03 | 3.3, I3, I2 `focus state` |
 | FOC-R04 | 3.2 `added`, I3 |
 | FOC-R05 | I1 `boards()`, AD-17, 6.12 |
@@ -1145,7 +1195,7 @@ Level: design (inside this app), contract (an interface), nfr (a target), baseli
 | FOC-R09 | 4.3, 6.4, AD-21 |
 | FOC-R10 | 4.3, 6.3 |
 | FOC-R11 | I9 (5.9), AD-32 |
-| FOC-R12 | I10, I12 (5.9), AD-33 |
+| FOC-R12 | I10, I12 (5.9), AD-33, 6.12 |
 | FOC-R13 | AD-29, I6 |
 | FOC-R14 | 4.3, I2 `focus matrix` |
 | FOC-R15 | 4.3, 6.4 |
@@ -1165,7 +1215,7 @@ Level: design (inside this app), contract (an interface), nfr (a target), baseli
 | FOC-R29 | 4.8, AD-10 |
 | FOC-R30 | 4.14, AD-11 |
 | FOC-R31 | 4.11, AD-39, AD-17 |
-| FOC-R32 | I3 version 0, AD-04, AD-07 |
+| FOC-R32 | I3 version 0, AD-04, AD-07, AD-46 |
 | FOC-R33 | FolderStore, AD-08, AD-12 |
 | FOC-R34 | AD-07, I5, 4.2 |
 | FOC-R35 | 4.1, I2 `focus backend` |
@@ -1232,6 +1282,10 @@ Level: design (inside this app), contract (an interface), nfr (a target), baseli
 | FOC-R96 | 3.5, I2 `focus unplan` |
 | FOC-R97 | I6, AD-24 to AD-27, A2 |
 | FOC-R98 | AD-17, 3.5, I2 `focus boards` |
+| FOC-R99 | 5.6, AD-29 |
+| FOC-R100 | AD-47, 3.2 `bell`, 6.9 |
+| FOC-R101 | AD-48, I14 (5.11), 5.4 |
+| FOC-R102 | AD-49, I1, I2 `focus boards add`, I5 |
 | FLOW.01 | 4.1 |
 | FLOW.02 | 4.2 |
 | FLOW.03 | 4.3 |

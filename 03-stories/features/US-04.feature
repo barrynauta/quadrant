@@ -23,7 +23,7 @@ Feature: US-04 [macOS] Prioritise each board in a matrix
   Scenario: US-04 AC3 (main)
     Given the backend holds boards A, B and C, and board C is unticked
     When Barry opens the board choice of the matrix
-    Then boards A and B are offered and board C is not
+    Then "All boards" with the number of their tasks, board A and board B are offered and board C is not
 
   @AC_US-04_AC4 @main @FOC-R15
   Scenario: US-04 AC4 (main)
@@ -104,3 +104,28 @@ Feature: US-04 [macOS] Prioritise each board in a matrix
     When Barry chooses the retry
     Then the download of the file of board A starts and board A shows the downloading state
     And when the file arrives, the matrix shows the tasks of board A
+
+  @AC_US-04_AC16 @main @FOC-R14 @FOC-R98 @D53
+  Scenario: US-04 AC16 (main)
+    Given the backend holds the shown boards A and B, each with one urgent task, and the unticked board C with one urgent task
+    When Barry opens the matrix for the first time after the launch
+    Then the board choice shows "All boards"
+    And the urgent quadrant lists the task of board A and the task of board B, each with its board name, and not the task of board C
+
+  @AC_US-04_AC17 @main @FOC-R14 @FOC-R52 @D53
+  Scenario: US-04 AC17 (main)
+    Given four quadrants are configured
+    When Barry opens the matrix in the popover
+    Then the four quadrants show in two columns and two rows
+
+  @AC_US-04_AC18 @corner @FOC-R14 @D53
+  Scenario: US-04 AC18 (corner)
+    Given the urgent quadrant holds more tasks than fit and the important quadrant holds one task
+    When Barry scrolls in the urgent quadrant
+    Then the other quadrants stay where they are
+
+  @AC_US-04_AC19 @corner @FOC-R82 @D53
+  Scenario: US-04 AC19 (corner)
+    Given the four default quadrants show
+    When Barry looks at a quadrant
+    Then its name shows next to its colour, and VoiceOver reads the name

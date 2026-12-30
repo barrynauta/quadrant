@@ -93,3 +93,16 @@ Feature: US-15 [macOS] Move and resize items on my day
     When Barry places a task from 10:30 to 11:00
     Then the task shows `icon.overlap` and the `color.overlap` edge
     And the event shows `icon.overlap` too
+
+  @AC_US-15_AC15 @main @FOC-R42 @FOC-R95 @D54
+  Scenario: US-15 AC15 (main)
+    Given the day view shows 21 Dec with the task "Pay the invoice"
+    When Barry moves the task to 22 Dec with the move menu item
+    Then the task is on 22 Dec and not on 21 Dec
+    And the passing notice `notice.movedToDay` names "Pay the invoice" and 22 Dec
+
+  @AC_US-15_AC16 @corner @FOC-R42 @D54
+  Scenario: US-15 AC16 (corner)
+    Given the day view shows a task from 10:00 to 10:30
+    When Barry moves the task to 11:00 on the same day
+    Then no notice shows

@@ -172,3 +172,30 @@ Feature: US-09 [macOS] See and edit everything about a task
     When Barry presses the remove button of the second subtask, of the second link and of the second note, named by the texts `item.removeSubtask`, `item.removeLink` and `item.removeNote`
     Then after the save the board file holds one subtask, one link and one note
     And each remove button has an accessible name that names its entry
+
+  @AC_US-09_AC26 @main @FOC-R26 @FOC-R42 @D54
+  Scenario: US-09 AC26 (main)
+    Given the clock reads 21 Dec 2026 09:00 and a task is on today's day from 14:00 to 14:30
+    When Barry opens the item view of the task
+    Then the section "On my day" shows 21 Dec, 14:00 and 30 minutes, with the bell and the tomato
+    And "Send to my day" is not offered
+
+  @AC_US-09_AC27 @main @FOC-R26 @FOC-R42 @D54
+  Scenario: US-09 AC27 (main)
+    Given the section "On my day" shows a task from 14:00 to 14:30
+    When Barry sets its start to 15:00 and its length to 45 minutes
+    Then the day view shows the task from 15:00 to 15:45
+    And the stored duration and the board file are unchanged
+
+  @AC_US-09_AC28 @main @FOC-R26 @FOC-R96 @D54
+  Scenario: US-09 AC28 (main)
+    Given the section "On my day" shows a task
+    When Barry chooses "Take off my day"
+    Then the task leaves the day and the section is gone
+    And "Send to my day" is offered again
+
+  @AC_US-09_AC29 @corner @FOC-R26 @D54
+  Scenario: US-09 AC29 (corner)
+    Given the clock reads 21 Dec 2026 09:00 and a task is on the day of 20 Dec only
+    When Barry opens the item view of the task
+    Then the section "On my day" is not shown

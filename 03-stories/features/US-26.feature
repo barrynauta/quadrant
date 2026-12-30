@@ -17,7 +17,7 @@ Feature: US-26 [macOS] Capture a task from anywhere
     Given the clock reads 21 Dec 2026 10:00, the default board is A and the default quadrant is urgent
     And the capture box is open
     When Barry types a title and presses Enter
-    Then within 2 seconds board A holds the task in the urgent quadrant, with an id and the added date 21 Dec 2026
+    Then within 2 seconds board A holds the task in the urgent quadrant, with a block id of the form `^t-20261221-xxxx` and the added date 21 Dec 2026
     And the capture box closes
 
   @AC_US-26_AC3 @main @FOC-R56
@@ -118,3 +118,9 @@ Feature: US-26 [macOS] Capture a task from anywhere
     When Barry presses Escape
     Then the capture box closes and nothing is saved
     And the app that was in front has the focus again
+
+  @AC_US-26_AC18 @corner @FOC-R56 @FOC-R82
+  Scenario: US-26 AC18 (corner)
+    Given the capture box is open with a typed title
+    When Barry clicks the close button
+    Then the capture box closes and nothing is saved

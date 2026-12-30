@@ -4,7 +4,7 @@ Status: draft. Approver: designer (Barry). Every visible text of the macOS surfa
 
 Rules for the texts: short sentences; say what happened and what to do; never blame; name the task, the board or the field the text is about; no em or en dashes; times as "09:15 to 09:45"; dates and times in the system locale format; one and many as separate keys (`.one`, `.other`).
 
-Count: 374 keys.
+Count: 424 keys.
 
 | Key | Text | Where |
 |---|---|---|
@@ -39,6 +39,8 @@ Count: 374 keys.
 | `nav.more.aria` | More actions | SF1, SF2 header |
 | `menu.refresh` | Refresh | SF1 E3 more menu, MB1 right-click |
 | `menu.pomodoro` | Start Pomodoro | SF1 E3 more menu, MB1 right-click |
+| `rowMenu.focusNow` | Start focus now | P1 R9, V4 E14 |
+| `item.focusNow` | Start focus now | V3 E21 |
 | `menu.done` | Done tasks | SF1 E3 more menu, MB1 right-click |
 | `menu.detach` | Open in window | SF1 E3 more menu, MB1 right-click |
 | `menu.settings` | Settings… | SF1 E3 more menu, MB1 right-click |
@@ -46,6 +48,25 @@ Count: 374 keys.
 | `home.pomodoro` | Pomodoro | V1 Home |
 | `home.pomodoro.aria` | Start a Pomodoro: {focus} min focus, {break} min break | V1 Home |
 | `home.nothingUrgent` | Nothing on your home list right now. | V1 Home |
+| `waiting.title` | Waiting on me ({count}) | V1 E8 Waiting on me |
+| `waiting.since` | {source}, since {time} | V1 E8 Waiting on me |
+| `waiting.more` | {count} more | V1 E8 Waiting on me |
+| `waiting.less` | Show fewer | V1 E8 Waiting on me |
+| `waiting.makeTask` | Task | V1 E8 Waiting on me |
+| `waiting.makeTask.help` | Make it a task on one of your boards | V1 E8 Waiting on me |
+| `waiting.done` | Done | V1 E8 Waiting on me |
+| `waiting.done.help` | Take it off this list. It comes back when it still waits after a day. | V1 E8 Waiting on me |
+| `waiting.done.aria` | Done, take off the list: {title} | V1 E8 Waiting on me |
+| `waiting.doneLine` | Done: {title} | V1 E8 Waiting on me |
+| `waiting.undo` | Undo | V1 E8 Waiting on me |
+| `waiting.notKept` | Done could not be saved, so the item is back on the list. | V1 E8 Waiting on me |
+| `waiting.makeTask.aria` | Make it a task: {title} | V1 E8 Waiting on me |
+| `waiting.stale` | {source}: not checked since {time} | V1 E8 Waiting on me |
+| `waiting.never` | {source}: not checked yet | V1 E8 Waiting on me |
+| `waiting.unreadable` | The waiting-on-me list cannot be read. | V1 E8 Waiting on me |
+| `settings.waitingFile` | Waiting-on-me list | SF3 Home, E34 |
+| `settings.waitingFile.remove` | Remove | SF3 Home, E34 |
+| `settings.refuse.waiting` | {file} is not a waiting-on-me list. The old choice stays. | SF3 E34, E28 |
 | `home.noBoardsShown` | No boards are shown. | V1 E7, V2 E8 |
 | `home.weather.aria` | Weather in {place}: {temperature}, {conditions}. Today {low} to {high} | V1 Home |
 | `home.weather.now` | {temperature}, {conditions} | V1 Home |
@@ -54,6 +75,7 @@ Count: 374 keys.
 | `home.weather.asOf.aria` | Weather in {place}: {temperature}, {conditions}. Today {low} to {high}, as of {time} | V1 Home, old weather |
 | `home.photo.aria` | Photo of the day | V1 Home |
 | `home.photo.wikimedia` | Wikimedia picture of the day | V1 Home |
+| `home.photo.nasa` | NASA Astronomy Picture of the Day | V1 E1 credit |
 | `row.done.aria` | Mark {title} as done, {state} | P1 task row (V1, V2, V5) |
 | `row.board` | {board} | P1 task row (V1, V2, V5) |
 | `row.due` | {date} | P1 task row (V1, V2, V5) |
@@ -93,6 +115,7 @@ Count: 374 keys.
 | `matrix.unsorted` | Unsorted | V2 E4, V3 E8 |
 | `matrix.quadrant.count` | {label}, {count} | V2 Matrix |
 | `matrix.quadrant.empty` | Drop tasks here | V2 Matrix |
+| `matrix.allBoards` | All boards ({count}) | V2 E1 |
 | `matrix.emptyBoard` | This board has no open tasks. | V2 Matrix |
 | `board.unreadableLine` | Some lines of {board} cannot be read. They stay in the file as they are. | V2 E5 board state line |
 | `board.unreadable` | {board} cannot be read, so Quadrant does not change it. | V2 E5 board state line |
@@ -128,6 +151,7 @@ Count: 374 keys.
 | `item.saveHint` | Return saves, Escape undoes. | V3 Item view |
 | `item.saveHint.description` | Command-Return saves, Escape undoes. | V3 Item view |
 | `item.sendToDay` | Send to my day | V3 Item view |
+| `item.myDay` | On my day | V3 E20 |
 | `item.sendToClaude` | Send to Claude Code | V3 Item view |
 | `item.sendToClaude.busy` | Starting Claude Code… | V3 Item view |
 | `item.conflict` | {title} was also changed by {writer}. Which version stays? | V3 Item view |
@@ -148,6 +172,9 @@ Count: 374 keys.
 | `refuse.quick.limit` | Quick items: at most 50 on one day. | SF7 E5 |
 | `handoff.error.noStart` | Claude Code did not start within {seconds} seconds, so nothing was pasted. | V3 E18 |
 | `handoff.error.warp` | Warp could not be opened, so nothing was pasted. | V3 E18 |
+| `handoff.error.folder` | The folder for Claude Code, {folder}, does not exist, so nothing was pasted. Choose another one in Settings. | V3 E18 |
+| `handoff.error.trust` | Claude Code first asks whether to trust {folder}, so nothing was pasted. Answer it in Warp, then press Command V. | V3 E18 |
+| `settings.handoffFolder` | Folder for Claude Code | SF3 Boards, E33 |
 | `handoff.error.length` | The task text is longer than {max} characters, so it was not pasted. | V3 E18 |
 | `handoff.error.permission` | macOS does not allow Quadrant to paste. Turn on Quadrant in System Settings, Privacy and Security, Accessibility. | V3 E18 |
 | `handoff.error.notFront` | Warp was not in front, so nothing was pasted. | V3 E18 |
@@ -173,12 +200,13 @@ Count: 374 keys.
 | `dayMenu.resize` | Change length… | V4 E14 |
 | `dayMenu.takeOff` | Take off my day | V4 E14 |
 | `dayMenu.removeQuick` | Remove | V4 E14 |
-| `dayMenu.renameQuick` | Rename… | V4 E14 |
+| `dayMenu.renameQuick` | Edit… | V4 E14 |
 | `dayMenu.arm` | Arm focus | V4 E14 |
 | `dayMenu.disarm` | Disarm | V4 E14 |
 | `dayMenu.armAgain` | Arm again | V4 E14 |
 | `editor.quick.title` | New quick item | SF7 Day item editor |
-| `editor.rename.title` | Rename quick item | SF7 Day item editor |
+| `editor.rename.title` | Quick item | SF7 Day item editor |
+| `editor.field.notes` | Notes | SF7 Day item editor |
 | `editor.move.title` | Move to | SF7 Day item editor |
 | `editor.resize.title` | Change length | SF7 Day item editor |
 | `editor.field.title` | Title | SF7 Day item editor |
@@ -234,6 +262,7 @@ Count: 374 keys.
 | `notice.stintFailed` | Stint could not {request}: {reason}. | SF1 E4 notices (P2) |
 | `notice.stintStatusStale` | Stint's status is stale (older than 10 minutes, and Stint is not running), so no timer is counted. | SF1 E4 notices (P2) |
 | `notice.stintSays` | Stint: {message} | SF1 E4 notices (P2) |
+| `notice.movedToDay` | {title} moved to {day}. | SF1 E4 notices |
 | `notice.timerStopped` | The timer for {title} stopped because its slot moved. | SF1 E4 notices (P2) |
 | `request.start` | start the timer | SF1 E4 notices, N3 |
 | `request.startTask` | start the timer for {title} | SF1 E4 notices, N3 |
@@ -310,6 +339,17 @@ Count: 374 keys.
 | `settings.kbCommand` | KB write command | SF3 Settings |
 | `settings.stintCommand` | Stint command | SF3 Settings |
 | `settings.boards.shown` | Show these boards | SF3 Settings |
+| `settings.boards.new` | New board | SF3 Boards, E31, E32 |
+| `settings.boards.add` | Add board | SF3 Boards, E31, E32 |
+| `settings.boards.delete` | Delete {board} | SF3 Boards, E31, E32 |
+| `settings.boards.open.one` | 1 open to-do left | SF3 Boards, E31, E32 |
+| `settings.boards.open.other` | {count} open to-dos left | SF3 Boards, E31, E32 |
+| `settings.boards.last` | The only board | SF3 Boards, E31, E32 |
+| `settings.boards.failed` | Nothing was changed: {reason} | SF3 Boards, E31, E32 |
+| `boards.delete.title` | Delete the board {board}? | SF3 Boards, E32 alert |
+| `boards.delete.body` | It has no open to-dos. Its files move to the folder _archive, so nothing is erased. | SF3 Boards, E32 alert |
+| `boards.delete.confirm` | Delete Board | SF3 Boards, E32 alert |
+| `notice.boardDeleted` | {board} is deleted. Its files are in the folder _archive. | SF1 E4 notices |
 | `settings.quadrants.label` | Label | SF3 Settings |
 | `settings.quadrants.key` | Stored as | SF3 Settings |
 | `settings.quadrants.onHome` | On Home | SF3 Settings |
@@ -320,6 +360,8 @@ Count: 374 keys.
 | `settings.photoSource` | Photo of the day | SF3 Settings |
 | `settings.photoSource.photos` | An album in Photos | SF3 Settings |
 | `settings.photoSource.wikimedia` | Wikimedia picture of the day | SF3 Settings |
+| `settings.photoSource.nasa` | NASA Astronomy Picture of the Day | SF3 Home, E15 |
+| `settings.photoSource.off` | No photo | SF3 Home, E15 |
 | `settings.album` | Album | SF3 Settings |
 | `settings.calendar` | Show calendar events in My day | SF3 Settings |
 | `settings.calendars` | Calendars | SF3 Settings |
@@ -377,6 +419,14 @@ Count: 374 keys.
 | `widget.updated` | Updated {time} | W1, W2, W3 |
 | `widget.timer.aria` | {task}, {phase}, {minutes} min left | W1 |
 | `notif.missed.title` | Focus slot missed | N1 |
+| `notif.bell.start.title` | {title} starts | N4 |
+| `notif.bell.start.body` | {start} to {end} | N4 |
+| `notif.bell.end.title` | {title} ends | N5 |
+| `notif.bell.end.body` | It ran from {start} to {end} | N5 |
+| `bell.on.aria` | Bell on for {title}: notify at start and end | V4 E16, V3 E20 |
+| `bell.off.aria` | Bell off for {title} | V4 E16, V3 E20 |
+| `bell.help` | Notify me when this starts and ends | V4 E16, V3 E20 |
+| `notice.notificationsOff` | Notifications are off for Quadrant, so a bell cannot ring. Turn them on in System Settings > Notifications > Quadrant. | SF1 E4 notices |
 | `notif.missed.body` | {title}, {start} to {end} | N1 |
 | `notif.stintMissing.title` | Stint is not installed | N2 |
 | `notif.stintMissing.body` | Focus for {title} could not start. | N2 |

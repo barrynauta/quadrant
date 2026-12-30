@@ -70,13 +70,14 @@ The app adds these keys. A missing or wrong value counts as the default.
 | `snapMinutes` | 5, 10, 15, 30 | 15 |
 | `pomodoroFocusMinutes`, `pomodoroBreakMinutes` | minutes | 25 and 5 |
 | `calendars`, `calendarNames` | list of calendar ids; their names by id | no choice: all calendars; the app stores the default calendar when it is turned on |
-| `photoSource`, `photoAlbum` | `photos` or `wikimedia`; the album id | `photos`, none |
+| `photoSource`, `photoAlbum` | `photos`, `wikimedia`, `nasa` or `off`; the album id | `photos`, none |
 | `weatherPlace` | `{"name", "latitude", "longitude"}` | Brussels |
 | `captureHotkey` | `{"keyCode", "modifiers", "key"}` | Control Option Command Space |
 | `captureBoard`, `captureQuadrant` | board id, quadrant key | the first board, none; when that board is not shown, the first shown board and no quadrant, and the capture box says so |
 | `folderWaitSeconds` | wait for a folder that is gone | 60 |
 | `handoffTimeLimitSeconds`, `handoffSettleSeconds`, `handoffTextLimit` | time limit, pause before the paste, longest text | 15, 2, 8000 |
 | `waitingFile` | path of the waiting-on-me list, see below | none: no card |
+| `handoffFolder` | path of the folder where Claude Code starts | the folder of the boards |
 | `windowFrame` | `{"x", "y", "width", "height"}` | none |
 | `firstRunOpen` | `true` while the first run is not finished | absent |
 
@@ -119,6 +120,9 @@ after that, or when its `since` is later than the time it was ticked off. So kee
   "failedLogAppends": 0
 }
 ```
+
+An entry can also hold `bell` (`true`: a sound at its start and end) and, for a quick item, `notes` (text). Both are
+left out when not set.
 
 `arm` is one of `unarmed`, `armed`, `requested`, `waiting`, `running`, `missed`, `ended`. The
 reader also accepts `start`/`end` as `HH:MM`. `pendingStop` (a failed stop to retry once) may

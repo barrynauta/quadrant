@@ -150,15 +150,35 @@ Feature: US-19 [macOS] Set up the app in one settings screen
     Then the switch is done
     And the views reload from the new backend
 
-  @AC_US-19_AC22 @main @FOC-R63 @D47
+  @AC_US-19_AC22 @main @FOC-R63 @D47 @D53
   Scenario: US-19 AC22 (main)
     Given six quadrants are configured and the matrix columns setting is 2
     When Barry sets the matrix columns to 1
     Then the matrix in the window shows the six quadrants in one column
-    And the matrix in the popover stays stacked sections
+    And the matrix in the popover keeps two columns
 
   @AC_US-19_AC23 @corner @FOC-R63 @D47
   Scenario: US-19 AC23 (corner)
     Given `settings.json` holds 4 as the matrix columns
     When Quadrant reads its settings
     Then the matrix in the window shows the quadrants in two columns
+
+  @AC_US-19_AC24 @main @FOC-R63 @FOC-R27 @D56
+  Scenario: US-19 AC24 (main)
+    Given no folder for Claude Code is set
+    When Barry picks a folder for Claude Code in settings
+    Then the settings hold that folder and show its path
+
+  @AC_US-19_AC25 @main @FOC-R63 @FOC-R101 @D59 @needs_US-57
+  Scenario: US-19 AC25 (main)
+    Given a file in the form of the waiting-on-me list
+    When Barry picks it as the waiting-on-me list in settings
+    Then the settings hold that file
+    And the home view shows its items
+
+  @AC_US-19_AC26 @corner @FOC-R63 @FOC-R101 @D59
+  Scenario: US-19 AC26 (corner)
+    Given a file that is not in the form of the waiting-on-me list
+    When Barry picks it as the waiting-on-me list in settings
+    Then the setting is refused with the line `settings.refuse.waiting`
+    And the old choice stays

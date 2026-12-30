@@ -16,8 +16,8 @@
 | Exit codes | 0 to 8, see CLI.md. Stable per class. |
 | In-process CLI | `FocusCLI.run(arguments, RunEnvironment)` returns exit code, stdout and stderr; stdin, terminal state, current folder and clock are injectable. |
 
-The environment variables are honoured in every build, release included: the CLI that the finish
-line runs is the release build (DEVIATIONS.md D1).
+The environment variables that start with `QUADRANT_` work in the test build only (`stack.sh up`). The build for
+daily use (`stack.sh release`) ignores them.
 
 ## Seams of the app
 

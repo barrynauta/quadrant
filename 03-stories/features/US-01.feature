@@ -8,7 +8,7 @@ Feature: US-01 [macOS] See what matters across my boards
   @AC_US-01_AC1 @main @FOC-R08 @FOC-R98 @FLOW.03
   Scenario: US-01 AC1 (main)
     Given the test backend holds the shown boards A and B, and the home quadrants are the default urgent and important
-    And board A holds one urgent, one important and one low task, and board B holds one urgent task
+    And board A holds one urgent, one important and one low task, and board B holds one urgent task, all due today
     When Barry opens the home view
     Then the home view lists the three urgent and important tasks and not the low task
     And each task shows the name of its board
@@ -16,9 +16,9 @@ Feature: US-01 [macOS] See what matters across my boards
   @AC_US-01_AC2 @main @FOC-R09 @FLOW.03
   Scenario: US-01 AC2 (main)
     Given the clock reads 21 Dec 2026 10:00
-    And the home tasks are due on 23 Dec, on 22 Dec and on no date
+    And the home tasks are due on 21 Dec, on 18 Dec and on 20 Dec
     When Barry opens the home view
-    Then the tasks are listed in the order 22 Dec, 23 Dec, then the task without a date
+    Then the tasks are listed in the order 18 Dec, 20 Dec, 21 Dec
 
   @AC_US-01_AC3 @main @FOC-R09 @FOC-R82
   Scenario: US-01 AC3 (main)
@@ -31,7 +31,7 @@ Feature: US-01 [macOS] See what matters across my boards
   @AC_US-01_AC4 @main @FOC-R08 @FOC-R63
   Scenario: US-01 AC4 (main)
     Given the home quadrant setting holds only the follow-up quadrant
-    And each shown board holds urgent, important and follow-up tasks
+    And each shown board holds urgent, important and follow-up tasks that are due today
     When Barry opens the home view
     Then only the follow-up tasks are listed
 
@@ -44,7 +44,7 @@ Feature: US-01 [macOS] See what matters across my boards
 
   @AC_US-01_AC6 @main @FOC-R10 @FOC-R20 @D39 @needs_US-28 @needs_US-48
   Scenario: US-01 AC6 (main)
-    Given the clock reads 21 Dec 2026 10:00 and the horizon is next month
+    Given the clock reads 21 Dec 2026 10:00
     And the only urgent task is due on 1 Mar 2027
     When Barry opens the home view
     Then the hidden-count line shows 1 hidden task
@@ -52,7 +52,8 @@ Feature: US-01 [macOS] See what matters across my boards
 
   @AC_US-01_AC7 @main @FOC-R03 @FOC-R09
   Scenario: US-01 AC7 (main)
-    Given an urgent task in progress is due on 23 Dec and an open urgent task is due on 22 Dec
+    Given the clock reads 23 Dec 2026 10:00
+    And an urgent task in progress is due on 23 Dec and an open urgent task is due on 22 Dec
     When Barry opens the home view
     Then the task in progress shows the in-progress marker
     And it is listed after the open task of 22 Dec, sorted by its date as an open task
@@ -77,7 +78,7 @@ Feature: US-01 [macOS] See what matters across my boards
 
   @AC_US-01_AC11 @corner @FOC-R09
   Scenario: US-01 AC11 (corner)
-    Given board A comes before board B in `boards.json`
+    Given the clock reads 22 Dec 2026 10:00 and board A comes before board B in `boards.json`
     And each holds one urgent task due on 22 Dec
     When Barry opens the home view
     Then the task of board A is listed before the task of board B
@@ -94,3 +95,17 @@ Feature: US-01 [macOS] See what matters across my boards
     When Barry opens the home view
     Then the home view shows the no-boards-shown line with a link to the board setting
     And no task is listed
+
+  @AC_US-01_AC14 @main @FOC-R08 @FOC-R20 @D55
+  Scenario: US-01 AC14 (main)
+    Given the clock reads 21 Dec 2026 10:00
+    And the urgent tasks are due on 20 Dec, on 21 Dec, on 22 Dec and on no date
+    When Barry opens the home view
+    Then the tasks of 20 Dec and 21 Dec are listed
+    And the hidden-count line shows 2 hidden tasks
+
+  @AC_US-01_AC15 @main @FOC-R20 @D55 @needs_US-48
+  Scenario: US-01 AC15 (main)
+    Given the home view lists one task due today and the hidden-count line shows 2 hidden tasks
+    When Barry clicks the hidden-count line
+    Then the home view lists all three tasks, the one without a date last

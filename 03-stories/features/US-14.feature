@@ -73,7 +73,7 @@ Feature: US-14 [macOS] Add quick items to my day
   @AC_US-14_AC11 @main @FOC-R41 @V8
   Scenario: US-14 AC11 (main)
     Given today's day view shows the quick item "Team mtg"
-    When Barry changes its title to "Team meeting"
+    When Barry clicks it, changes its title to "Team meeting" and saves
     Then the day view shows the quick item "Team meeting" in the same slot
     And every board file is unchanged
 
@@ -83,3 +83,34 @@ Feature: US-14 [macOS] Add quick items to my day
     When Barry changes its title to one of 201 characters
     Then the refusal names the title field
     And the quick item keeps its old title
+
+  @AC_US-14_AC13 @main @FOC-R41 @D54
+  Scenario: US-14 AC13 (main)
+    Given today's day view is empty, the snap step is 15 minutes and the default block is 30 minutes
+    When Barry clicks the empty timeline at 14:20
+    Then the editor for a new quick item opens with the start 14:15 and the length 30 minutes
+
+  @AC_US-14_AC14 @main @FOC-R41 @D54
+  Scenario: US-14 AC14 (main)
+    Given today's day view is empty
+    When Barry drags over the timeline from 14:00 to 15:30
+    Then the editor for a new quick item opens with the start 14:00 and the length 90 minutes
+
+  @AC_US-14_AC15 @main @FOC-R41 @D54
+  Scenario: US-14 AC15 (main)
+    Given today's day view shows the quick item "Team meeting" from 14:00 to 15:00
+    When Barry clicks it, types the notes "Bring the plan", sets the start to 14:30 and saves
+    Then the day view shows it from 14:30 to 15:30
+    And the notes show when Barry opens it again
+
+  @AC_US-14_AC16 @corner @FOC-R41 @AD-19 @D54
+  Scenario: US-14 AC16 (corner)
+    Given the editor of a quick item is open
+    When Barry saves notes that hold only spaces
+    Then the quick item has no notes
+
+  @AC_US-14_AC17 @corner @FOC-R41 @D54
+  Scenario: US-14 AC17 (corner)
+    Given the editor of a new quick item opened from the timeline
+    When Barry cancels it
+    Then nothing is added to the day

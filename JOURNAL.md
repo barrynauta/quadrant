@@ -223,3 +223,15 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - The rule in Q7, FOC-R41 and FOC-R44: a task or a quick item can be armed; calendar events cannot. US-14 AC3, US-17 AC3, their feature files, ARCHITECTURE and SURFACES say the same.
 - Barry approved it ("merge pull request 32 and record my approval", 23 Dec 2026); steps 1 to 4 re-recorded.
 - The factory's copy of the specifications is refreshed at the next handover.
+
+## Changes made by hand carried into steps 1 to 4 (2026-12-30)
+
+- The app was changed by hand after run 2b, from 22 to 28 Dec 2026 (CR-01 to CR-19, CR-N1 and fixes of known issues). The specifications now describe the app as it is on main (c05af8a). Decisions D51 to D60 record what Barry asked for. No code was changed.
+- Step 1: new FOC-R99 (start focus now), FOC-R100 (bell), FOC-R101 (waiting on me), FOC-R102 (add and delete a board); changed rows for the first start, Home, the matrix, the day, the photo, the Claude Code folder and the KB board form.
+- Step 2: 4.1, 5.1 to 5.11, 6.9, 6.12, new AD-46 to AD-49 and I14.
+- Step 3: new US-55 to US-59; new and changed criteria in US-01, US-02, US-04, US-09, US-10, US-14, US-15, US-17, US-19, US-26, US-35, US-37, US-38 and US-48. Feature files regenerated.
+- Step 4, macOS: SURFACES.md (415 criteria mapped), 424 texts, 124 tokens. Step 4, CLI: `focus boards add` and `focus boards delete` (COMMANDS 2.3a, 294 texts, a new example made with the test build). The texts are equal to those in the app and in `focus`.
+- Docs of the build: TEST-SEAMS (the variables work in the test build only) and FILE-FORMAT (photo sources, `handoffFolder`, `bell`, `notes`).
+- Screenshots renewed with made-up tasks and the test build; `settings-boards.png` is new.
+- Known gaps, not hidden: (1) the colours of the weather card are in HomePage.swift and not in Tokens.swift, which NAT-19 asks; tokens.json names them. (2) The wireframes were not drawn again; their README says where they differ. (3) tools/check_examples.py reports 22 differences on the CLI examples, the same 22 on main before this change; the new example passes.
+- Checks: see the pull request. Steps 1 to 4 show as changed since approval until Barry approves this change.

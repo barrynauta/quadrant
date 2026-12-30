@@ -93,3 +93,39 @@ Feature: US-35 [Core] Use my knowledge base boards as the backend
     Then the board "Garden" is listed with health `unreadable`
     And the board "Errands" is listed with health `ok`
     And `focus add "Buy milk" --board Garden` exits 5 and writes nothing
+
+  @AC_US-35_AC13 @main @FOC-R32 @FOC-R02 @AD-46 @I3 @D52
+  Scenario: US-35 AC13 (main)
+    Given the board "Errands" holds the line `- [ ] Call the plumber #urgent (due 2026-12-30) ^t-20261201-k3x9`
+    When I run `focus list --board Errands --json`
+    Then the task has the `id` `^t-20261201-k3x9` and the title "Call the plumber"
+    And the board file is unchanged
+
+  @AC_US-35_AC14 @main @FOC-R32 @AD-46 @I3 @D52
+  Scenario: US-35 AC14 (main)
+    Given the clock reads 2026-12-21 08:00 in time zone Europe/Brussels
+    And the board "Errands" holds the line `- [ ] Mon 4 Jan: Renew the parking permit ^t-20261201-p7q2`
+    When I run `focus show ^t-20261201-p7q2 --json`
+    Then the task has the title "Renew the parking permit" and `due` 2027-01-04
+
+  @AC_US-35_AC15 @main @FOC-R23 @FOC-R24 @FOC-R32 @AD-46 @D52
+  Scenario: US-35 AC15 (main)
+    Given the clock reads 2026-12-21 08:00 in time zone Europe/Brussels
+    And the board "Errands" holds the line `- [x] Post the letter (done 21 Dec 2026) ^t-20261220-a1b2`
+    When I run `focus list --board Errands --json` and then `focus completed --json`
+    Then the task is not in the first list
+    And it is in the second list with `completedAt` 2026-12-21T00:00:00+01:00
+
+  @AC_US-35_AC16 @corner @FOC-R32 @AD-46 @I5 @D52
+  Scenario: US-35 AC16 (corner)
+    Given the KB write command writes the KB's own form and task X on the board "Errands" has a subtask
+    And it answers a change of subtasks with exit 4
+    When I run `focus edit <id of X> --tick-subtask 1`
+    Then the command exits 4 with one line on stderr
+    And the board file is unchanged
+
+  @AC_US-35_AC17 @corner @FOC-R32 @AD-46 @D52
+  Scenario: US-35 AC17 (corner)
+    Given the board "Errands" holds the line `- [ ] Mon 4 Jan: Renew the parking permit (due 2027-01-11) ^t-20261201-p7q2`
+    When I run `focus show ^t-20261201-p7q2 --json`
+    Then the task has `due` 2027-01-11
