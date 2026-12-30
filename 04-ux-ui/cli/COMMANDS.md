@@ -1,6 +1,6 @@
 # Quadrant: command line (step 4)
 
-Status: approved by Barry on 21 Dec 2026 (validation/approvals.json); changed after approval by the validation round full-r1 (see JOURNAL.md); health.py shows the change since approval. Approver: designer (Barry). Follows the Command Line Interface Guidelines (NAT-15).
+Status: approved by Barry on 21 Dec 2026 (validation/approvals.json); changed after approval by the validation round full-r1 and, on 30 Dec 2026, D52 and D60 (see JOURNAL.md); health.py shows the change since approval. Approver: designer (Barry). Follows the Command Line Interface Guidelines (NAT-15).
 
 Inputs: the CLI contract I2 ([ARCHITECTURE.md](../../02-architecture/ARCHITECTURE.md) section 5.2) and the shapes of 3.2, 5.3 and 5.10; the [Core] and [CLI] stories of [03-stories](../../03-stories/README.md), whose criteria run through this CLI; [STANDARDS.md](../../STANDARDS.md) (STD-03, STD-07, STD-08, STD-09, STD-11) and [ADR-001](../../adr/ADR-001-run-the-app-outside-the-sandbox.md); [DECISIONS.md](../../DECISIONS.md) (D22, D28, D37, D39, D42 above all); the rules NAT-15, NAT-16 and NAT-18 of RULES.md. Every visible text is in [texts.json](texts.json) and [TEXTS.md](TEXTS.md); each command has a transcript in [examples/](examples/README.md). The questions of [QUESTIONS.md](QUESTIONS.md) (U50 to U63) were answered on 21 Dec 2026, all as proposed; this design follows them.
 
@@ -49,7 +49,7 @@ Standards applied: STD-03 (labels, board names, limits and windows come from set
 |---|---|
 | `conflict` | `hash` (current hash of the task), `writer` (`app`, `cli:<name>` or null for another program) |
 | `ambiguousId`, `ambiguousBoard` | `matches` (list of task ids or board ids) |
-| `invalid` | `field` (`title`, `description`, `due`, `duration`, `quadrant`, `notes`, `links`, `subtasks`, `length`, `boards.json`) |
+| `invalid` | `field` (`title`, `description`, `due`, `duration`, `quadrant`, `notes`, `links`, `subtasks`, `length`, `boards.json`; for `focus boards add` and `delete` also `openTasks`, `board`, `op`) |
 | `boardNotFound`, `boardGone`, `unreadable`, `notDownloaded` | `board` |
 | `commandMissing` | `setting` (`kbWriteCommand` or `stintCommand`, U62) |
 | `writeFailed`, `stintFailed` | `errorClass` |
@@ -79,6 +79,7 @@ Standards applied: STD-03 (labels, board names, limits and windows come from set
 |---|---|---|
 | `focus boards` | lists the boards of the backend, hidden ones marked | US-27, US-34, US-35, US-36, US-41, US-45 |
 | `focus boards show <board>`, `focus boards hide <board>` | shows or hides a board, with the day plan effects | US-32, US-34, US-46 |
+| `focus boards add <title>`, `focus boards delete <board>` | adds or deletes a board; the files of a deleted board are kept | US-59 |
 | `focus matrix [<board>] [--within W]` | the quadrants of one board | US-05, US-27, US-28, US-40, US-41, US-45, US-52 |
 | `focus home [--within W]` | the home quadrants of every shown board | US-05, US-27, US-34, US-53 |
 | `focus list [--board B] [--quadrant K] [--state S] [--due-before D] [--within W] [--limit N]` | a filtered list over every board | US-27, US-35, US-38, US-44, US-52, US-53 |
@@ -127,6 +128,12 @@ JSON: `{"schema":1,"backend":"kb","boards":[board...]}`. Notices: `conflictCopy`
 Changes the hidden set of the active backend in `settings.json` at once, under `state.lock`; never touches a board file. Hide takes the board's entries off the day with the disarm rules of FOC-R85 and lists them as effects; show puts nothing back (US-34 AC8). Already in that state: `done.boardAlready`, exit 0.
 
 Plain: `done.boardHidden` or `done.boardShown`, then the effect lines; notice `entriesLeftDay` when entries left. JSON: `{"schema":1,"board":board,"effects":[..],"notices":[..]}`. Exit: 0, 2 (`boardNotFound`), 5 (`busy`, `newerVersion`), 7 never (a failed stop is a notice), 8. Example: [boards-hide-show.md](examples/boards-hide-show.md).
+
+### 2.3a `focus boards add <title>`, `focus boards delete <board>`
+
+Adds or deletes a board of the active backend, with the rules of AD-49 (D60). Neither asks anything. The title is trimmed and its spaces are collapsed. Folder backend: `add` makes an empty `<title>.md`, `delete` moves the board file and its done file to `_archive/<board>-<date>/`. KB backend: the KB write command does both. A board with open tasks (in progress counts) is not deleted, nor is the only board.
+
+Plain: `done.boardAdded` or `done.boardDeleted`. JSON: `add` gives `{"schema":1,"board":board,"effects":[],"notices":[..]}`; `delete` gives the same with `board` as `{"id","title"}`. Refusals are exit 4, class `invalid`, nothing changed: field `title` (`error.invalid.boardTitle`, `error.invalid.boardTaken`), `openTasks` (`error.invalid.boardOpen.*`), `board` (`error.invalid.boardLast`, `error.invalid.boardKeeps`), `op` when the KB write command does not know the request (`error.invalid.boardOp`). Exit: 0, 2 (`boardNotFound`), 4, 5, 6, 8. Example: [boards-add-delete.md](examples/boards-add-delete.md).
 
 ### 2.4 `focus matrix [<board>] [--within W]`
 
@@ -360,6 +367,11 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-35 AC10 (corner) | `focus --help` | no option sets `stintCommand` in any help; the only way to set `kbWriteCommand` is `focus backend set kb <path> --write-command <path>` (section 0, Help; 2.18, 2.20) |
 | US-35 AC11 (corner) | `focus add "Buy milk"` | exit 5 class `boardsListUnreadable` (`error.boardsListUnreadable`), nothing written (0.1, 2-V10) |
 | US-35 AC12 (corner) | `focus boards --json`, then `focus add "Buy milk" --board Garden` | `health` `unreadable` for "Garden" and `ok` for "Errands" (2.2); `focus add` exit 5 class `unreadable` (`error.unreadable`) |
+| US-35 AC13 (main) | `focus list --board Errands --json` | JSON `id` is the block id (2.6) |
+| US-35 AC14 (main) | `focus show ^t-20261201-p7q2 --json` | JSON `due` from the leading date (2.7) |
+| US-35 AC15 (main) | `focus list --board Errands --json`, `focus completed --json` | not in the first, in the second (2.6, 2.9) |
+| US-35 AC16 (corner) | `focus edit <id of X> --tick-subtask 1` | exit 4 (2.8) |
+| US-35 AC17 (corner) | `focus show ^t-20261201-p7q2 --json` | JSON `due` from `(due ...)` (2.7) |
 | US-36 AC1 (main) | `focus boards` | the plain lines of 2.2 |
 | US-36 AC2 (main) | `focus done <id of X>` | exit 0; stored as I3 or I4 (checked in the files); main line as 2.8 |
 | US-36 AC3 (main) | `focus boards` | one stderr notice `notice.conflictCopy` naming Errands and the copy |
@@ -568,3 +580,12 @@ Every criterion of the [Core] and [CLI] stories (310), with the command it runs 
 | US-54 AC12 (corner) | `focus stop` | exit 0; the Stint request of 3.4 (no extra output); main line as 2.14 |
 | US-54 AC13 (corner) | `focus start <id of X>` | exit 0 (2.13) |
 | US-54 AC14 (corner) | every command of I2 that acts on the timer | no command sends pause or resume (2.13, 2.14) |
+| US-59 AC1 (main) | `focus boards add Music --json` | exit 0, JSON `board` (2.3a) |
+| US-59 AC2 (main) | `focus boards delete Music` | exit 0; file in `_archive` (2.3a) |
+| US-59 AC3 (main) | `focus boards delete Work` | exit 4, `error.invalid.boardOpen.other` (2.3a) |
+| US-59 AC4 (main) | `focus boards add Music` | one request `addBoard` to the KB write stand-in (2.3a) |
+| US-59 AC5 (corner) | `focus boards add work --json` | exit 4, `error.invalid.boardTaken`, field `title` (2.3a) |
+| US-59 AC6 (corner) | `focus boards add "a/b"` | exit 4, `error.invalid.boardTitle` (2.3a) |
+| US-59 AC7 (corner) | `focus boards delete Nosuch` | exit 2 (2.3a) |
+| US-59 AC8 (corner) | `focus boards delete Work` | exit 4, `error.invalid.boardLast` (2.3a) |
+| US-59 AC9 (corner) | `focus boards delete Music` | both files in one folder under `_archive` (2.3a) |

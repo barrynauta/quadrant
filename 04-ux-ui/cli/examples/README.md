@@ -53,6 +53,7 @@ A "Given" line above an example changes this fixture for that example only; a Gi
 | `--help` | [help.md](help.md) |
 | `focus boards` | [boards.md](boards.md) |
 | `focus boards hide`, `focus boards show` | [boards-hide-show.md](boards-hide-show.md) |
+| `focus boards add`, `focus boards delete` | [boards-add-delete.md](boards-add-delete.md) |
 | `focus matrix` | [matrix.md](matrix.md) |
 | `focus home` | [home.md](home.md) |
 | `focus list` | [list.md](list.md) |

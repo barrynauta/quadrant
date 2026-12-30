@@ -6,21 +6,21 @@
   "inputs": "e3b0c44298fc"
  },
  "02": {
-  "by": "Barry (business owner and architect), 23 Dec 2026: any item on the day planner can be armed (Q7, FOC-R41, FOC-R44): \"merge pull request 32 and record my approval\"",
-  "date": "2026-12-23",
-  "hash": "b7428c26cf5b",
-  "inputs": "efbe74ecd7bc"
+  "by": "Barry (business owner and architect), 30 Dec 2026: the changes made by hand carried into steps 1 to 4 (D51 to D60): \"yes\"",
+  "date": "2026-12-30",
+  "hash": "e83fa23224db",
+  "inputs": "4f41de20c0de"
  },
  "03": {
-  "by": "Barry (product owner), 23 Dec 2026: any item on the day planner can be armed (Q7, FOC-R41, FOC-R44): \"merge pull request 32 and record my approval\"",
-  "date": "2026-12-23",
-  "hash": "deb1638be94c",
-  "inputs": "5f4862f9e6d8"
+  "by": "Barry (product owner), 30 Dec 2026: the changes made by hand carried into steps 1 to 4 (D51 to D60): \"yes\"",
+  "date": "2026-12-30",
+  "hash": "6f6bde96c807",
+  "inputs": "b0ee0b6352e1"
  },
  "04": {
-  "by": "Barry (designer), 23 Dec 2026: any item on the day planner can be armed (Q7, FOC-R41, FOC-R44): \"merge pull request 32 and record my approval\"",
-  "date": "2026-12-23",
-  "hash": "bb4333d7b8f4",
-  "inputs": "027d2eb857c5"
+  "by": "Barry (designer), 30 Dec 2026: the changes made by hand carried into steps 1 to 4 (D51 to D60): \"yes\"",
+  "date": "2026-12-30",
+  "hash": "8eefc488ace1",
+  "inputs": "3d691364e3f7"
  }
 }

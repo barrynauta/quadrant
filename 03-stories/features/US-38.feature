@@ -28,10 +28,10 @@ Feature: US-38 [Core] Give every task a stable id
 
   @AC_US-38_AC4 @main @FOC-R02 @I2 @AD-05
   Scenario: US-38 AC4 (main)
-    Given a backend is set
+    Given a backend is set and the clock reads 2026-12-21 10:00
     When I run `focus add "Book the train" --json`
-    Then the JSON task has an `id` of 10 characters from the I3 id grammar
-    And the task line ends with that id mark
+    Then the JSON task has an `id` that starts with `^t-20261221-` and ends with 4 characters from 0 to 9 and a to z
+    And the task line holds that id
 
   @AC_US-38_AC5 @main @FOC-R02 @I2
   Scenario: US-38 AC5 (main)

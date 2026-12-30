@@ -1,8 +1,8 @@
 # Quadrant: macOS surfaces (step 4)
 
-Status: approved by Barry on 21 Dec 2026 (validation/approvals.json); changed after approval by D47 and the validation round full-r1 (see JOURNAL.md); health.py shows the change since approval. Approver: designer (Barry). Follows the Apple Human Interface Guidelines (NAT-01, STD-01) and the accessibility rule (NAT-13, STD-08). The look comes from `tokens.json` only (NAT-19). Every visible text has a key in [TEXTS.md](TEXTS.md) and [texts.json](texts.json); the questions of [QUESTIONS.md](QUESTIONS.md) (U1 to U13, V1 to V7) are answered (21 Dec 2026, accepted as proposed) and carried here; wireframes are in [wireframes/](wireframes/README.md).
+Status: approved by Barry on 21 Dec 2026 (validation/approvals.json); changed after approval by D47, the validation round full-r1 and, on 30 Dec 2026, D51 to D60 (see JOURNAL.md); health.py shows the change since approval. Approver: designer (Barry). Follows the Apple Human Interface Guidelines (NAT-01, STD-01) and the accessibility rule (NAT-13, STD-08). The look comes from `tokens.json` only (NAT-19). Every visible text has a key in [TEXTS.md](TEXTS.md) and [texts.json](texts.json); the questions of [QUESTIONS.md](QUESTIONS.md) (U1 to U13, V1 to V7) are answered (21 Dec 2026, accepted as proposed) and carried here; wireframes are in [wireframes/](wireframes/README.md).
 
-Inputs: [STANDARDS.md](../../STANDARDS.md) (STD-01, STD-02, STD-03, STD-08, STD-11), the rules NAT-19 and NAT-20 of [RULES.md](../../RULES.md) ([ADR-002](../../adr/ADR-002-adopt-design-tokens-and-reference-screenshots.md)), [ADR-001](../../adr/ADR-001-run-the-app-outside-the-sandbox.md), [REQUIREMENTS.md](../../01-requirements/REQUIREMENTS.md), [ARCHITECTURE.md](../../02-architecture/ARCHITECTURE.md) (sections 3, 4.10 to 4.12, 5.4, 5.7 to 5.9, 6.9, 6.12, 14), [DECISIONS.md](../../DECISIONS.md) (D5 to D10, D14, D32, D36, D39, D42, D43, D45), the [macOS] stories of [03-stories](../../03-stories/README.md) and the [Core] behaviour they show. Do not copy the look of the Focus Board (D14).
+Inputs: [STANDARDS.md](../../STANDARDS.md) (STD-01, STD-02, STD-03, STD-08, STD-11), the rules NAT-19 and NAT-20 of [RULES.md](../../RULES.md) ([ADR-002](../../adr/ADR-002-adopt-design-tokens-and-reference-screenshots.md)), [ADR-001](../../adr/ADR-001-run-the-app-outside-the-sandbox.md), [REQUIREMENTS.md](../../01-requirements/REQUIREMENTS.md), [ARCHITECTURE.md](../../02-architecture/ARCHITECTURE.md) (sections 3, 4.10 to 4.12, 5.4, 5.7 to 5.9, 6.9, 6.12, 14), [DECISIONS.md](../../DECISIONS.md) (D5 to D10, D14, D32, D36, D39, D42, D43, D45, D51 to D60), the [macOS] stories of [03-stories](../../03-stories/README.md) and the [Core] behaviour they show. Do not copy the look of the Focus Board (D14), except its quadrant colours (D53).
 
 Design brief, in one line: calm and plain, the system look of macOS 27, one accent colour, every state said in words or an icon and never by colour alone, mouse first with the basic system shortcuts (D8).
 
@@ -13,26 +13,28 @@ UI language: English. Dates and times use the system locale formats (U9).
 | Id | Surface | Kind | Reached from | Stories |
 |---|---|---|---|---|
 | MB1 | Menu bar icon | menu bar extra (status item) | always there while the app runs; macOS may hide it (notch, many extras), then opening Quadrant again reaches SF2 (V3) | US-18, US-21, US-49 |
-| SF1 | Main view | menu bar popover (`MenuBarExtra`, window style) | a click on MB1 | US-01 to US-15, US-17, US-18, US-21, US-22, US-33, US-37, US-48, US-49 |
-| SF2 | Main view, detached | window (resizable) | Open in window in the more menu of SF1; opening Quadrant again while it runs (Spotlight, Finder, `open -a`), at the last view (V3); the first launch, for V6 (V2) | US-22 and everything SF1 holds |
-| V1 | Home | view inside SF1 and SF2 | view switcher, first view at open | US-01, US-02, US-03, US-48 |
-| V2 | Matrix | view inside SF1 and SF2 | view switcher | US-04, US-06, US-07, US-08, US-11, US-48 |
-| V3 | Item view | view inside SF1 and SF2, pushed over V1, V2 or V4 | a click on a task row, a task block or a widget link | US-06, US-09, US-10, US-13 |
-| V4 | My day | view inside SF1 and SF2 | view switcher | US-12 to US-15, US-17, US-18, US-33 |
+| SF1 | Main view | menu bar popover (`MenuBarExtra`, window style) | a click on MB1 | US-01 to US-15, US-17, US-18, US-21, US-22, US-33, US-37, US-48, US-49, US-55 to US-58 |
+| SF2 | Main view, detached | window (resizable) | Open in window in the more menu of SF1; opening Quadrant again while it runs (Spotlight, Finder, `open -a`), at the last view (V3) | US-22 and everything SF1 holds |
+| V1 | Home | view inside SF1 and SF2 | view switcher, first view at open | US-01, US-02, US-03, US-48, US-55, US-57 |
+| V2 | Matrix | view inside SF1 and SF2 | view switcher | US-04, US-06, US-07, US-08, US-11, US-48, US-55 |
+| V3 | Item view | view inside SF1 and SF2, pushed over V1, V2 or V4 | a click on a task row, a task block or a widget link | US-06, US-09, US-10, US-13, US-55, US-56 |
+| V4 | My day | view inside SF1 and SF2 | view switcher | US-12 to US-15, US-17, US-18, US-33, US-55, US-56 |
 | V5 | Done tasks | view inside SF1 and SF2, pushed | Done tasks in the more menu | US-08 |
-| V6 | First run | view inside SF2, replaces the switcher | first launch without settings: the app opens SF2 by itself (V2) | US-37 |
+| V6 | First run | view inside SF2, replaces the switcher | only a first run of an older version that was left half way (D51) | US-37 |
 | V7 | Storage states | view inside SF1 and SF2, replaces V1, V2, V4 content | no boards, folder gone, iCloud Drive off | US-37 |
-| SF3 | Settings | settings window (`Settings` scene, tabs) | Settings… in the more menu, Command-comma while SF2 is in front, links in lines | US-19, US-21, US-26 |
+| SF3 | Settings | settings window (`Settings` scene, tabs) | Settings… in the more menu, Command-comma while SF2 is in front, links in lines | US-19, US-21, US-26, US-37, US-57, US-58 |
 | SF4 | Capture box | global panel (floating, non-activating until typed in) | the capture hotkey, from any app | US-26 |
 | SF5 | Quit warning | alert | Quit Quadrant while a failed write waits | US-49 |
 | SF6 | Board or copy question | alert | the boards are read and a file looks like a conflict copy | US-49 |
-| SF7 | Day item editor | popover anchored to a day item or to the add button | Add quick item, Rename…, Move to…, Change length… | US-14, US-15 |
+| SF7 | Day item editor | popover anchored to a day item, to the place on the timeline or to the add button | Add quick item, a click or a drag on an empty part of the timeline, a click on a quick item, Edit…, Move to…, Change length… | US-14, US-15 |
 | W1 | Widget, small | widget (system small) | desktop, Notification Centre | US-23 |
 | W2 | Widget, medium | widget (system medium) | desktop, Notification Centre | US-23 |
 | W3 | Widget, large | widget (system large) | desktop, Notification Centre | US-23 |
 | N1 | Missed slot | notification (quiet) | a missed armed slot | US-17, US-49 |
 | N2 | Stint missing | notification (quiet) | a start request while Stint is not installed | US-03, US-17 |
 | N3 | Stint request failed | notification (quiet) | a failed request to Stint | US-03, US-17, US-33 |
+| N4 | Item starts | notification with sound | the bell of an item, at its start | US-56 |
+| N5 | Item ends | notification with sound | the bell of an item, at its end | US-56 |
 
 There is no extra large widget in v2 (U6). The widgets exist only if O1 passes (AD-35).
 
@@ -56,7 +58,7 @@ Review criterion (US-20 AC9): the icon reads as Quadrant's at menu bar size in l
 
 ### SF1 Main view (popover) and SF2 Main view (window)
 
-Purpose: hosts V1 to V7. SF1 is `size.popover`; SF2 is resizable from `size.window.min`, at the last saved frame (US-22 AC3, AC6, C57).
+Purpose: hosts V1 to V7. The first launch is ready to use, without questions (D51). SF1 is `size.popover`; SF2 is resizable from `size.window.min`, at the last saved frame (US-22 AC3, AC6, C57).
 
 | Element | Text keys | Accessibility label |
 |---|---|---|
@@ -67,7 +69,7 @@ Purpose: hosts V1 to V7. SF1 is `size.popover`; SF2 is resizable from `size.wind
 | E5 loading state (spinner and line) | `common.loading` | label = text |
 | E6 content area | the views | none |
 
-States: loading (E5 while the boards load, US-21 AC6, US-37 AC16; the header is drawn and clickable at once, US-21 AC2, AC6); normal; first run (in SF2 only: V6 replaces E1 to E6 content, V2; a click on MB1 before Start opens SF2 at V6, never the popover, and Quit stays reachable in V6, E12); storage problem (V7 in E6); notices waiting (E4 shows up to 3 cards and `notice.more.one` or `notice.more.other`, which expands the stack in place, P2). In SF2 the switcher sits in the window toolbar and the matrix uses a grid (pattern P10). Detach (US-22 AC1): Open in window closes the popover, opens SF2 and switches to the Dock and Cmd-Tab; closing SF2 returns to menu bar only (US-22 AC2). An unsaved edit moves with the view (P8, US-22 AC4, AC5).
+States: loading (E5 while the boards load, US-21 AC6, US-37 AC16; the header is drawn and clickable at once, US-21 AC2, AC6); normal; first run left half way in an older version (in SF2 only: V6 replaces E1 to E6 content; Quit stays reachable in V6, E12); storage problem (V7 in E6); notices waiting (E4 shows up to 3 cards and `notice.more.one` or `notice.more.other`, which expands the stack in place, P2). In SF2 the switcher sits in the window toolbar and the matrix has as many columns as its setting (pattern P10). Detach (US-22 AC1): Open in window closes the popover, opens SF2 and switches to the Dock and Cmd-Tab; closing SF2 returns to menu bar only (US-22 AC2). An unsaved edit moves with the view (P8, US-22 AC4, AC5).
 
 Shortcuts that stay: Command-comma (Settings, while SF2 is in front), Command-R (Refresh), Command-W (close SF2), Command-Q (Quit, through SF5 when needed). Escape, in this order: it first puts back an unsaved V3 field or closes SF7; only when nothing is being edited does it close SF1.
 
@@ -75,29 +77,31 @@ Review criterion: the header never wraps at the popover width; at most three not
 
 ### V1 Home
 
-Purpose: the tasks of the home quadrants (those marked On Home) of every shown board (US-01), with weather and photo (US-02) and the Pomodoro (US-03).
+Purpose: the tasks of the home quadrants (those marked On Home) of every shown board that are due today or overdue (US-01, D55), with weather and photo (US-02), the Pomodoro (US-03) and what waits outside the boards (US-57).
 
 | Element | Text keys | Accessibility label |
 |---|---|---|
-| E1 photo band (`size.photo`), full width, cropped to fill | `home.photo.wikimedia` (credit, Wikimedia only) | `home.photo.aria` |
-| E2 weather tile over E1, bottom left, on `material.overPhoto` | `home.weather.now`, `home.weather.today`, `home.weather.asOf` | `home.weather.aria` (one element), `home.weather.asOf.aria` with the As-of line |
+| E1 photo band (`size.photo`), full width, cropped to fill | `home.photo.wikimedia`, `home.photo.nasa` (credit, Wikimedia and NASA only) | `home.photo.aria` |
+| E2 weather card over E1, bottom left: a symbol (`icon.weatherCard.*`) and white text on the gradient of the kind of weather (`color.weather.*`, `radius.weather`) | `home.weather.now`, `home.weather.today`, `home.weather.asOf` | `home.weather.aria` (one element), `home.weather.asOf.aria` with the As-of line |
 | E3 Pomodoro button over E1, bottom right, on `material.overPhoto` (`icon.pomodoro`) | `home.pomodoro` | `home.pomodoro.aria` |
 | E4 task list, rows of pattern P1 | the `row.*` keys | per P1 |
 | E5 hidden-count line (pattern P11) | `horizon.hidden.one`, `horizon.hidden.other`, `horizon.switched` | the `.aria` keys |
 | E6 empty-home line | `home.nothingUrgent` | label = text |
 | E7 no-boards-shown line with a Choose boards link to SF3 Boards | `home.noBoardsShown`, `common.chooseBoards` | label = text |
+| E8 card Waiting on me (`icon.waiting`), between E1 and E4: title with the count, up to five items (title as a link, source and since when), per item Task and Done, a line for the rest, the undo line, the lines for a source or a file that cannot be used | `waiting.*` | label = text; Task `waiting.makeTask.aria`, Done `waiting.done.aria` |
 
 States:
 - Normal: E1, E2, E3, E4 sorted as US-05 (date, then no date; board order of `boards.json` breaks ties, US-01 AC11), E5 when something is hidden.
 - Empty (US-01 AC5): E1 and E2 when they exist, E3, and E6 below them, centred.
-- Empty only because of the horizon (US-01 AC6): E5 instead of E6.
+- Empty only because tasks are later or have no date (US-01 AC6): E5 instead of E6.
+- Waiting on me (US-57): E8 with items; with more than five (`waiting.more`, `waiting.less`); after Done the undo line for 8 seconds; a source not checked for an hour (`waiting.stale`, `waiting.never`); the file cannot be read (`waiting.unreadable`); not drawn without a list, or with nothing to show.
 - No boards shown (US-01 AC13): E7, no rows.
-- No photo (refused, none picked, none kept; US-02 AC8, AC12, US-37 AC12): E1 is not drawn; E2 and E3 sit in a plain band of `color.surface`, `size.photo.none` high.
+- No photo (refused, none picked, none kept, or set to no photo; US-02 AC8, AC12, AC20, US-37 AC12): E1 is not drawn; E2 and E3 sit in a plain band of `color.surface`, `size.weather.band` high, or `size.photo.none` without weather.
 - No weather ever fetched (US-02 AC4): E2 is not drawn.
-- Old weather (US-02 AC3, AC15): E2 with the As-of line.
+- Old weather (US-02 AC3, AC15): E2 with the As-of line and paler colours (saturation 25 %).
 - Loading weather or photo: the band keeps its last content or its empty form; it never delays E4 (P9, US-21 AC10).
 - Outside change arriving: rows update in place (P6).
-- Light and dark: text over the photo always sits on `material.overPhoto`; under Reduce Transparency the material is solid.
+- Light and dark: the photo credit and E3 always sit on `material.overPhoto`, the weather card has its own gradient in both; under Reduce Transparency the material is solid.
 
 Actions: a row click opens V3; P1 actions; E3 asks Stint for a Pomodoro (US-03 AC1) and the timer then shows in V4 E2 and MB1 E3; a refusal from Stint shows `notice.stintSays` with Stint's message cleaned as ARCHITECTURE 5.6 says, otherwise as Stint worded it; the request is always sent, also while the status shows a timer (US-03 AC4, 2-V6).
 
@@ -105,20 +109,20 @@ Review criterion: with three tasks and with none, the view looks finished (FOC-R
 
 ### V2 Matrix
 
-Purpose: one board in its quadrants (US-04), with moves (US-07), dates (US-06) and done (US-08).
+Purpose: one board, or all shown boards together, in the quadrants (US-04), with moves (US-07), dates (US-06) and done (US-08).
 
 | Element | Text keys | Accessibility label |
 |---|---|---|
-| E1 board choice (pop-up button, shown boards only) | `matrix.board` | `matrix.board.aria` |
+| E1 board choice (pop-up button): All boards with the number of tasks, the default at every launch, then the shown boards | `matrix.board`, `matrix.allBoards` | `matrix.board.aria` |
 | E2 horizon chip, right of E1 | `horizon.chip.saved` with `horizon.week`, `horizon.month`, `horizon.quarter`; `horizon.chip.all` when the horizon is all dates; `horizon.chip.switched` | label = text |
-| E3 quadrant sections, in the configured order, header with label and count | `matrix.quadrant.count` | label = text |
+| E3 quadrant sections, in the configured order; header in the colour of the quadrant (`color.quadrant.*`) with label, tag and count | `matrix.quadrant.count` | label = text |
 | E4 unsorted strip, after the quadrants, on `color.surface.sunken` | `matrix.unsorted` | label = text |
 | E5 board state line, under E1, with an icon | `board.unreadableLine`, `board.unreadable`, `board.downloading`, `board.offline` with `common.retry`, `board.capacity` | label = text |
 | E6 hidden-count line (pattern P11), under the last section | `horizon.hidden.one`, `horizon.hidden.other`, `horizon.switched` | the `.aria` keys |
 | E7 empty quadrant drop area | `matrix.quadrant.empty` | label = text |
 | E8 no-boards-shown line | `home.noBoardsShown`, `common.chooseBoards` | label = text |
 
-Layout: in SF1 the quadrants are stacked sections, each collapsible, in one scroll (U4); in SF2 they form a grid of one, two or three columns, as the SF3 E30 setting says (default two, D47), with the unsorted strip across the bottom (P10).
+Layout: a grid that fills the page, in SF1 always two columns, in SF2 one, two or three columns, as the SF3 E30 setting says (default two, D47). Every quadrant has the same height and scrolls by itself. The unsorted strip runs across the bottom, at most 150 pt high, 90 pt when it is empty; in SF1 it can be folded (P10, D53).
 
 States:
 - Normal: rows of P1, sorted by date then file order (US-04 AC4).
@@ -135,7 +139,7 @@ States:
 
 Actions: drag a row to a section or to E4 (P4); R9 Move to does the same (US-07 AC2, AC9); a drop on its own section writes nothing and shows no saving (US-07 AC6). Reduce Motion: the row changes place without `motion.move` (US-20 AC3).
 
-Review criterion: four quadrants and the unsorted strip read as one board at a glance; quadrant labels are never cut in SF1 at the default text size.
+Review criterion: four quadrants and the unsorted strip read as one board at a glance; quadrant labels are never cut in SF1 at the default text size. The colour of a quadrant is never the only sign of it.
 
 ### V3 Item view
 
@@ -159,9 +163,11 @@ Purpose: see and edit everything about one task (US-09), send it to my day (US-1
 | E14 refusal line under the field (`color.notice.error` icon and text) | `refuse.*` | label = text, announced to VoiceOver (US-20 AC12) |
 | E15 conflict choice, a card above the fields | `item.conflict`, `item.conflict.mine`, `item.conflict.theirs` | label = text |
 | E19 done-or-gone line, a card above the fields | `item.doneOutside`, `item.goneOutside` | label = text |
-| E16 Send to my day button (`icon.sendToDay`) | `item.sendToDay` | label = text |
+| E16 Send to my day button (`icon.sendToDay`), not shown while E20 shows | `item.sendToDay` | label = text |
 | E17 Send to Claude Code button (`icon.claude`) | `item.sendToClaude`, `item.sendToClaude.busy` | label = text |
 | E18 handoff error line, under E17 | `handoff.error.*`, `handoff.clipboard` | label = text |
+| E20 section On my day, only when the task has a slot today or later: start (date and time), length in steps of 5 minutes, bell (`icon.bell`), tomato, Take off my day | `item.myDay`, `editor.field.start`, `editor.field.length`, `duration.minutes`, `dayMenu.takeOff`, `arm.*`, `bell.help` | label = text; bell `bell.on.aria`, `bell.off.aria`; tomato `arm.*.aria` |
+| E21 Start focus now button (`icon.pomodoro`), not on a done task | `item.focusNow` | label = text |
 
 Save model (V6, US-09 AC19 to AC23): E5, E6, E7, E8, E9 and the E10 check boxes save at once and show the saving marker (P5) beside the control; E2, the E10 add field and the in-place edit of an E10, E11 or E12 entry, E11 and E12 save with Return, E4 with Command-Return; a remove button removes its entry at once with the saving marker (P5) (4-V6, US-09 AC24, AC25); each shows E3 until saved; Escape puts back the stored value. A field hint (`item.saveHint`) shows under the field being edited.
 
@@ -175,7 +181,9 @@ States:
 - Board unreadable (US-04 AC11): every field and E16, E17 are read only, reason `board.unreadable` (P1).
 - No id yet (US-09 AC16, US-10 AC14): E17 is not shown.
 - Handoff busy (US-10 AC3): E17 shows `item.sendToClaude.busy` with a spinner and is disabled until the handoff ends.
-- Handoff error (US-10 AC4 to AC7): E18 with the cause and `handoff.clipboard`; it stays until the view closes.
+- Handoff error (US-10 AC4 to AC7, AC18, AC19): E18 with the cause and `handoff.clipboard`; it stays until the view closes.
+- On my day (US-09 AC26 to AC29): every change in E20 is saved at once; it changes the slot, never the stored duration.
+- KB board in the KB's own form (US-35 AC16): a change of a subtask is refused, the old state comes back.
 - Done (state set to done): the view closes back to where it came from; the task has left the matrix (US-09 AC4).
 - Light and dark.
 
@@ -195,15 +203,16 @@ Purpose: today's day with calendar events, scheduled tasks and quick items (US-1
 | E4 calendar-off line | `day.calendarOff` | label = text |
 | E5 calendar-gone line, with Open Settings | `day.calendarGone`, `common.openSettings` | label = text |
 | E6 all-day band (U5) | `day.allDay` | label = text |
-| E7 time grid, 00:00 to 24:00, `size.hour`, scrolled to now; now line on today | hour labels in the locale format | none (container); VoiceOver order: E2 or E3, E4 or E5, E6, then the blocks by start time, then E13 |
+| E7 time grid, 00:00 to 24:00, `size.hour`, scrolled to now; now line on today; a click or a drag on an empty part opens SF7 with that start and length | hour labels in the locale format | none (container); VoiceOver order: E2 or E3, E4 or E5, E6, then the blocks by start time, then E13 |
 | E8 event block, read only (`color.event`) | title, `day.event.calendar`, `day.entry.time` | `day.event.aria` |
 | E9 task block (`color.task.block`): title, board name, time, done marker | `day.entry.board`, `day.entry.time`, `day.entry.done` | title, board, time and state |
 | E10 tomato control in E9 and E12 with its state text beside it; on a block under 30 minutes the compact form: the tomato icon only, the state word in the label and the tooltip (V1) | `arm.unarmed`, `arm.armed`, `arm.requested`, `arm.waiting`, `arm.running`, `arm.missed`, `arm.ended` | the `arm.*.aria` keys (US-20 AC11) |
 | E11 overlap marker on E8, E9 or E12 (`icon.overlap`, `color.overlap` edge, text) | `day.overlap` | `day.overlap.aria`, part of the block label (US-15 AC9) |
-| E12 quick item block (`color.quick.block`): title and time, with E10 | `day.entry.time` | `day.quick.aria`, then the arm state |
+| E12 quick item block (`color.quick.block`): title and time, with E10; a click opens SF7 | `day.entry.time` | `day.quick.aria`, then the arm state |
 | E13 Add quick item button (`icon.addQuick`) | `day.addQuick` | label = text |
-| E14 block context menu: Open task, Arm focus, Disarm or Arm again (as the arm state allows, V1), Move to…, Change length…, Take off my day (tasks); Arm focus, Disarm or Arm again, Move to…, Change length…, Rename…, Remove (quick items) | `dayMenu.*` | label = text |
+| E14 block context menu: Open task, Start focus now, Arm focus, Disarm or Arm again (as the arm state allows, V1), Move to…, Change length…, Take off my day (tasks); Arm focus, Disarm or Arm again, Move to…, Change length…, Edit…, Remove (quick items) | `dayMenu.*`, `rowMenu.focusNow` | label = text |
 | E15 drag to move (whole block) and drag the bottom edge to resize | none | the menu equivalents of E14 (US-20 AC7) |
+| E16 bell in E9 and E12, next to E10 (`icon.bell`, `icon.bell.on`) | `bell.help` (tooltip) | `bell.on.aria`, `bell.off.aria` |
 
 States:
 - Normal: events (when calendar inclusion is on), tasks and quick items in the grid; blocks shorter than 30 minutes show the title and the compact E10 (tomato icon only), the time and the arm state go into the label and the tooltip (V1).
@@ -211,8 +220,10 @@ States:
 - Calendar off or refused (US-12 AC5, US-37 AC7): E4, no events. Calendar gone (US-12 AC6): E5 naming it.
 - Calendar inclusion off (US-12 AC3): no E8 and no E4 line.
 - Timer: running for a planned task, for a task started from the terminal, or without a task (US-18 AC1, AC5, AC6), in focus or break, paused by another app (E2 says Paused by another app, no resume, US-18 AC4); no timer (no E2); Stint missing (E3, US-18 AC7).
-- Arm states of E10, each an icon and a word (US-20 AC6): not armed, armed, starting (`requested`, U58), waiting, running, missed, ended; the compact form shows the icon alone, `icon.arm.requested` for starting (US-20 AC6). A click, or the E14 items Arm focus, Disarm and Arm again, arms, disarms, or arms again (US-17 AC1, US-33 AC2, AC6, AC7, V1). Only task blocks have E10 (US-17 AC3, US-14 AC3).
+- Arm states of E10, each an icon and a word (US-20 AC6): not armed, armed, starting (`requested`, U58), waiting, running, missed, ended; the compact form shows the icon alone, `icon.arm.requested` for starting (US-20 AC6). A click, or the E14 items Arm focus, Disarm and Arm again, arms, disarms, or arms again (US-17 AC1, US-33 AC2, AC6, AC7, V1). Task blocks and quick items have E10 and E16, calendar events have neither (US-17 AC3, US-14 AC3, US-56 AC1).
 - Short block (4-V7): `size.hour` gives a 15 minute block 12 pt and a 5 minute block 4 pt, but E10 and the bottom-edge drag need `size.block.min` (22 pt). A block shorter than that on screen is drawn 22 pt high and may cover the next quarter; the overlap marker follows the minutes of the slots (US-15 AC7), not the drawing. The shortest item is 15 minutes (SF3 E24).
+- Bell on or off (US-56): E16 filled or outlined, with its state in the label. Notifications off in macOS: `notice.notificationsOff` in SF1 E4.
+- Moved to another day (US-15 AC15): the block leaves the grid and the passing `notice.movedToDay` names the day.
 - Overlap (US-15 AC7, AC14, C54): E11 on every item that shares a minute, events included; touching blocks have none.
 - Cut at midnight (US-13 AC13, US-15 AC12): the block ends at the grid bottom with a torn edge drawn as a dashed line.
 - Done task (US-08 AC10): E9 with `icon.done` and Done, title kept; E10 not armed.
@@ -243,7 +254,9 @@ Review criterion: the completed time is easy to scan down the right edge.
 
 ### V6 First run
 
-Purpose: choose the backend and folder, the KB write command, the calendars and the photo album (US-37, FLOW.01). Steps in order; one step at a time in E6 of SF2. The first launch opens SF2 by itself with V6; each file panel and macOS prompt returns to the same step in that window; after Start the window closes and the app is menu bar only (V2).
+Since D51 (22 Dec 2026) a new start does not show this view: the app opens ready at V1 with the boards Work and Personal, and the choices below are made in SF3. The view stays only to finish a first run that an older version left half way.
+
+Purpose: choose the backend and folder, the KB write command, the calendars and the photo album. Steps in order; one step at a time in E6 of SF2; each file panel and macOS prompt returns to the same step in that window; after Start the window closes and the app is menu bar only (V2).
 
 | Element | Text keys | Accessibility label |
 |---|---|---|
@@ -260,7 +273,7 @@ Purpose: choose the backend and folder, the KB write command, the calendars and 
 | E11 Back, on every step after E1 | `first.back` | label = text |
 | E12 Quit Quadrant, on every step | `menu.quit` | label = text |
 
-States: each step above; the folder panel cancelled (E1 unchanged, nothing written, US-37 AC3); the E5 file panel cancelled (the step stays, with `first.useICloud` as a second button, nothing written); Back returns to the step before, nothing written; calendar refused (the step is skipped, V4 shows E4 later, US-37 AC7); photos refused or skipped (no album, V1 without E1, US-37 AC12); light and dark. The app never searches the disk: the folder panel opens at the suggested place only (D35).
+States: each step above; the folder panel cancelled (E1 unchanged, nothing written); the E5 file panel cancelled (the step stays, with `first.useICloud` as a second button, nothing written); Back returns to the step before, nothing written; calendar refused (the step is skipped, V4 shows E4 later); photos refused or skipped (no album, V1 without E1, US-37 AC12); light and dark. The app never searches the disk: the folder panel opens at the suggested place only (D35).
 
 Review criterion: each step has one sentence and at most two buttons, the safe one on the right as the default.
 
@@ -293,13 +306,17 @@ Purpose: every setting of FOC-R63 and ARCHITECTURE 6.12 (US-19). A settings wind
 | Boards | E8 folder | `settings.folder`, `settings.folder.choose` | path text and button |
 | Boards | E9 KB write command | `settings.kbCommand`, `settings.folder.choose` | path text and button (KB only) |
 | Boards | E10 Stint command | `settings.stintCommand`, `settings.folder.choose` | path text and button |
+| Boards | E33 folder for Claude Code | `settings.handoffFolder`, `settings.folder.choose` | path text and button |
 | Boards | E11 shown boards | `settings.boards.shown` | check box per board, all ticked |
+| Boards | E32 delete a board, at the end of its E11 line (`icon.remove`) | `settings.boards.delete`, `settings.boards.open.one`, `settings.boards.open.other`, `settings.boards.last`, `settings.boards.failed` | button; not usable with open to-dos or for the only board, and the line says why; then an alert with `boards.delete.title`, `boards.delete.body`, `boards.delete.confirm` (destructive) and Cancel |
+| Boards | E31 new board | `settings.boards.new`, `settings.boards.add` | text field (1 to 40 characters) and button |
 | Quadrants | E12 quadrant table | `settings.quadrants.label`, `settings.quadrants.key`, `settings.quadrants.onHome` | label field (1 to 30), key read only, on-Home check box; defaults Do first (`#urgent`), Schedule (`#important`), Delegate (`#followup`), Eliminate (`#low`), the first two on Home (U55, D50); the Eisenhower preset, set by editing `settings.json`, is Do first (`#do`), Schedule (`#schedule`), Delegate (`#delegate`), Eliminate (`#eliminate`), all on Home |
 | Quadrants | E13 add and remove | `settings.quadrants.add`, `settings.quadrants.remove` | buttons, 1 to 6 quadrants |
 | Quadrants | E30 matrix columns in the window (D47) | `settings.quadrants.columns` | pop-up: 1, 2, 3; default 2 |
 | Home | E14 weather place | `settings.weatherPlace` | text field, checked on Return |
-| Home | E15 photo source | `settings.photoSource`, `settings.photoSource.photos`, `settings.photoSource.wikimedia` | radio group |
-| Home | E16 album | `settings.album` | pop-up of albums |
+| Home | E15 photo source | `settings.photoSource`, `settings.photoSource.photos`, `settings.photoSource.wikimedia`, `settings.photoSource.nasa`, `settings.photoSource.off` | radio group |
+| Home | E16 album | `settings.album` | pop-up of albums, only with the source Photos |
+| Home | E34 waiting-on-me list | `settings.waitingFile`, `settings.folder.choose`, `settings.waitingFile.remove` | path text and buttons |
 | Day and focus | E17 calendar inclusion | `settings.calendar` | check box, on |
 | Day and focus | E18 calendars | `settings.calendars` | check box per calendar |
 | Day and focus | E19 default block | `settings.defaultBlock`, `settings.minutes`, `settings.range` | stepper, 5 to 480 |
@@ -314,7 +331,7 @@ Purpose: every setting of FOC-R63 and ARCHITECTURE 6.12 (US-19). A settings wind
 | any | E28 refusal line under the row | `settings.refuse.*` | text, announced to VoiceOver |
 | any | E29 failed-save line with Try again | `notice.failedSettings`, `common.retry` | text and button |
 
-Accessibility: every control's label is its row label (NAT-13). States: defaults at first run (US-19 AC6); refused (E28, old value back, US-19 AC2 to AC4, AC10 to AC14, AC17, AC20); failed save (E29, the control shows the old value, US-19 AC18); hotkey not active (E25 line, US-26 AC15); light and dark. Unticking a board or switching the backend asks nothing; afterwards one notice in SF1 E4 says how many day entries left the day (V7, US-19 AC8, AC9). The time limits and handoff limits are settings file only and have no row.
+Accessibility: every control's label is its row label (NAT-13). States: defaults at first run (US-19 AC6); refused (E28, old value back, US-19 AC2 to AC4, AC10 to AC14, AC17, AC20, AC26, US-37 AC2, AC14, US-58 AC5); failed save (E29, the control shows the old value, US-19 AC18); hotkey not active (E25 line, US-26 AC15); light and dark. Unticking a board or switching the backend asks nothing; afterwards one notice in SF1 E4 says how many day entries left the day (V7, US-19 AC8, AC9). The time limits and handoff limits are settings file only and have no row.
 
 Review criterion: each tab fits without scrolling at the default text size; every range is visible in the control, written with `settings.range`.
 
@@ -335,8 +352,9 @@ Purpose: capture a task from any app (US-26, D8).
 | E9 saving state (spinner in E1, fields disabled) | `common.saving` | label = text |
 | E10 failed-save line with Try again; the quarantine reason | `notice.failedWrite`, `reason.*`, `common.retry` | label = text |
 | E11 hint | `capture.hint` | label = text |
+| E12 close button (`icon.dismiss`), top right | none | `common.cancel` |
 
-States: ready (within 1 second, E1 focused, E5 names the board, US-26 AC1); typing; empty title (Return does nothing, US-26 AC4); refused (E8, typed text stays, AC10, AC11); saving (E9, the box stays open until the result, ARCHITECTURE 14); saved (the box closes; the previous app has the focus again); failed (E10 with Try again, text kept, AC7, AC9); quarantined (E10 with `reason.quarantined`, Try again disabled until E1 changes, AC14); default board gone (E5 and E6, AC5); no boards shown (E7, saves nothing, AC6); no storage yet (before the first run ends, and in the V7 states): one line `capture.noStorage`, no Choose boards link, Return saves nothing; light and dark. Escape closes the box, saves nothing and gives the focus back (AC17). A quadrant tag typed in the title stays text (AC12).
+States: ready (within 1 second, E1 focused, E5 names the board, US-26 AC1); typing; empty title (Return does nothing, US-26 AC4); refused (E8, typed text stays, AC10, AC11); saving (E9, the box stays open until the result, ARCHITECTURE 14); saved (the box closes; the previous app has the focus again); failed (E10 with Try again, text kept, AC7, AC9); quarantined (E10 with `reason.quarantined`, Try again disabled until E1 changes, AC14); default board gone (E5 and E6, AC5); no boards shown (E7, saves nothing, AC6); no storage yet (before the first run ends, and in the V7 states): one line `capture.noStorage`, no Choose boards link, Return saves nothing; light and dark. Escape and E12 close the box, save nothing and give the focus back (AC17, AC18). A quadrant tag typed in the title stays text (AC12).
 
 Review criterion: the box looks like a system panel (a floating panel of system materials); the target line is readable without moving the eyes from E1.
 
@@ -350,7 +368,7 @@ Alert, `copy.title`, `copy.body`, buttons It is a copy (`copy.isCopy`, default) 
 
 ### SF7 Day item editor
 
-Popover with a title (`editor.quick.title`, `editor.rename.title`, `editor.move.title`, `editor.resize.title`), fields (`editor.field.title`, `editor.field.start`, `editor.field.length`) and one button (`editor.add`, `editor.save`, `editor.move`, `editor.set`). E1 title field, E2 start time field, E3 length stepper, E4 the button, E5 refusal line (`refuse.title.length`, `refuse.quick.limit`, `refuse.control`). Only the fields the action needs are shown. Labels = text. States: normal, refused (E5, value kept), saving (P5); light and dark. Review criterion: the popover points at the block it changes.
+Popover with a title (`editor.quick.title`, `editor.rename.title`, `editor.move.title`, `editor.resize.title`), fields (`editor.field.title`, `editor.field.start`, `editor.field.length`, `editor.field.notes`) and one button (`editor.add`, `editor.save`, `editor.move`, `editor.set`). E1 title field, E2 start time field, E3 length stepper, E4 the button, E5 refusal line (`refuse.title.length`, `refuse.quick.limit`, `refuse.control`). E6 notes field (several lines), for a quick item. A quick item shows title, start, length and notes, for a new one and for an existing one (D54); Move to and Change length show only their own field. Labels = text. States: normal, refused (E5, value kept), saving (P5); light and dark. Review criterion: the popover points at the block it changes.
 
 ## 3. Widgets
 
@@ -368,19 +386,21 @@ Review criterion: each family is readable at arm's length on the desktop in ligh
 
 ## 4. Notifications
 
-Quadrant sends only these three, sound off, once per cause (D36, 6.9, US-17 AC19, US-49 AC10). Stint sends every timer notification.
+Quadrant sends N1 to N3 with the sound off, once per cause (D36, 6.9, US-17 AC19, US-49 AC10), and N4 and N5 with sound, only for an item whose bell is on (D57). Stint sends every timer notification.
 
 | Id | Trigger | Title key | Body key | Actions | Sound |
 |---|---|---|---|---|---|
 | N1 | an armed slot is missed (US-17 AC7, AC13) | `notif.missed.title` | `notif.missed.body` | a click opens SF1 at V4 | off |
 | N2 | a start request while Stint is not installed (US-03 AC5, US-17 AC13) | `notif.stintMissing.title` | `notif.stintMissing.body` | a click opens SF1 at V4 | off |
 | N3 | a request to Stint failed (US-03 AC5, US-33 AC5) | `notif.stintFailed.title` | `notif.stintFailed.body` | a click opens SF1 at V4 | off |
+| N4 | an item with its bell on starts (US-56 AC2) | `notif.bell.start.title` | `notif.bell.start.body` | a click opens SF1 at V4 | on |
+| N5 | an item with its bell on ends (US-56 AC3) | `notif.bell.end.title` | `notif.bell.end.body` | a click opens SF1 at V4 | on |
 
-The sticky notice in SF1 E4 is the lasting record; the notification is only the nudge. The body holds the task title (U8).
+For N1 to N3 the sticky notice in SF1 E4 is the lasting record; the notification is only the nudge. The body holds the task title (U8).
 
 ## 5. Navigation
 
-MB1 opens and closes SF1. In SF1 or SF2, the view switcher moves between V1, V2 and V4; a row or block opens V3, and Back returns; Done tasks opens V5. Open in window moves the whole view to SF2; closing SF2 returns to MB1 only. Settings… opens SF3; links in lines (`common.chooseBoards`, `common.openSettings`) open SF3 at the right tab. The hotkey opens SF4 from anywhere; Escape closes it, and Return closes it after a successful save. A widget tap opens SF1 (or SF2 when it is open) at V3 or V1. A notification click opens V4. Opening Quadrant again while it runs opens SF2 at the last view (V3). The first launch opens SF2 with V6 by itself; V6 runs instead of the switcher until the first run is done, then SF2 closes and the app is menu bar only (V2); V7 replaces the view content while there are no boards.
+MB1 opens and closes SF1. In SF1 or SF2, the view switcher moves between V1, V2 and V4; a row or block opens V3, and Back returns; Done tasks opens V5. Open in window moves the whole view to SF2; closing SF2 returns to MB1 only. Settings… opens SF3; links in lines (`common.chooseBoards`, `common.openSettings`) open SF3 at the right tab. The hotkey opens SF4 from anywhere; Escape closes it, and Return closes it after a successful save. A widget tap opens SF1 (or SF2 when it is open) at V3 or V1. A notification click opens V4. Opening Quadrant again while it runs opens SF2 at the last view (V3). The first launch opens nothing by itself: a click on MB1 shows V1, ready to use (D51); V6 only finishes a first run that an older version left half way; V7 replaces the view content while there are no boards.
 
 ```mermaid
 flowchart LR
@@ -395,13 +415,14 @@ flowchart LR
   V4 -->|task block| V3
   V3 -->|Back| V2
   SF1 -->|Done tasks| V5[V5 Done tasks]
+  V1 -->|Waiting on me: Task| SF4
   SF1 -->|Settings...| SF3[SF3 Settings]
-  V4 -->|add, move, resize, rename| SF7[SF7 Day item editor]
+  V4 -->|add, click or drag on the timeline, open, move, resize| SF7[SF7 Day item editor]
   HK((hotkey)) --> SF4[SF4 Capture box]
   W[W1 W2 W3 widgets] -->|quadrant://task/id| V3
   W -->|quadrant://home or unknown id| V1
-  N[N1 N2 N3] --> V4
-  FR((first launch)) -->|opens SF2| V6[V6 First run in SF2]
+  N[N1 to N5] --> V4
+  FR((first run of an older version, half way)) -->|opens SF2| V6[V6 First run in SF2]
   V6 -->|Start, SF2 closes| MB1
   OA((open Quadrant again)) -->|last view| SF2
   SF1 -->|Quit with a failed write| SF5[SF5 Quit warning]
@@ -410,8 +431,8 @@ flowchart LR
 
 ## 6. Patterns
 
-- **P1 Task row.** R1 done control (`icon.open`, `icon.inProgress`, label `row.done.aria`); R2 title (`type.body`, two lines at most); R3 board name (`type.caption`, secondary); R4 due date (`row.due` or `row.noDate`, a click opens P3; label `row.date.aria`, or `row.date.none.aria` when there is no date); R5 overdue marker (`icon.overdue` in `color.overdue`; the date text stays `color.text.secondary`; label `row.overdue.aria`); R6 in-progress chip (`row.inProgress`); R7 saving marker (P5); R8 on-day chip (`icon.onDay`, `row.onDay`, label `row.onDay.aria`); R9 context menu: Open, Mark as done, Move to (each quadrant and Unsorted), Send to my day or Take off my day, Send to Claude Code (only with an id), Change date…. A click on the row opens V3. The row's label reads title, board, date, markers, in that order (VoiceOver order). R1 is labelled `row.done.aria` with its state. A task of an unreadable board is read only on every surface (V1, V2, V3, V4 E14, SF4 as a target): its write controls are disabled, with the reason `board.unreadable`.
-- **P2 Notice.** A card in SF1 E4: icon by kind (`icon.notice.error`, `.warning`, `.info`), the text, its actions, a dismiss button. Sticky kinds stay until dismissed or the cause is gone, as 6.9 says; outside change won and gate changed stay until seen, which means until the card was on screen in an open SF1 or SF2 for 2 seconds, not on a refresh (US-49 AC15, U10). A passing notice (`notice.entriesLeft.*`, `notice.stintSays`, `notice.duplicateId`, `notice.timerStopped`, `notice.boardGone`) goes after 8 seconds counted only while its card is on screen in an open SF1 or SF2, or on the next view change; a passing notice raised while SF1 is closed (an untick in Settings, a background poll) waits for the next time a card can be seen. Every refusal, error or status line that appears after an action is announced to VoiceOver, and a disabled write control carries its reason in its help text and its accessible name (full-r1 K36). Each new notice is announced to VoiceOver (US-11 AC5, US-20 AC8). MB1 E2 shows while a sticky notice waits. The newest card is on top; more than three collapse into `notice.more.one` or `notice.more.other`; a click on it expands the stack in place (scrolling), each card with its actions. A sticky notice with actions is never collapsed while a passing notice shows.
+- **P1 Task row.** R1 done control (`icon.open`, `icon.inProgress`, label `row.done.aria`); R2 title (`type.body`, two lines at most); R3 board name (`type.caption`, secondary); R4 due date (`row.due` or `row.noDate`, a click opens P3; label `row.date.aria`, or `row.date.none.aria` when there is no date); R5 overdue marker (`icon.overdue` in `color.overdue`; the date text stays `color.text.secondary`; label `row.overdue.aria`); R6 in-progress chip (`row.inProgress`); R7 saving marker (P5); R8 on-day chip (`icon.onDay`, `row.onDay`, label `row.onDay.aria`); R9 context menu: Open, Start focus now (`rowMenu.focusNow`, not on a done task), Mark as done, Move to (each quadrant and Unsorted), Send to my day or Take off my day, Send to Claude Code (only with an id), Change date…. A click on the row opens V3. The row's label reads title, board, date, markers, in that order (VoiceOver order). R1 is labelled `row.done.aria` with its state. A task of an unreadable board is read only on every surface (V1, V2, V3, V4 E14, SF4 as a target): its write controls are disabled, with the reason `board.unreadable`.
+- **P2 Notice.** A card in SF1 E4: icon by kind (`icon.notice.error`, `.warning`, `.info`), the text, its actions, a dismiss button. Sticky kinds stay until dismissed or the cause is gone, as 6.9 says; outside change won and gate changed stay until seen, which means until the card was on screen in an open SF1 or SF2 for 2 seconds, not on a refresh (US-49 AC15, U10). A passing notice (`notice.entriesLeft.*`, `notice.stintSays`, `notice.duplicateId`, `notice.timerStopped`, `notice.boardGone`, `notice.movedToDay`, `notice.boardDeleted`, `waiting.notKept`) goes after 8 seconds counted only while its card is on screen in an open SF1 or SF2, or on the next view change; a passing notice raised while SF1 is closed (an untick in Settings, a background poll) waits for the next time a card can be seen. Every refusal, error or status line that appears after an action is announced to VoiceOver, and a disabled write control carries its reason in its help text and its accessible name (full-r1 K36). Each new notice is announced to VoiceOver (US-11 AC5, US-20 AC8). MB1 E2 shows while a sticky notice waits. The newest card is on top; more than three collapse into `notice.more.one` or `notice.more.other`; a click on it expands the stack in place (scrolling), each card with its actions. A sticky notice with actions is never collapsed while a passing notice shows.
 
   Notice kinds (ARCHITECTURE 3.2) and their texts:
 
@@ -435,8 +456,11 @@ flowchart LR
   | boardsListUnreadable | `notice.boardsListUnreadable` | sticky card |
   | stintStatusStale | `notice.stintStatusStale` | sticky card, goes when the status is fresh |
   | boardGone | `notice.boardGone` | passing card |
+  | notificationsOff | `notice.notificationsOff` | sticky card |
+  | movedToDay | `notice.movedToDay` | passing card |
+  | boardDeleted | `notice.boardDeleted` | passing card |
 
-  `notice.stintSays` and `notice.timerStopped` are passing cards outside the 3.2 kinds.
+  `notice.stintSays`, `notice.timerStopped` and `waiting.notKept` are passing cards outside the 3.2 kinds.
 - **P3 Date in place.** A click on R4 opens a graphical date picker in a popover with `date.today` and `date.clear`; picking saves at once; the row moves to its new place within 200 ms and shows P5 until the save is confirmed (US-06).
 - **P4 Drag and drop.** Rows drag between quadrant sections and the unsorted strip, and onto the day grid; day blocks drag to move and their bottom edge drags to resize, with snap. Every drag has a menu item (P1 R9, V4 E14) for VoiceOver (US-20 AC7); arming has the E14 items Arm focus, Disarm and Arm again (V1). In SF1, holding a dragged row over the My day segment for 0.5 seconds switches to V4 (U12). A drop where nothing changes writes nothing.
 - **P5 Saving and failed save.** Every write shows `icon.saving` with `common.saving` beside the item until the backend confirms; nothing shows as saved before. A failure removes the saving marker, puts the item back where it was and adds a sticky `notice.failedWrite` (or `notice.failedDay`, `notice.failedSettings`) with Try again and Discard change (US-44, US-49 AC1). A retry whose change is already stored counts as saved (US-06 AC10, US-26 AC9). Undo instead of confirm: there is no confirmation before done; a mistaken done is restored in V5 (U2).
@@ -444,14 +468,14 @@ flowchart LR
 - **P7 Time passing.** The views redraw at local midnight, on wake, on a time zone change and on a clock change (overdue markers, photo, horizon, quick items), without any action (US-01 AC8 to AC10, US-02 AC7, AC17, US-48 AC6).
 - **P8 Unsaved edits.** An edit lives in the app model, not in the view, so closing SF1, detaching to SF2 and closing SF2 keep it (US-09 AC9, US-22 AC4, AC5). Only Escape or Discard drops it.
 - **P9 Slow sources never block.** Weather and photo load after the first row is drawn; their places keep their last content or are left out (US-21 AC10).
-- **P10 Popover and window.** The same views in both; SF1 stacks the quadrants, SF2 places them in a grid and shows V3 beside the matrix when wide enough (`size.window.split`).
-- **P11 Hidden-count line.** `icon.hidden` with the count, as a link in `color.accent`; a click is the quick switch: E2 of V2 changes to `horizon.chip.switched` with `icon.shown`, and the line changes to `horizon.switched`, whose click switches back. No line when nothing is hidden (C55). On Home it counts the home quadrants only (US-48 AC5).
+- **P10 Popover and window.** The same views in both; both place the quadrants in a grid, SF1 with two columns; SF2 shows V3 beside the matrix when wide enough (`size.window.split`).
+- **P11 Hidden-count line.** `icon.hidden` with the count, as a link in `color.accent`; a click is the quick switch: E2 of V2 changes to `horizon.chip.switched` with `icon.shown`, and the line changes to `horizon.switched`, whose click switches back. No line when nothing is hidden (C55). On Home it counts every task of the home quadrants that is not due today or overdue (US-48 AC5).
 - **P12 A running timer.** One strip at the top of V4 (E2) and the time next to MB1; time left in minutes, rounded up, from Stint's status; the phase is a word, never only a colour. Quadrant draws no tomato for the timer (US-18 AC1).
-- **P13 Destructive actions.** There is none on tasks (no delete). Take off my day, Remove quick item and Stop act at once, without a prompt, and can be redone by placing, adding or arming again. A move or resize that stops a running timer (ARCHITECTURE 3.4) does not ask either; a passing `notice.timerStopped` names the task (U13).
+- **P13 Destructive actions.** There is none on tasks (no delete). Deleting a board asks first (SF3 E32) and keeps its files in an archive folder. Take off my day, Remove quick item and Stop act at once, without a prompt, and can be redone by placing, adding or arming again. A move or resize that stops a running timer (ARCHITECTURE 3.4) does not ask either; a passing `notice.timerStopped` names the task (U13).
 
 ## 7. Design tokens
 
-The look of the app is in [tokens.json](tokens.json) (NAT-19): 96 tokens. The code uses these names only. System values are used wherever macOS has one, so the look follows the system (accent colour, appearance, Increase Contrast, Reduce Transparency, Dynamic Type) and still stays the same from build to build. A summary:
+The look of the app is in [tokens.json](tokens.json) (NAT-19): 124 tokens. The code uses these names only. System values are used wherever macOS has one, so the look follows the system (accent colour, appearance, Increase Contrast, Reduce Transparency, Dynamic Type) and still stays the same from build to build. A summary:
 
 | Token | Kind | Light | Dark | Used for |
 |---|---|---|---|---|
@@ -464,7 +488,7 @@ The look of the app is in [tokens.json](tokens.json) (NAT-19): 96 tokens. The co
 | color.overlap | colour | systemOrange | systemOrange | overlap edge, with icon.overlap |
 | color.arm.* | colour | systemRed, systemYellow, systemGreen, systemGray | same | tomato states, with their words |
 | color.event | colour | systemPurple tint | systemPurple tint | calendar events |
-| material.overPhoto | material | .regularMaterial | .regularMaterial | text over the photo |
+| material.overPhoto | material | .regularMaterial | .regularMaterial | photo credit and Pomodoro button |
 | type.body | type style | .body | .body | task titles |
 | type.title | type style | .title3 | .title3 | headers, item title |
 | type.caption | type style | .caption | .caption | board name, markers |
@@ -472,7 +496,10 @@ The look of the app is in [tokens.json](tokens.json) (NAT-19): 96 tokens. The co
 | space.m | spacing | 8 pt | 8 pt | gap between rows |
 | space.xl | spacing | 16 pt | 16 pt | view margins |
 | radius.card | corner radius | 8 pt | 8 pt | cards, quadrants |
-| size.popover | size | 420 x 600 pt | same | popover |
+| size.popover | size | 680 pt wide, 640 to 1000 pt high, as the screen allows | same | popover |
+| color.quadrant.* | colour | red, purple, rose, blue, teal, green; grey for unsorted | same | header and border of a quadrant, with its name |
+| color.weather.* | colour | a gradient per kind of weather | same | weather card |
+| icon.bell, icon.bell.on | icon | bell, bell.fill | same | bell of a day item |
 | size.hour | size | 48 pt | 48 pt | day grid hour |
 | size.block.min | size | 22 pt | 22 pt | the least drawn height of a day block (4-V7) |
 | motion.move | motion | 0.2 s | 0.2 s | a task changing place; none with Reduce Motion |
@@ -490,7 +517,7 @@ Reference screenshots (NAT-20) are made in step 6, one per surface and state of 
 
 ## 8. UI criteria mapping
 
-Every criterion of the [macOS] stories (348), with the surface and element that satisfies it. "No visible element" marks a criterion on timing, files, requests or build settings: it is met by behaviour behind the named surface, not by an element.
+Every criterion of the [macOS] stories (415), with the surface and element that satisfies it. "No visible element" marks a criterion on timing, files, requests or build settings: it is met by behaviour behind the named surface, not by an element.
 
 | Criterion | Surface and element |
 |---|---|
@@ -507,6 +534,8 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-01 AC11 | V1 Home: E4 task list order (board order) |
 | US-01 AC12 | V1 Home: E4 task list (shown boards only) |
 | US-01 AC13 | V1 Home: E7 no-boards-shown line with the Choose boards link |
+| US-01 AC14 | V1 Home: E4 rows, E5 hidden-count line |
+| US-01 AC15 | V1 Home: E5 hidden-count line (quick switch), E4 rows |
 | US-02 AC1 | V1 Home: E2 weather tile (now and today lines) |
 | US-02 AC2 | V1 Home: E2 weather tile; no visible element for the request (network seam) |
 | US-02 AC3 | V1 Home: E2 weather tile with the As-of line |
@@ -524,6 +553,11 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-02 AC15 | V1 Home: E2 weather tile with the As-of line |
 | US-02 AC16 | V1 Home: E1 photo band; no visible element for the request |
 | US-02 AC17 | V1 Home: E1 photo band, redrawn on a time zone change (P7) |
+| US-02 AC18 | V1 Home: E1 photo with credit |
+| US-02 AC19 | V1 Home: E1 photo |
+| US-02 AC20 | V1 Home: E1 not drawn |
+| US-02 AC21 | V1 Home: E1 keeps the last photo |
+| US-02 AC22 | V1 Home: E2 weather card |
 | US-03 AC1 | V1 Home: E3 Pomodoro button; V4 Day: E2 timer strip with timer.noTask; MB1 E3 timer text |
 | US-03 AC2 | SF1 E3 more menu: menu.pomodoro |
 | US-03 AC3 | V1 Home: E3 Pomodoro button (durations from SF3 E20) |
@@ -534,7 +568,7 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-03 AC8 | V1 Home: E3 Pomodoro button; no visible element for the request form |
 | US-04 AC1 | V2 Matrix: E3 quadrant sections, E4 unsorted strip |
 | US-04 AC2 | V2 Matrix: E4 unsorted strip, R4 due date picker (P3) |
-| US-04 AC3 | V2 Matrix: E1 board choice |
+| US-04 AC3 | V2 Matrix: E1 board choice with All boards |
 | US-04 AC4 | V2 Matrix: E3 quadrant section order, R4 due date |
 | US-04 AC5 | V2 Matrix: R6 in-progress chip |
 | US-04 AC6 | V2 Matrix: E3 quadrant sections (six) |
@@ -547,6 +581,10 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-04 AC13 | V2 Matrix: E5 board state line board.downloading |
 | US-04 AC14 | V2 Matrix: E5 board state line board.offline with the Try again button |
 | US-04 AC15 | V2 Matrix: E5 Try again, then board.downloading, then E3 rows |
+| US-04 AC16 | V2 Matrix: E1 board choice, E3 quadrants |
+| US-04 AC17 | V2 Matrix: layout grid (SF1) |
+| US-04 AC18 | V2 Matrix: E3 quadrant with its own scroll |
+| US-04 AC19 | V2 Matrix: E3 header |
 | US-06 AC1 | V2 Matrix: R4 due date with the in-place date picker (P3), R7 saving marker |
 | US-06 AC2 | V2 Matrix: R4 date picker No date button (date.clear) |
 | US-06 AC3 | V3 Item: E5 due date picker |
@@ -603,6 +641,10 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-09 AC23 | V3 Item: E9 duration popup saves at once, no E3 |
 | US-09 AC24 | V3 Item: E10, E11, E12 entry edited in place, Return saves, Escape cancels |
 | US-09 AC25 | V3 Item: E10, E11, E12 remove buttons (item.removeSubtask, item.removeLink, item.removeNote) |
+| US-09 AC26 | V3 Item: E20 On my day |
+| US-09 AC27 | V3 Item: E20 On my day |
+| US-09 AC28 | V3 Item: E20 On my day, E16 Send to my day |
+| US-09 AC29 | V3 Item: E20 not shown |
 | US-10 AC1 | V3 Item: E17 Send to Claude Code; no visible element for the paste |
 | US-10 AC2 | V3 Item: E17 Send to Claude Code; pasted text (I7), no app element |
 | US-10 AC3 | V3 Item: E17 busy state item.sendToClaude.busy, disabled while busy |
@@ -618,6 +660,10 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-10 AC13 | no visible element (files of I7) |
 | US-10 AC14 | V3 Item: E17 hidden; P1 R9 Send to Claude Code hidden |
 | US-10 AC15 | no visible element (text of exactly 8,000 characters is pasted, no E18) |
+| US-10 AC16 | V3 Item: E17 Send to Claude Code |
+| US-10 AC17 | V3 Item: E17 Send to Claude Code |
+| US-10 AC18 | V3 Item: E18 handoff error (handoff.error.folder) |
+| US-10 AC19 | V3 Item: E18 handoff error (handoff.error.trust) |
 | US-11 AC1 | V2 Matrix: E3 rows update (P6) |
 | US-11 AC2 | V2 Matrix: E3 rows update at the poll (P6) |
 | US-11 AC3 | SF1 E2 refresh button and SF1 E3 more menu Refresh |
@@ -661,8 +707,13 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-14 AC8 | SF7 E5 refusal line refuse.title.length |
 | US-14 AC9 | SF1 E4 notice.failedDay with Try again (P5) |
 | US-14 AC10 | V4 Day: E14 context menu Remove |
-| US-14 AC11 | V4 Day: E14 Rename…, SF7 editor |
+| US-14 AC11 | V4 Day: E12 quick item, SF7 editor |
 | US-14 AC12 | SF7 E5 refusal line refuse.title.length |
+| US-14 AC13 | V4 Day: E7 time grid, SF7 editor |
+| US-14 AC14 | V4 Day: E7 time grid, SF7 editor |
+| US-14 AC15 | V4 Day: E12 quick item, SF7 editor |
+| US-14 AC16 | SF7 editor: E6 notes |
+| US-14 AC17 | V4 Day: E7 time grid, SF7 editor |
 | US-15 AC1 | V4 Day: E15 move drag with snap |
 | US-15 AC2 | V4 Day: E15 resize edge |
 | US-15 AC3 | V4 Day: E15 resize edge at the minimum length |
@@ -677,6 +728,8 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-15 AC12 | V4 Day: E9 task block cut at midnight |
 | US-15 AC13 | V4 Day: E9 back in place; SF1 E4 notice.failedDay with Try again |
 | US-15 AC14 | V4 Day: E11 on E9 and on E8 event block |
+| US-15 AC15 | V4 Day: E14 Move to…, SF7 editor; SF1 E4 notice stack: notice.movedToDay |
+| US-15 AC16 | V4 Day: E9 task block; no notice |
 | US-17 AC1 | V4 Day: E10 tomato control (compact on a block under 30 minutes) or E14 Arm focus, armed state |
 | US-17 AC2 | V4 Day: E10 running state; no visible element for the request |
 | US-17 AC3 | V4 Day: E10 on E9 task blocks and E12 quick item blocks, not on E8 events |
@@ -732,8 +785,11 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-19 AC19 | SF3 Boards: E9 KB write command |
 | US-19 AC20 | SF3 Boards: E9, E28 settings.refuse.untrusted |
 | US-19 AC21 | SF3 Boards: E7 storage backend (after SF1 E4 Discard change) |
-| US-19 AC22 | SF3 Quadrants: E30; V2 layout (SF2 grid, SF1 stacked) |
+| US-19 AC22 | SF3 Quadrants: E30; V2 layout (SF2 one column, SF1 two) |
 | US-19 AC23 | V2 layout (SF2 grid of two columns, the default) |
+| US-19 AC24 | SF3 Boards: E33 folder for Claude Code |
+| US-19 AC25 | SF3 Home: E34 waiting-on-me list; V1 E8 |
+| US-19 AC26 | SF3 Home: E34 waiting-on-me list, E28 refusal |
 | US-20 AC1 | every surface: tokens in their dark values (section 7) |
 | US-20 AC2 | SF3 General: E2 Appearance; every surface in light values |
 | US-20 AC3 | V2 Matrix: E3 rows move without motion.move under Reduce Motion |
@@ -794,6 +850,7 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-26 AC15 | SF1 E4 notice.hotkey; SF3 Capture: E25 not-active line |
 | US-26 AC16 | no visible element (privacy of files) |
 | US-26 AC17 | SF4 capture box: Escape closes, focus returns |
+| US-26 AC18 | SF4 capture box: E12 close button |
 | US-33 AC1 | V4 Day: E2 timer strip Stop; E10 tomato not armed |
 | US-33 AC2 | V4 Day: E10 tomato control, click while armed, or E14 Disarm |
 | US-33 AC3 | V4 Day: E2 timer strip Stop (timer without a task) |
@@ -802,28 +859,30 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-33 AC6 | V4 Day: E10 tomato control, click while waiting |
 | US-33 AC7 | V4 Day: E10 tomato control, click after a stop |
 | US-33 AC8 | SF1 E4 notice.stintFailed and notice.stintMissing |
-| US-37 AC1 | V6 First run: E2 KB found, Use knowledge base; then V2 Matrix |
-| US-37 AC2 | V6 First run: E3 not-KB refusal with Choose another folder and Use iCloud Drive folder |
-| US-37 AC3 | V6 First run: E1 stays after Cancel in the folder panel |
-| US-37 AC4 | V6 First run: E4 no-KB proposal, Use iCloud Drive folder |
-| US-37 AC5 | V6 First run: E2 with Use iCloud Drive folder as second choice |
-| US-37 AC6 | V6 First run: E8 calendar list |
+| US-37 AC1 | SF3 Boards: E7 storage, E8 folder; then V2 Matrix |
+| US-37 AC2 | SF3 Boards: E7 storage, E28 refusal line first.notKB |
+| US-37 AC3 | SF3 Boards: E7 storage unchanged after Cancel in the folder panel |
+| US-37 AC4 | SF3 Boards: E7 storage, E8 folder |
+| US-37 AC5 | SF1 opens at V1; V2 E1 board choice |
+| US-37 AC6 | SF3 Day and focus: E17 calendar, E18 calendars |
 | US-37 AC7 | V4 Day: E4 calendar-off line |
 | US-37 AC8 | V7 Storage: E2 folder-gone line with Choose folder again |
 | US-37 AC9 | V7 Storage: E3 iCloud-off line with Choose folder again |
 | US-37 AC10 | SF1 E5 loading state, then V1 rows |
 | US-37 AC11 | no visible element (file access) |
 | US-37 AC12 | V1 Home: E1 photo band hidden |
-| US-37 AC13 | V6 First run: E5 KB command, Choose file… |
-| US-37 AC14 | V6 First run: E6 untrusted refusal line |
+| US-37 AC13 | SF3 Boards: E9 KB write command |
+| US-37 AC14 | SF3 Boards: E7 storage, E28 refusal line settings.refuse.untrusted |
 | US-37 AC15 | V7 Storage: E1 no-boards state |
 | US-37 AC16 | SF1 E5 loading state |
 | US-37 AC17 | SF1 E4 notice stack: notice.boardsListUnreadable |
+| US-37 AC18 | SF1 opens at V1; V2 E1 board choice |
+| US-37 AC19 | SF3 Boards: E7 storage |
 | US-48 AC1 | V2 Matrix: E6 hidden-count line horizon.hidden.other |
 | US-48 AC2 | V2 Matrix: E6 hidden-count line click (quick switch), E2 chip All dates |
 | US-48 AC3 | V2 Matrix: E6 and E2 back to the saved horizon |
 | US-48 AC4 | V2 Matrix: E6 horizon.switched click |
-| US-48 AC5 | V1 Home: E5 hidden-count line horizon.hidden.one |
+| US-48 AC5 | V1 Home: E5 hidden-count line horizon.hidden.other |
 | US-48 AC6 | V2 Matrix: E3 rows and E6 count, redrawn at midnight (P7) |
 | US-48 AC7 | V2 Matrix: E6 hidden-count line |
 | US-48 AC8 | V2 Matrix: no E6 line |
@@ -842,6 +901,41 @@ Every criterion of the [macOS] stories (348), with the surface and element that 
 | US-49 AC13 | SF6 It is a board; V2 E1 board choice lists it |
 | US-49 AC14 | no visible element (setting kept); SF6 not shown again |
 | US-49 AC15 | SF1 E4 notice.outsideChange stays until seen |
+| US-55 AC1 | V1 and V2: row menu (rowMenu.focusNow) |
+| US-55 AC2 | V3 Item: E21 Start focus now |
+| US-55 AC3 | V4 Day: E14 Start focus now |
+| US-55 AC4 | SF1 E4 notice stack: notice.stintSays |
+| US-55 AC5 | SF1 E4 notice stack: notice.stintFailed |
+| US-55 AC6 | V3 Item: E21 not shown |
+| US-56 AC1 | V4 Day: E16 bell |
+| US-56 AC2 | N4 bell start |
+| US-56 AC3 | N5 bell end |
+| US-56 AC4 | V4 Day: E16 bell |
+| US-56 AC5 | N4, N5 bell notifications |
+| US-56 AC6 | V4 Day: E16 bell; N4 |
+| US-56 AC7 | V4 Day: E16 bell |
+| US-56 AC8 | SF1 E4 notice stack: notice.notificationsOff |
+| US-56 AC9 | V4 Day: E16 bell (bell.on.aria) |
+| US-57 AC1 | V1 Home: E8 Waiting on me |
+| US-57 AC2 | V1 Home: E8 Waiting on me |
+| US-57 AC3 | V1 Home: E8 Waiting on me |
+| US-57 AC4 | V1 Home: E8 Waiting on me; SF4 Capture |
+| US-57 AC5 | V1 Home: E8 Waiting on me |
+| US-57 AC6 | V1 Home: E8 Waiting on me |
+| US-57 AC7 | V1 Home: E8 Waiting on me |
+| US-57 AC8 | V1 Home: E8 Waiting on me |
+| US-57 AC9 | V1 Home: E8 Waiting on me |
+| US-57 AC10 | V1 Home: E8 not shown |
+| US-57 AC11 | V1 Home: E8 not shown |
+| US-57 AC12 | V1 Home: E8 Waiting on me; waiting.notKept |
+| US-58 AC1 | SF3 Boards: E31 new board |
+| US-58 AC2 | SF3 Boards: E32 delete button, E32 alert; SF1 E4: notice.boardDeleted |
+| US-58 AC3 | SF3 Boards: E32 settings.boards.open.other |
+| US-58 AC4 | SF3 Boards: E32 alert |
+| US-58 AC5 | SF3 Boards: E31, E28 refusal |
+| US-58 AC6 | SF3 Boards: E32 settings.boards.last |
+| US-58 AC7 | SF3 Boards: E32 alert, settings.boards.failed |
+| US-58 AC8 | SF3 Boards: E31, settings.boards.failed |
 
 Criteria of [Core] stories that the app shows:
 

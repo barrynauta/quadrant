@@ -31,11 +31,12 @@ Feature: US-48 [macOS] See how many tasks the horizon hides, and show them
     When Barry switches back
     Then the two later tasks are hidden again
 
-  @AC_US-48_AC5 @main @FOC-R20 @FOC-R08 @C55
+  @AC_US-48_AC5 @main @FOC-R20 @FOC-R08 @C55 @D55
   Scenario: US-48 AC5 (main)
-    Given the horizon is next month and one urgent task and one low task are due after 20 Jan 2027
+    Given the clock reads 21 Dec 2026 10:00
+    And one urgent task is due on 22 Dec, one urgent task has no date and one low task is due on 22 Dec
     When Barry opens the home view
-    Then the hidden-count line shows 1 hidden task
+    Then the hidden-count line shows 2 hidden tasks
 
   @AC_US-48_AC6 @corner @FOC-R21
   Scenario: US-48 AC6 (corner)

@@ -117,3 +117,37 @@ Feature: US-02 [macOS] Weather and photo of the day on the home view
     Given the clock reads 21 Dec 2026 23:30 in Brussels and the home view shows the album photo of 21 Dec
     When the time zone of the Mac changes to one where the local date is 22 Dec
     Then the home view shows the album photo of 22 Dec
+
+  @AC_US-02_AC18 @main @FOC-R12 @FOC-R81 @I10 @AD-44 @D58
+  Scenario: US-02 AC18 (main)
+    Given the photo source is NASA and the network seam answers with the picture of today
+    When Barry opens the home view
+    Then the home view shows that picture with the credit `home.photo.nasa`
+    And the request carries only the date
+
+  @AC_US-02_AC19 @main @FOC-R12 @FOC-R78 @D58
+  Scenario: US-02 AC19 (main)
+    Given the photo source is NASA, and NASA has a picture for yesterday but none for today yet
+    When Barry opens the home view
+    Then the home view shows the picture of yesterday
+
+  @AC_US-02_AC20 @main @FOC-R12 @FOC-R81 @D58
+  Scenario: US-02 AC20 (main)
+    Given the photo source is set to no photo
+    When Barry opens the home view
+    Then no photo and no credit show, and the rest of the home view shows as usual
+    And no request for a picture is sent
+
+  @AC_US-02_AC21 @corner @FOC-R78 @AD-44 @I10 @D58
+  Scenario: US-02 AC21 (corner)
+    Given the photo source is NASA
+    And the answer names an image on a host other than `assets.science.nasa.gov`
+    When the app fetches the picture of the day
+    Then the answer counts as unavailable and no request goes to that host
+
+  @AC_US-02_AC22 @corner @FOC-R11 @FOC-R82 @D53
+  Scenario: US-02 AC22 (corner)
+    Given the weather seam answers with rain, and later with a clear sky
+    When the home view shows each of them
+    Then the weather card shows the symbol and the colours of that kind of weather
+    And its words name the weather, so it does not depend on the colour

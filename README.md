@@ -41,7 +41,7 @@ Quadrant opens from the menu bar. The tasks below are made up for these pictures
 
 <table>
   <tr>
-    <td width="33%"><img src="media/screenshots/home.png" alt="Home: weather, photo of the day and the urgent and important tasks due today or overdue"></td>
+    <td width="33%"><img src="media/screenshots/home.png" alt="Home: weather, photo of the day what waits on you, and the urgent and important tasks due today or overdue"></td>
     <td width="33%"><img src="media/screenshots/matrix.png" alt="Matrix: tasks of all boards sorted into urgent, important, follow-up and low"></td>
     <td width="33%"><img src="media/screenshots/day.png" alt="My day: tasks and calendar events on a timeline, with a bell and a Pomodoro timer per item"></td>
   </tr>
@@ -54,18 +54,18 @@ Quadrant opens from the menu bar. The tasks below are made up for these pictures
 
 <table>
   <tr>
-    <td width="40%"><img src="media/screenshots/item.png" alt="A task opened: due date, state, board, quadrant, duration, subtasks, links and notes"></td>
-    <td width="60%"><img src="media/screenshots/settings-home.png" alt="Settings, Home tab: weather place and the source of the photo of the day"><br><br><img src="media/screenshots/settings-day.png" alt="Settings, Day and focus tab: default lengths, Pomodoro and break times"></td>
+    <td width="40%"><img src="media/screenshots/item.png" alt="A task opened: due date, state, board, quadrant, duration, its place on the day, subtasks, links and notes"></td>
+    <td width="60%"><img src="media/screenshots/settings-home.png" alt="Settings, Home tab: weather place, the source of the photo of the day and the waiting-on-me list"><br><br><img src="media/screenshots/settings-boards.png" alt="Settings, Boards tab: folders, the boards with their open to-dos, and the field for a new board"><br><br><img src="media/screenshots/settings-day.png" alt="Settings, Day and focus tab: default lengths, Pomodoro and break times"></td>
   </tr>
   <tr>
     <td><b>A task</b>: change everything in place, start focus now, send it to your day or to Claude Code.</td>
-    <td><b>Settings</b>: the photo of the day (Photos album, Wikimedia, NASA or none) and the timings of your day.</td>
+    <td><b>Settings</b>: the photo of the day (Photos album, Wikimedia, NASA or none), your boards and the timings of your day.</td>
   </tr>
 </table>
 
 ## Your boards
 
-*Adding and deleting was added on 28 Dec 2026, after 1.0.0-beta.2, and is not on the screenshots yet.*
+*Adding and deleting was added on 28 Dec 2026, after 1.0.0-beta.2.*
 
 Settings, Boards lists every board. Untick one to hide it; its file stays as it is.
 
@@ -77,7 +77,7 @@ In a terminal: `focus boards add <title>` and `focus boards delete <board>`.
 
 ## The "Waiting on me" card
 
-*Added on 25 Dec 2026, after 1.0.0-beta.2, and not on the screenshots yet.*
+*Added on 25 Dec 2026, after 1.0.0-beta.2.*
 
 The follow-up quadrant holds what you wait for from someone else. This card on Home is the mirror: what waits on you, such as a pull request to merge or a build that needs your approval. It fills itself.
 
@@ -133,11 +133,11 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 | Step | Status |
 |---|---|
 | Baseline (STANDARDS.md) | approved, 21 Dec 2026 |
-| 1 Requirements | approved 21 Dec 2026 after five review rounds (98 requirements, 12 user flows, 63 questions answered); changed by the full validation round full-r1 carried 21 Dec 2026 (18 questions and 36 corrections) |
-| 2 Architecture | approved 21 Dec 2026 after four review rounds (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); changed by the step 3 answers, the step 4 answers and the full validation round full-r1 carried on 21 Dec 2026 |
-| 3 Stories and criteria (with Gherkin) | approved 21 Dec 2026 after two review rounds (53 stories, 674 criteria: 372 main, 302 corner, a `.feature` file per story; S1 to S9, C1 to C15, C50 to C57 and V1 to V10 answered); changed by the step 4 answers and the full validation round full-r1 carried on 21 Dec 2026 |
-| 4 UX and UI | in review: drafted 21 Dec 2026 (the Mac app's surfaces, 374 texts, 96 design tokens and 18 wireframes; the command line's commands, 281 texts and example transcripts); validation round 1 carried 21 Dec 2026 (U1 to U13, U50 to U63 and V1 to V4 answered, ADR-002 approved); V5 answered; closing round 04-r2 carried and D47 added 21 Dec 2026; approved 21 Dec 2026; changed by the full validation round full-r1 carried on 21 Dec 2026 |
-| 5 to 7 Build | built by SAIL from the specifications (run 2b, verdict good enough, 22 Dec 2026), then tuned by hand on 22 and 23 Dec 2026; the "Waiting on me" card (25 Dec 2026) and adding and deleting boards (28 Dec 2026) were added by hand and are not in the specifications of steps 1 to 4 yet; source in [05-code/quadrant/](05-code/quadrant/) |
+| 1 Requirements | approved 21 Dec 2026 after five review rounds (98 requirements, 12 user flows, 63 questions answered); changed by the full validation round full-r1 carried 21 Dec 2026 (18 questions and 36 corrections); brought up to date with the changes made by hand (D51 to D60) and approved again on 30 Dec 2026: 102 requirements |
+| 2 Architecture | approved 21 Dec 2026 after four review rounds (A1 to A5, 2-V1 to 2-V5 and W1 to W3 answered, ADR-001 accepted); changed by the step 3 answers, the step 4 answers and the full validation round full-r1 carried on 21 Dec 2026; brought up to date with the changes made by hand (D51 to D60) and approved again on 30 Dec 2026: AD-46 to AD-49 and interface I14 added |
+| 3 Stories and criteria (with Gherkin) | approved 21 Dec 2026 after two review rounds (53 stories, 674 criteria: 372 main, 302 corner, a `.feature` file per story; S1 to S9, C1 to C15, C50 to C57 and V1 to V10 answered); changed by the step 4 answers and the full validation round full-r1 carried on 21 Dec 2026; brought up to date with the changes made by hand (D51 to D60) and approved again on 30 Dec 2026: 58 stories, 755 criteria |
+| 4 UX and UI | in review: drafted 21 Dec 2026 (the Mac app's surfaces, 374 texts, 96 design tokens and 18 wireframes; the command line's commands, 281 texts and example transcripts); validation round 1 carried 21 Dec 2026 (U1 to U13, U50 to U63 and V1 to V4 answered, ADR-002 approved); V5 answered; closing round 04-r2 carried and D47 added 21 Dec 2026; approved 21 Dec 2026; changed by the full validation round full-r1 carried on 21 Dec 2026; brought up to date with the changes made by hand (D51 to D60) and approved again on 30 Dec 2026: 424 texts and 124 design tokens for the app, 294 texts for the command line |
+| 5 to 7 Build | built by SAIL from the specifications (run 2b, verdict good enough, 22 Dec 2026), then tuned by hand on 22 and 23 Dec 2026; the "Waiting on me" card (25 Dec 2026) and adding and deleting boards (28 Dec 2026) were added by hand; the specifications of steps 1 to 4 describe all of it since 30 Dec 2026 (D51 to D60); source in [05-code/quadrant/](05-code/quadrant/) |
 
 ## Build and install
 

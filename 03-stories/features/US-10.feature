@@ -108,3 +108,29 @@ Feature: US-10 [macOS] Hand a task to Claude Code
     When Barry presses the send-to-Claude-Code button and the marker appears
     Then the text is pasted without Enter
     And no handoff error shows
+
+  @AC_US-10_AC16 @main @FOC-R27 @FOC-R63 @I7 @D56
+  Scenario: US-10 AC16 (main)
+    Given the folder for Claude Code is set to a test folder
+    When Barry presses the send-to-Claude-Code button of a task
+    Then the launch configuration names that folder as the working directory
+
+  @AC_US-10_AC17 @main @FOC-R27 @I7 @D56
+  Scenario: US-10 AC17 (main)
+    Given no folder for Claude Code is set and the storage backend uses a test folder
+    When Barry presses the send-to-Claude-Code button of a task
+    Then the launch configuration names the folder of the storage backend as the working directory
+
+  @AC_US-10_AC18 @corner @FOC-R27 @I7 @D56
+  Scenario: US-10 AC18 (corner)
+    Given the folder for Claude Code no longer exists
+    When Barry presses the send-to-Claude-Code button of a task
+    Then the handoff error shows the text `handoff.error.folder` with that folder
+    And Warp is not opened and the cleaned text is on the pasteboard of this Mac only
+
+  @AC_US-10_AC19 @corner @FOC-R27 @I7 @D56
+  Scenario: US-10 AC19 (corner)
+    Given Claude Code has not been told yet to trust the folder it starts in
+    When Barry presses the send-to-Claude-Code button and the marker appears
+    Then nothing is pasted
+    And the handoff error shows the text `handoff.error.trust` with that folder, and the cleaned text is on the pasteboard of this Mac only

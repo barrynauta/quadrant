@@ -24,6 +24,10 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `help.boards.discussion` | Boards you hid are listed with the mark hidden. Hide or show a board with focus boards hide <board> and focus boards show <board>. |
 | `help.boards.show.abstract` | Show a hidden board again in the home list, the matrix default and the app. |
 | `help.boards.hide.abstract` | Hide a board from the home list, the matrix default and the app. Its file stays untouched; its tasks leave the day plan. |
+| `help.boards.add.abstract` | Add a board: a new, empty to-do file. |
+| `help.boards.delete.abstract` | Delete a board that has no open tasks. Its files move to the folder _archive; nothing is erased. |
+| `help.boards.arg.title` | The title of the new board, 1 to 40 characters. |
+| `help.boards.arg.delete` | The board to delete, by id or title. |
 | `help.boards.arg.board` | The board to show or hide, by id or title. |
 | `help.matrix.abstract` | Show the quadrants of one board. |
 | `help.matrix.discussion` | Without a board, the first shown board. Tasks are sorted by due date, undated last. Done tasks are not listed. |
@@ -248,6 +252,8 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `done.disarmed` | Disarmed {id}. |
 | `done.boardShown` | {board} is shown. |
 | `done.boardHidden` | {board} is hidden. Its file is untouched. |
+| `done.boardAdded` | {board} is added. |
+| `done.boardDeleted` | {board} is deleted. Its files are in the folder _archive. |
 | `done.boardAlready` | {board} is already {state}; nothing changed. |
 | `done.backendSet` | The backend is now {backend} {folder}. |
 
@@ -312,6 +318,13 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `error.notFound` | No task has the id {id}. |
 | `error.ambiguousId` | The id {prefix} matches {matches}. Give more characters. |
 | `error.ambiguousBoard` | The board name {board} matches {matches}. Use a board id. |
+| `error.invalid.boardTitle` | {title} cannot be the title of a board. Use 1 to {max} characters with at least one letter or digit, and no slash or colon. |
+| `error.invalid.boardTaken` | There is already a board or a file for {title}. Use another title. |
+| `error.invalid.boardOpen.one` | {board} has 1 open to-do left, so it was not deleted. |
+| `error.invalid.boardOpen.other` | {board} has {count} open to-dos left, so it was not deleted. |
+| `error.invalid.boardLast` | {board} is the only board, so it was not deleted. |
+| `error.invalid.boardKeeps` | The knowledge base needs {board}, so it was not deleted. |
+| `error.invalid.boardOp` | The KB write command cannot add or delete boards yet. Update it first. |
 | `error.boardNotFound` | There is no board {board}. See focus boards. |
 | `error.conflict` | {id} was changed by {writer} since you read it; nothing was written. Its hash is now {hash}. |
 | `error.writer.unknown` | another program |
@@ -354,4 +367,4 @@ Every visible text of `focus`, by key, English only. The source is [texts.json](
 | `error.stintFailed.disarm` | Stint failed ({errorClass}) to stop the timer of {id}; {id} is disarmed. |
 | `error.stintNoAnswer` | Stint did not answer within 3 s for {id}; the slot is marked missed. |
 
-Total: 281 keys.
+Total: 294 keys.
