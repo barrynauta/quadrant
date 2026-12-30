@@ -1,6 +1,6 @@
 cask "quadrant" do
-  version "1.0.0-beta.2"
-  sha256 "ab19a0ca4a6654dd7aba0ced61c5fb785d522c714674bf238bdc90d25de1652f"
+  version "1.0.0"
+  sha256 "7fed3b240ba62a8d2ca2f1ff2f855ace56bdb85054dc7224419435be6275f25e"
 
   url "https://github.com/barrynauta/quadrant/releases/download/v#{version}/Quadrant-#{version}.zip"
   name "Quadrant"
