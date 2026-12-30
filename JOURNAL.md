@@ -237,3 +237,11 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Checks: see the pull request. Steps 1 to 4 show as changed since approval until Barry approves this change.
 - Barry approved the changed steps 1 to 4 ("yes", 30 Dec 2026); steps 2 to 4 re-recorded in validation/approvals.json. Step 1 is approved too, but health.py did not record it: it asks for a walkthrough of step 1 first (no 01-requirements/WALKTHROUGH.md).
 - The walkthrough of step 1 is skipped: the requirements describe the app as built and in daily use (Barry: "yes", 30 Dec 2026; `walkthrough_skipped` in lifecycle.yaml). The approval of step 1 is recorded in validation/approvals.json.
+
+## Checks before 1.0.0 (2026-12-30)
+
+- Clean account: a macOS 27.3.1 virtual machine that never had Quadrant, with the zip as a download. The first start is blocked as the README says; Open Anyway asks for an administrator's password, which the README now says. Checked up to that password; past it with the README's xattr line. The app then starts at once without a question, with the boards Work and Personal.
+- Found there and fixed: at the first bell Quadrant always warned that notifications were off, also after Allow. macOS reports "denied" while its question is open, and the app checked twice. All checks now wait for the one open question (`PermissionQuestion`, test `everyoneWaitsForTheOpenPermissionQuestion`). Allow gives no warning and the bell rings; Don't Allow still gives the warning.
+- Regression on the release build, in the real app: CR-01, CR-02 (leading date, block id), CR-03, CR-05 to CR-19 and CR-N1. After the bell fix, the first start, the bell, Home, the matrix and the quick items were run again on the final build. CR-17: a quick item keeps its day when its time changes; `anEntryMovedToAnotherDaySaysWhere` covers the notice. CR-04 (colours) by the screenshots of today. Start focus and arming were run without Stint; with Stint they are covered by the tests with the stand-in.
+- `theFirstRunStoresTheKnowledgeBase` is replaced by two tests: the first start is ready without questions, and a first run left half way still works. All tests pass (333).
+- README, FILE-FORMAT and the build README match the app; the help of every `focus` command was compared with CLI.md.

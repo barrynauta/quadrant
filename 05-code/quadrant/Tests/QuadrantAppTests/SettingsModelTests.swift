@@ -134,8 +134,24 @@ import Testing
 
     // first run (US-37)
 
-    @Test func theFirstRunStoresTheKnowledgeBase() async throws {
+    @Test("CR-01: the first start asks nothing and has the boards Work and Personal") func theFirstStartIsReady() async throws {
         let w = try AppWorld(configured: false)
+        let m = w.model
+        await m.start()
+        #expect(await w.until { m.phase == .ready })
+        #expect(!w.surfaces.calls.contains("window"))
+        #expect(w.setting("backend") as? String == "folder")
+        #expect(w.setting("firstRunOpen") == nil)
+        #expect(Set(m.boards.map(\.title)) == ["Work", "Personal"])
+        for name in ["Work", "Personal"] {
+            #expect(FileManager.default.fileExists(atPath: w.root.appendingPathComponent("state/Boards/\(name).md").path))
+        }
+    }
+
+    /// The questions of before CR-01 stay only for a first run that was left half way.
+    @Test func aFirstRunLeftHalfWayStoresTheKnowledgeBase() async throws {
+        let w = try AppWorld(configured: false)
+        try Data(#"{"schema": 1, "firstRunOpen": true}"#.utf8).write(to: w.root.appendingPathComponent("state/settings.json"))
         let m = w.model
         await m.start()
         #expect(m.phase == .firstRun)
