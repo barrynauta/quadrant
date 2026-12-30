@@ -235,4 +235,4 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 - Screenshots renewed with made-up tasks and the test build; `settings-boards.png` is new.
 - Known gaps, not hidden: (1) the colours of the weather card are in HomePage.swift and not in Tokens.swift, which NAT-19 asks; tokens.json names them. (2) The wireframes were not drawn again; their README says where they differ. (3) tools/check_examples.py reports 22 differences on the CLI examples, the same 22 on main before this change; the new example passes.
 - Checks: see the pull request. Steps 1 to 4 show as changed since approval until Barry approves this change.
-- Barry approved the changed steps 1 to 4 ("yes", 30 Dec 2026); steps 1 to 4 re-recorded in validation/approvals.json.
+- Barry approved the changed steps 1 to 4 ("yes", 30 Dec 2026); steps 2 to 4 re-recorded in validation/approvals.json. Step 1 is approved too, but health.py did not record it: it asks for a walkthrough of step 1 first (no 01-requirements/WALKTHROUGH.md).
