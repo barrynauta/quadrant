@@ -9,7 +9,7 @@
 
 Quadrant is a macOS menu bar app to work through the day one task at a time: an Eisenhower matrix of your tasks, a day view with focus slots, and quick capture. Tasks stay in plain markdown files on your own Mac.
 
-The source code is in [app/](app/docs/README.md). Quadrant was built from specifications with [SAIL](https://github.com/barrynauta/sail): what that is, how it went and the Definition of Done are in [sail/](sail/README.md).
+The source code is in [app/](app/docs/README.md) and the acceptance tests are in [tests/](tests/README.md). Quadrant was built from specifications with [SAIL](https://github.com/barrynauta/sail): what that is, how it went and the Definition of Done are in [sail/](sail/README.md).
 
 ## Getting started
 
