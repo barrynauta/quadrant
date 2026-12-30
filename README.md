@@ -18,7 +18,7 @@ Get `Quadrant-<version>.zip` from the [newest release](https://github.com/barryn
 - The app is **not notarized**, so macOS blocks the first start. Since macOS 15 a right click and Open no longer gets past this. Do it like this:
   1. Open Quadrant once; macOS says it cannot check it. Click Done.
   2. Go to System Settings, Privacy and Security, scroll down to Security and click **Open Anyway** next to Quadrant.
-  3. Open Quadrant again and confirm with Open. macOS asks only this once.
+  3. macOS asks once more: click **Open Anyway** and give an administrator's password (or Touch ID). It asks this only once.
 
   Or in Terminal, after moving it to Applications: `xattr -dr com.apple.quarantine /Applications/Quadrant.app`
 
@@ -41,7 +41,7 @@ Quadrant opens from the menu bar. The tasks below are made up for these pictures
 
 <table>
   <tr>
-    <td width="33%"><img src="media/screenshots/home.png" alt="Home: weather, photo of the day what waits on you, and the urgent and important tasks due today or overdue"></td>
+    <td width="33%"><img src="media/screenshots/home.png" alt="Home: weather, photo of the day, what waits on you, and the urgent and important tasks due today or overdue"></td>
     <td width="33%"><img src="media/screenshots/matrix.png" alt="Matrix: tasks of all boards sorted into urgent, important, follow-up and low"></td>
     <td width="33%"><img src="media/screenshots/day.png" alt="My day: tasks and calendar events on a timeline, with a bell and a Pomodoro timer per item"></td>
   </tr>
@@ -65,7 +65,7 @@ Quadrant opens from the menu bar. The tasks below are made up for these pictures
 
 ## Your boards
 
-*Adding and deleting was added on 28 Dec 2026, after 1.0.0-beta.2.*
+*New in 1.0.0.*
 
 Settings, Boards lists every board. Untick one to hide it; its file stays as it is.
 
@@ -77,7 +77,7 @@ In a terminal: `focus boards add <title>` and `focus boards delete <board>`.
 
 ## The "Waiting on me" card
 
-*Added on 25 Dec 2026, after 1.0.0-beta.2.*
+*New in 1.0.0.*
 
 The follow-up quadrant holds what you wait for from someone else. This card on Home is the mirror: what waits on you, such as a pull request to merge or a build that needs your approval. It fills itself.
 
@@ -114,11 +114,11 @@ Nothing is decided by an agent. Every answer in `QUESTIONS.md` is mine, in my ow
 
 | What | Where |
 |---|---|
-| Requirements (98) and user flows (12) | [01-requirements/REQUIREMENTS.md](01-requirements/REQUIREMENTS.md) |
+| Requirements (102) and user flows (12) | [01-requirements/REQUIREMENTS.md](01-requirements/REQUIREMENTS.md) |
 | Questions and my answers | [01-requirements/QUESTIONS.md](01-requirements/QUESTIONS.md), [02-architecture/QUESTIONS.md](02-architecture/QUESTIONS.md), [03-stories/QUESTIONS.md](03-stories/QUESTIONS.md), [04-ux-ui/macos/QUESTIONS.md](04-ux-ui/macos/QUESTIONS.md), [04-ux-ui/cli/QUESTIONS.md](04-ux-ui/cli/QUESTIONS.md) |
 | Architecture | [02-architecture/ARCHITECTURE.md](02-architecture/ARCHITECTURE.md) |
 | Architecture decision records | [adr/](adr/) (ADR-001: the app runs outside the sandbox, accepted; ADR-002: the rules NAT-19 design tokens and NAT-20 reference screenshots adopted, approved) |
-| Decisions (D1 to D47) | [DECISIONS.md](DECISIONS.md) |
+| Decisions (D1 to D60) | [DECISIONS.md](DECISIONS.md) |
 | Baseline standards (STD-01 to STD-15) | [STANDARDS.md](STANDARDS.md) |
 | Definition of Done (13 items) | `dod` in [lifecycle.yaml](lifecycle.yaml), summary below |
 | User stories and acceptance criteria | [03-stories/](03-stories/README.md): the specified stories with their criteria, and a Gherkin `.feature` file per story in `03-stories/features/`; my first draft (US-01 to US-28) is in [inputs/dictation/](inputs/dictation/) |
@@ -150,7 +150,7 @@ cp -R build/release/Quadrant.app /Applications/
 swift test                # the unit, contract and app model tests
 ```
 
-**The app is not notarized.** `stack.sh` signs with the identity in `QUADRANT_SIGN_IDENTITY`, else ad hoc. macOS blocks the first start of a downloaded copy: allow it with Open Anyway in System Settings, Privacy and Security (see [Download](#download)). A copy you build yourself is not quarantined and opens directly. With an ad hoc signature macOS asks again for permissions (calendars, accessibility) after every rebuild; a self-made code signing certificate in `QUADRANT_SIGN_IDENTITY` avoids that.
+**The app is not notarized.** `stack.sh` signs with the identity in `QUADRANT_SIGN_IDENTITY`, else with my own local certificate when the Mac has it, else ad hoc. macOS blocks the first start of a downloaded copy: allow it with Open Anyway in System Settings, Privacy and Security (see [Download](#download)). A copy you build yourself is not quarantined and opens directly. With an ad hoc signature macOS asks again for permissions (calendars, accessibility) after every rebuild; a self-made code signing certificate in `QUADRANT_SIGN_IDENTITY` avoids that.
 
 **What it needs.** Nothing to start: at the first start Quadrant makes a folder `Boards` with the boards Work and Personal in `~/Library/Application Support/Quadrant/`. Optional:
 
@@ -166,7 +166,6 @@ swift test                # the unit, contract and app model tests
 
 ## Known issues
 
-- The first-run test `theFirstRunStoresTheKnowledgeBase` fails: it still expects the first-start questions that were removed on 22 Dec 2026 (the app now starts with local boards).
 - Seven screen scenarios failed in the acceptance run of 22 Dec 2026 (US-02 AC10, AC13, AC15; US-10 AC3, AC15; US-11 AC5; US-18 AC9) and were not run again since. Five are test bugs. The app bugs behind US-02 AC15 (no "as of" line after a rejected weather answer) and US-10 AC3 ("Send to Claude" was no button for VoiceOver while it started) were fixed on 28 Dec 2026, each with a test that failed first.
 - A night look for the weather card is not there yet.
 - The command line arms and disarms tasks only, not quick items of the day planner.

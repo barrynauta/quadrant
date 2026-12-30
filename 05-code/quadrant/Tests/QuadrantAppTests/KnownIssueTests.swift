@@ -3,6 +3,7 @@ import Foundation
 import Observation
 import SwiftUI
 import Testing
+import UserNotifications
 @testable import QuadrantAppKit
 @testable import QuadrantCore
 
@@ -116,5 +117,36 @@ import Testing
         await w.model.perform(stale(w.task(plumber), ["due", plumber, "2026-12-24"]))
         try? await Task.sleep(for: .seconds(1))
         #expect(w.model.notices.isEmpty, "\(w.model.notices.map(\.text))")
+    }
+
+    // MARK: CR-13, found by the clean-account check of 1.0.0 (30 Dec 2026)
+
+    /// What macOS does: `denied` while its question is open, then the answer.
+    actor Mac {
+        var status = UNAuthorizationStatus.notDetermined
+        var asked = 0
+        let answer: Bool
+        init(answer: Bool) { self.answer = answer }
+        func request() async -> Bool {
+            asked += 1
+            status = .denied
+            try? await Task.sleep(for: .milliseconds(150))
+            status = answer ? .authorized : .denied
+            return answer
+        }
+    }
+
+    /// The first bell checks twice, the second time while the question is open. That is no refusal.
+    @Test(arguments: [true, false]) func everyoneWaitsForTheOpenPermissionQuestion(_ allows: Bool) async throws {
+        let mac = Mac(answer: allows), question = PermissionQuestion()
+        func ask() -> Task<Bool, Never> { Task { await question.answer(status: { await mac.status }, request: { await mac.request() }) } }
+        let first = ask()
+        try await Task.sleep(for: .milliseconds(50))
+        let second = ask()
+        #expect(await first.value == allows)
+        #expect(await second.value == allows)
+        #expect(await mac.asked == 1)
+        #expect(await ask().value == allows) // asked again later: the stored answer, no new question
+        #expect(await mac.asked == 1)
     }
 }

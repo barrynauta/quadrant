@@ -136,8 +136,8 @@ appear at the top level. The app keeps missed slots in `notices` until they are 
 other task text. Events written by `focus`: `write`, `conflict`, `writeFailed`, `quarantined`,
 `gateChanged`, `idsAssigned`, `notDownloaded`, `conflictCopy`, `stateReset`, `planned`,
 `unplanned`, `disarmed`, `boardHidden`, `boardShown`, `backendSwitched`, `commandPathSet`,
-`permissionRefused`, `stintRequest`, `stintRequestFailed`. Written by the app too: `started`, `quit`,
-`slotMissed`, `commandUntrusted`.
+`permissionRefused`, `stintRequest`, `stintRequestFailed`, `boardAdded`, `boardDeleted`. Written by the app too:
+`started`, `quit`, `slotMissed`, `commandUntrusted`, `watcherFellBackToPolling`.
 
 ## Stand-in scripts (E2)
 

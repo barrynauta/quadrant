@@ -1,9 +1,8 @@
 # Quadrant: shared core, `focus` command line and the macOS app
 
 This package holds the shared core of Quadrant, its command line front end `focus` (run 1c) and the
-macOS app Quadrant.app (run 2). The widget and the app side of the plain folder backend are not built
-(build.yaml, phase 3); the folder backend engine is there because the KB stand-in and the contract
-suite share it.
+macOS app Quadrant.app (run 2). The app starts with boards in a plain folder; a knowledge base with its
+own write command is a setting. The widget is not built (build.yaml, phase 3).
 
 ## Layout
 
@@ -34,8 +33,8 @@ tools/idle.sh 600        # CPU, memory and wake-ups at rest and with a timer
 ```
 
 Requirements: macOS 27 and a Swift 6.x toolchain (Xcode 27). `stack.sh` signs with
-`QUADRANT_SIGN_IDENTITY` when set, else ad hoc; an ad hoc or self-made signature makes macOS warn at
-the first start. The only third
+`QUADRANT_SIGN_IDENTITY` when set, else with the maintainer's local certificate when the Mac has it,
+else ad hoc; an ad hoc or self-made signature makes macOS warn at the first start. The only third
 party package is swift-argument-parser (REUSE.md). `smoke.sh`, `perf_app.py` and `idle.sh` drive the
 app through the accessibility interface, so the terminal needs that permission, and they take the
 keyboard focus while they run.
