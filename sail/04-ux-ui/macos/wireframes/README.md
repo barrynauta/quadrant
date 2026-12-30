@@ -2,7 +2,7 @@
 
 Low fidelity on purpose: grey boxes, real texts from [texts.json](../texts.json), no colours beyond hints (a red line is an error, a blue line a link). Circles stand for icons; hover one in a browser to see the SF Symbol or custom symbol name from [tokens.json](../tokens.json). The look of the build comes from the tokens, not from these drawings. Sizes are in points: the popover is 420 x 600, the window opens at 900 x 640, the widgets are drawn at 170 x 170, 364 x 170 and 364 x 382 (U6). Content longer than the popover scrolls. Test data only: the boards, tasks and calendars are invented.
 
-The drawings show the app before D51 to D60 (30 Dec 2026) and were not drawn again. Where they differ, SURFACES.md and the pictures in [media/screenshots](../../../media/screenshots/) hold: 02 (weather card, Waiting on me, only tasks due today or overdue), 05 and 06 (a grid in the popover, quadrant colours, All boards), 07 (On my day, Start focus now), 08 (bell), 10 (no longer shown at a new start), 13 (new rows), 14 (close button), 16 (notes) and 18 (N4 and N5).
+The drawings show the app before D51 to D60 (30 Dec 2026) and were not drawn again. Where they differ, SURFACES.md and the pictures in [media/screenshots](../../../../media/screenshots/) hold: 02 (weather card, Waiting on me, only tasks due today or overdue), 05 and 06 (a grid in the popover, quadrant colours, All boards), 07 (On my day, Start focus now), 08 (bell), 10 (no longer shown at a new start), 13 (new rows), 14 (close button), 16 (notes) and 18 (N4 and N5).
 
 | File | Surface and state | Section of SURFACES.md |
 |---|---|---|
