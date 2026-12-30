@@ -250,3 +250,7 @@ Started 2026-12-19. Operator: Claude Code. Approver of every step: Barry (busine
 
 - Everything about how the app was made moved into `sail/`, and the source code from `05-code/quadrant/` to `app/` (Barry's idea). Paths in older entries, reviews and run records are the old ones.
 - The Definition of Done, the status and the list of documents moved from the main README to `sail/README.md`.
+
+## The tests at the top (2026-12-30)
+
+- The source code is in `app/` and the acceptance tests are in `tests/`, at the top of the repository, because that is what visitors look for (the owner's ask). `05-code/` and `06-testing/` point there. The run folders keep their own records. The acceptance tests are those of run 2b, unchanged.

@@ -33,7 +33,8 @@ The focus and break timer is not part of Quadrant: it lives in its own small app
 | 3 Stories and acceptance criteria | [03-stories/](03-stories/README.md) |
 | 4 UX and UI | [04-ux-ui/](04-ux-ui/macos/SURFACES.md) |
 | 5 Code | [05-code/](05-code/README.md): the handover to the build; the source code itself is in [app/](../app/) |
-| 6 Testing, 7 Documentation | empty folders here; the build runs did this work, see [factory/](factory/components/quadrant/README.md) |
+| 6 Testing | [06-testing/](06-testing/README.md): the acceptance tests themselves are in [tests/](../tests/README.md) |
+| 7 Documentation | empty folder here; the documentation is in [app/docs/](../app/docs/README.md) |
 
 ### The specifications
 
@@ -70,7 +71,8 @@ After that I tuned the app by hand (22 to 28 December 2026). That turned the rul
 | User stories and acceptance criteria | [03-stories/](03-stories/README.md): the specified stories with their criteria, and a Gherkin `.feature` file per story in `03-stories/features/`; my first draft (US-01 to US-28) is in [inputs/dictation/](inputs/dictation/) |
 | UX and UI: the Mac app's surfaces, texts, design tokens and wireframes; the command line's commands, texts and example transcripts | [04-ux-ui/macos/](04-ux-ui/macos/SURFACES.md), [04-ux-ui/cli/](04-ux-ui/cli/COMMANDS.md) |
 | The build: component, inputs and the record of every run | [factory/](factory/components/quadrant/README.md), [RUN-JOURNAL.md](factory/components/quadrant/RUN-JOURNAL.md), [HANDOVER.md](05-code/HANDOVER.md) |
-| The app's source code | [app/](../app/docs/README.md) |
+| The app's source code, with its unit tests | [app/](../app/docs/README.md) |
+| The acceptance tests | [tests/](../tests/README.md) |
 | Review rounds and verified findings | [validation/](validation/) |
 | Rules from the Personal App SAT | [RULES.md](RULES.md), [SAT.md](SAT.md) |
 | What happened, step by step | [LOGBOOK.md](LOGBOOK.md) (summary), [JOURNAL.md](JOURNAL.md) (detail) |
