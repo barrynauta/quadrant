@@ -11,29 +11,55 @@ Quadrant is a macOS menu bar app to work through the day one task at a time: an 
 
 This repository holds **the specifications, written before a single line of code**, the record of how they were made, and the app built from them: the source code is in [05-code/quadrant/](05-code/quadrant/docs/README.md).
 
-## Download
+## Getting started
 
-Get `Quadrant-<version>.zip` from the [newest release](https://github.com/barrynauta/quadrant/releases), unzip it and move `Quadrant.app` to Applications. It needs **macOS 27 on a Mac with Apple silicon**.
+You need **macOS 27 on a Mac with Apple silicon**.
 
-- The app is **not notarized**, so macOS blocks the first start. Since macOS 15 a right click and Open no longer gets past this. Do it like this:
-  1. Open Quadrant once; macOS says it cannot check it. Click Done.
-  2. Go to System Settings, Privacy and Security, scroll down to Security and click **Open Anyway** next to Quadrant.
-  3. macOS asks once more: click **Open Anyway** and give an administrator's password (or Touch ID). It asks this only once.
+1. **Download** `Quadrant-<version>.zip` from the [newest release](https://github.com/barrynauta/quadrant/releases/latest), unzip it and drag `Quadrant.app` to Applications.
+2. **Open it.** macOS says "Quadrant" Not Opened, because the app is not notarized by Apple. Click **Done**, not Move to Bin.
+3. **Allow it.** In System Settings, Privacy & Security, scroll down to Security and click **Open Anyway**. Click Open Anyway once more and give an administrator's password (or Touch ID). This is needed only once.
 
-  Or in Terminal, after moving it to Applications: `xattr -dr com.apple.quarantine /Applications/Quadrant.app`
+<table>
+  <tr>
+    <td width="40%"><img src="media/screenshots/install-not-opened.png" alt="The macOS message that Quadrant was not opened, with the buttons Done and Move to Bin"></td>
+    <td width="60%"><img src="media/screenshots/install-open-anyway.png" alt="System Settings, Privacy and Security: Quadrant was blocked, with the button Open Anyway"></td>
+  </tr>
+  <tr>
+    <td>Step 2: click Done.</td>
+    <td>Step 3: click Open Anyway.</td>
+  </tr>
+</table>
 
-Or install it with [Homebrew](https://brew.sh):
+Quadrant is now in the menu bar, without questions or an account, with an empty Work and Personal board:
+
+- **Add a task** from any app with Control Option Command Space.
+- **Sort** your tasks in Matrix: urgent, important, follow-up or low.
+- **Plan** your day in My day: drag over the timeline to add an item. Click its bell to be told when it starts and ends, and click Allow when macOS asks about notifications. No bell? See [For the bell to ring](#build-and-install).
+
+### With Homebrew
+
+With [Homebrew](https://brew.sh) you skip steps 2 and 3, because the cask removes the quarantine flag:
 
 ```sh
 brew tap barrynauta/quadrant https://github.com/barrynauta/quadrant.git
 brew install --cask barrynauta/quadrant/quadrant
 ```
 
-The cask removes the quarantine flag, so Quadrant opens without the steps above, and it links the `focus` command into Homebrew's `bin`. `brew upgrade --cask quadrant` gets a new release; `brew uninstall --zap --cask quadrant` also removes the cache, logs and defaults; your boards, day plan and settings stay.
-- For the bell to ring, notifications must be on for Quadrant and Quadrant must be in the Allowed Apps of your Focus: see [For the bell to ring](#build-and-install).
-- Nothing else is needed: Quadrant makes a Work and a Personal board at the first start.
+It also links the `focus` command into Homebrew's `bin`. `brew upgrade --cask quadrant` gets a new release; `brew uninstall --zap --cask quadrant` also removes the cache, logs and defaults; your boards, day plan and settings stay.
 
-To build it yourself, see [Build and install](#build-and-install).
+Without Homebrew, this line in Terminal does the same as step 3: `xattr -dr com.apple.quarantine /Applications/Quadrant.app`
+
+### Your tasks are plain files
+
+You never have to open them, but every board is a markdown file in `~/Library/Application Support/Quadrant/Boards/`. Change one in any text editor and Quadrant picks it up. A task is one line:
+
+```markdown
+- [ ] Call the garage #urgent (due 2027-01-04)
+```
+
+Finished tasks move to a file next to the board, such as `Work-done.md`. The full format is in [FILE-FORMAT.md](05-code/quadrant/docs/FILE-FORMAT.md).
+
+To build the app yourself, see [Build and install](#build-and-install).
 
 ## Screenshots
 
@@ -150,7 +176,7 @@ cp -R build/release/Quadrant.app /Applications/
 swift test                # the unit, contract and app model tests
 ```
 
-**The app is not notarized.** `stack.sh` signs with the identity in `QUADRANT_SIGN_IDENTITY`, else with my own local certificate when the Mac has it, else ad hoc. macOS blocks the first start of a downloaded copy: allow it with Open Anyway in System Settings, Privacy and Security (see [Download](#download)). A copy you build yourself is not quarantined and opens directly. With an ad hoc signature macOS asks again for permissions (calendars, accessibility) after every rebuild; a self-made code signing certificate in `QUADRANT_SIGN_IDENTITY` avoids that.
+**The app is not notarized.** `stack.sh` signs with the identity in `QUADRANT_SIGN_IDENTITY`, else with my own local certificate when the Mac has it, else ad hoc. macOS blocks the first start of a downloaded copy: allow it with Open Anyway in System Settings, Privacy and Security (see [Getting started](#getting-started)). A copy you build yourself is not quarantined and opens directly. With an ad hoc signature macOS asks again for permissions (calendars, accessibility) after every rebuild; a self-made code signing certificate in `QUADRANT_SIGN_IDENTITY` avoids that.
 
 **What it needs.** Nothing to start: at the first start Quadrant makes a folder `Boards` with the boards Work and Personal in `~/Library/Application Support/Quadrant/`. Optional:
 
